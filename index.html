@@ -43,7 +43,7 @@
   html, body {
     height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: var(--bg); color: var(--fg); user-select: none;
+    background: var(--bg); color: var(--fg);
   }
   .app { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
   header {
@@ -74,8 +74,8 @@
     font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px;
   }
   .main { flex: 1; display: flex; min-height: 0; position: relative; }
-  .canvas-wrap { flex: 1; position: relative; min-width: 0; overflow: hidden; background: var(--bg); }
-  canvas { display: block; cursor: grab; }
+  .canvas-wrap { flex: 1; position: relative; min-width: 0; overflow: hidden; background: var(--bg); user-select: none; -webkit-user-select: none; }
+  canvas { display: block; cursor: grab; user-select: none; -webkit-user-select: none; }
   canvas:active { cursor: grabbing; }
   .legend {
     position: absolute; bottom: 12px; left: 12px; background: var(--card); border: 1px solid var(--border);
@@ -92,7 +92,7 @@
   }
   aside {
     width: 376px; flex-shrink: 0; border-left: 1px solid var(--border); background: var(--card);
-    display: flex; flex-direction: column; min-height: 0;
+    display: flex; flex-direction: column; min-height: 0; user-select: text; -webkit-user-select: text;
   }
   .tabs { display: flex; border-bottom: 1px solid var(--border); flex-shrink: 0; }
   .tabs button {
@@ -1420,11 +1420,23 @@ function computeDagPositions() {
   const g = {1:[],2:[],3:[],4:[],5:[]};
   NODES.forEach(n => g[n.stage].push(n));
   Object.values(g).forEach(a => a.sort((x,y) => (x.order||99) - (y.order||99)));
+  const colX = { 1: -640, 2: -380, 4: 340, 5: 600 };
   for (let s=1; s<=5; s++) {
     const arr = g[s];
-    const rowGap = Math.max(72, Math.min(110, 820 / Math.max(1, arr.length)));
-    const sy = -((arr.length - 1) * rowGap) / 2;
-    arr.forEach((n, idx) => { n.dagX = -540 + (s-1)*270; n.dagY = sy + idx*rowGap; });
+    if (s === 3) {
+      const left = arr.filter(n => (n.order > 0 && n.order <= 16) || n.id === 'anchor_ge21');
+      const right = arr.filter(n => n.order >= 17);
+      const placeCol = (list, cx) => {
+        const rg = 108, sy = -((list.length - 1) * rg) / 2 + 24;
+        list.forEach((n, idx) => { n.dagX = cx; n.dagY = sy + idx * rg; });
+      };
+      placeCol(left, -100);
+      placeCol(right, 100);
+    } else {
+      const rg = Math.max(106, Math.min(126, 740 / Math.max(1, arr.length)));
+      const sy = -((arr.length - 1) * rg) / 2 + 24;
+      arr.forEach((n, idx) => { n.dagX = colX[s]; n.dagY = sy + idx * rg; });
+    }
   }
 }
 function initForcePositions() {
@@ -1538,13 +1550,20 @@ function draw() {
   ctx.translate(W/2, H/2); ctx.scale(cam.zoom, cam.zoom); ctx.translate(cam.x, cam.y);
 
   if (layoutMode === 'dag') {
+    const cols = [
+      { cx: -640, w: 230 },
+      { cx: -380, w: 230 },
+      { cx: 0,    w: 420 },
+      { cx: 340,  w: 230 },
+      { cx: 600,  w: 230 }
+    ];
     for (let s=1; s<=5; s++) {
-      const cx = -540 + (s-1)*270;
-      ctx.fillStyle = stBg; ctx.beginPath(); ctx.roundRect(cx-118, -500, 236, 1000, 14); ctx.fill();
+      const { cx, w } = cols[s-1];
+      ctx.fillStyle = stBg; ctx.beginPath(); ctx.roundRect(cx - w/2, -430, w, 900, 14); ctx.fill();
       ctx.fillStyle = muted; ctx.textAlign = 'center';
       const ls = u.dagStages[s-1].split('\n');
-      ctx.font = '700 12px system-ui,sans-serif'; ctx.fillText(ls[0], cx, -474);
-      ctx.font = '400 11px system-ui,sans-serif'; ctx.fillText(ls[1], cx, -456);
+      ctx.font = '700 12px system-ui,sans-serif'; ctx.fillText(ls[0], cx, -404);
+      ctx.font = '400 11px system-ui,sans-serif'; ctx.fillText(ls[1], cx, -386);
     }
   }
 
