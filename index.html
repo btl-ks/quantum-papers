@@ -3,41 +3,23 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI for QEC 论文知识关系图 v2.3（PhD 激辩必要性 · ZH / JA / EN）</title>
+<title>AI for QEC 论文知识关系图 v3.0（QEC 问题驱动全景 · ZH / JA / EN）</title>
 <style>
   :root {
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --fg: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --accent: #f1f5f9;
-    --stage-bg: rgba(15, 23, 42, 0.03);
-    --amber-bg: rgba(245, 158, 11, 0.10);
-    --amber-fg: #b45309;
-    --red-bg: rgba(239, 68, 68, 0.08);
-    --red-fg: #b91c1c;
-    --blue-bg: rgba(37, 99, 235, 0.08);
-    --blue-fg: #1d4ed8;
-    --green-bg: rgba(16, 185, 129, 0.09);
-    --green-fg: #047857;
+    --bg: #f8fafc; --card: #ffffff; --fg: #0f172a; --muted: #64748b; --border: #e2e8f0;
+    --accent: #f1f5f9; --stage-bg: rgba(15, 23, 42, 0.03);
+    --amber-bg: rgba(245, 158, 11, 0.10); --amber-fg: #b45309;
+    --red-bg: rgba(239, 68, 68, 0.08); --red-fg: #b91c1c;
+    --blue-bg: rgba(37, 99, 235, 0.08); --blue-fg: #1d4ed8;
+    --green-bg: rgba(16, 185, 129, 0.09); --green-fg: #047857;
   }
   html.dark {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --fg: #f1f5f9;
-    --muted: #94a3b8;
-    --border: #334155;
-    --accent: #334155;
-    --stage-bg: rgba(255, 255, 255, 0.03);
-    --amber-bg: rgba(245, 158, 11, 0.14);
-    --amber-fg: #fbbf24;
-    --red-bg: rgba(239, 68, 68, 0.14);
-    --red-fg: #f87171;
-    --blue-bg: rgba(59, 130, 246, 0.15);
-    --blue-fg: #60a5fa;
-    --green-bg: rgba(16, 185, 129, 0.14);
-    --green-fg: #34d399;
+    --bg: #0f172a; --card: #1e293b; --fg: #f1f5f9; --muted: #94a3b8; --border: #334155;
+    --accent: #334155; --stage-bg: rgba(255, 255, 255, 0.03);
+    --amber-bg: rgba(245, 158, 11, 0.14); --amber-fg: #fbbf24;
+    --red-bg: rgba(239, 68, 68, 0.14); --red-fg: #f87171;
+    --blue-bg: rgba(59, 130, 246, 0.15); --blue-fg: #60a5fa;
+    --green-bg: rgba(16, 185, 129, 0.14); --green-fg: #34d399;
   }
   * { box-sizing: border-box; }
   html, body {
@@ -91,7 +73,7 @@
     border-radius: 8px; padding: 6px 10px; font-size: 11.5px; color: var(--muted); box-shadow: 0 1px 4px rgba(0,0,0,0.05);
   }
   aside {
-    width: 376px; flex-shrink: 0; border-left: 1px solid var(--border); background: var(--card);
+    width: 380px; flex-shrink: 0; border-left: 1px solid var(--border); background: var(--card);
     display: flex; flex-direction: column; min-height: 0; user-select: text; -webkit-user-select: text;
   }
   .tabs { display: flex; border-bottom: 1px solid var(--border); flex-shrink: 0; }
@@ -166,7 +148,7 @@
       <select id="track-filter"></select>
       <button id="btn-reset" class="btn"></button>
       <button id="btn-theme" class="btn"></button>
-      <div class="badge-prog"><span id="ui-prog-lbl"></span> <strong id="read-count" style="color:#16a34a">4</strong> / <span id="total-count">37</span></div>
+      <div class="badge-prog"><span id="ui-prog-lbl"></span> <strong id="read-count" style="color:#16a34a">4</strong> / <span id="total-count">30</span></div>
     </div>
   </header>
 
@@ -244,1019 +226,815 @@
 const UI = {
   zh: {
     htmlLang: 'zh-CN',
-    pageTitle: 'AI for QEC 论文知识关系图 v2.3（PhD 激辩必要性 · 中/日/英）',
-    h1: 'AI for QEC 论文知识关系图 v2.3（双 PhD 激辩必要性 · 三语版）',
-    sub: '点击任意节点查看「必读理由 · 不读会踩的坑 · PhD 激辩止损读法」 · 严格区分 6 类文献',
+    pageTitle: 'AI for QEC 论文知识关系图 v3.0（QEC 问题驱动全景 · 中/日/英）',
+    h1: 'AI for QEC 知识关系图 v3.0（QEC Problem Drives AI · 无加速偏置全景版）',
+    sub: '彻底砍掉硬件加速/MLSys 冗余 · 15 篇中立 QEC/FTQC 主干 + 4 大 AI 特定优势问题域（可复制文本）',
     btnForce: '🌊 知识星图',
     btnDag: '📐 Stage 1→5 顺序',
     btnReset: '重置视图',
     themeDark: '🌙 深色',
     themeLight: '☀️ 浅色',
     progLbl: '已读',
-    stageBanner: 'PhD 共识铁律：Stage 1 理论起源+Stim → Stage 2 真机失配 → Stage 3 格子手术+硬件墙+校准 → Stage 4 qLDPC → Stage 5 问题触发式 SOTA AI',
-    legendTitle: '严格文献分类图例（绝不混称 Core；箭头 A → B 表示先读 A 再读 B）',
-    tabDetail: '节点必要性 & 依赖',
-    tabOrder: '完整顺序 (1→32)',
-    guideTitle: 'v2.3 双 PhD 激辩升级要点',
+    stageBanner: '核心哲学：Stage 1–3 建无偏见 QEC/FTQC 底座 → Stage 4 锁定经典受限的 4 大真问题 → Stage 5 用 AI 的特定优势破局',
+    legendTitle: '严格文献分类（不把硬件加速或 SOTA 混称为 QEC Core；箭头 A → B 表示前置依赖）',
+    tabDetail: '必要性 & 依赖',
+    tabOrder: '完整顺序 (1→26)',
+    guideTitle: 'v3.0 纠偏重构要点（不做硬件加速，聚焦 QEC 真问题）',
     guideItems: [
-      '<strong>每篇 3 段硬核必要性</strong>：点选任意论文，右侧直接呈现「① 不可替代必读理由」「② 不读会踩的致命坑」「③ 双 PhD 对决后的硬时间预算与必读/必跳节」。',
-      '<strong>纠正 AI 抢跑（PhD 激辩共识）</strong>：<code>#19 Guo 2017</code> 已从 Stage 2 移至 Stage 3 并行窗口 + UF 之后，严格遵循“先见分级门控问题再解锁校准工具”。',
-      '<strong>零双标止损红线</strong>：给 6 篇重型物理文献和 4 篇 AI/预印本立下同样严格的时间上限与证据标签。'
+      '<strong>彻底去偏</strong>：已移除 Battistel 旧综述、Roofline、QAT、Calibration、INT4 FPGA 及 4 篇同质化解码加速器，回归 <code>QEC Problem drives AI</code>。',
+      '<strong>Stage 1–3 无偏见主干（15 篇）</strong>：直接从 Knill–Laflamme / Gottesman / Fowler / Stim 起飞，贯通真机噪声与格子手术动态容错。',
+      '<strong>Stage 4–5 四大 AI 优势问题域（11 篇）</strong>：① 在线噪声/DEM 学习与漂移控制；② qLDPC 短环简并 & 动态逻辑关联解码；③ 格子手术编译路由组合优化；④ 硬件感知新码与线路发现。'
     ],
     tipsTitle: '交互提示',
-    tipsBody: '• 点击任意圆点：蓝色高亮上游前置，绿色高亮下游解锁<br>• 下拉筛选：一键隔离 💎 纯 QEC Core（17 篇）或 ⚔️ 格子手术链<br>• 右上切「中文 / 日本語 / EN」：全部必要性论述与界面实时切换',
+    tipsBody: '• 点击任意圆点：右侧可自由框选复制书目与 3 段必要性卡片<br>• 顶部下拉框：一键切换 💎 纯 QEC Core 或 4 大 AI 优势研究分支<br>• 右上切「中文 / 日本語 / EN」：全部内容即时切换',
     citeLbl: '完整书目 / 出版状态',
-    whyLbl: '① 不可替代性 · 必读核心理由（PhD 共识）',
-    pitLbl: '② 不读会踩的致命坑（审稿 / 建模 / 实验风险）',
-    depLbl: '③ 双 PhD 激辩共识读法（硬时间预算 · 必读 vs 必跳）',
+    whyLbl: '① 不可替代性 · 解决什么 QEC 真问题',
+    pitLbl: '② 不读会踩的坑（物理 / 建模 / 选题盲区）',
+    depLbl: '③ 建议读法（硬时间预算 · 精读节 vs 止损跳过）',
     boundLbl: '证据边界 / 分类提醒（Tanimoto Standard）',
     preLbl: '⬅️ 前置必读（点击跳转）',
     unlLbl: '➡️ 读完解锁（点击跳转）',
     noneLbl: '无（起点或终点）',
     markRead: '标记已读',
     markedRead: '✓ 已读',
-    auxBadgeHerq: '参',
-    auxHeader: '辅助节点｜已掌握锚点 & 非QEC 旁支参考（不占主序）',
+    auxHeader: '已掌握对照锚点（不占主序阅读预算）',
     tracks: [
-      ['all', '全部节点（32 篇主序 + 5 辅助/锚点）'],
-      ['pure_qec', '💎 仅看纯 QEC / Quantum Core（17 篇）'],
-      ['lattice', '⚔️ 格子手术 & 动态逻辑操作链'],
-      ['thesis1', '🥇 方向1：qLDPC 神经辅助 Relay-BP'],
-      ['thesis2', '🥈 方向2：置信度门控异构分级'],
-      ['thesis3', '🥉 方向3：真机失配低比特 FPGA']
+      ['all', '全部节点（26 篇主序 + 4 锚点）'],
+      ['pure_qec', '💎 仅看纯 QEC / Quantum Core（18 篇）'],
+      ['p_noise', '🌡️ 方向A：在线噪声/DEM 学习 & RL 漂移控制'],
+      ['p_decode', '🧩 方向B：qLDPC 简并陷阱集 & 动态多逻辑解码'],
+      ['p_compile', '⚔️ 方向C：格子手术编译、路由与时空体积优化'],
+      ['p_code', '🧬 方向D：AI 自动发现硬件适配 QEC 码与线路']
     ],
     cats: {
-      qec_core: 'QEC/Quantum 理论与编码 Core',
-      qec_exp:  'QEC 解码器与实验 Core',
-      hw_base:  '工程工具 / 硬件架构基线',
-      ai_tool:  '非量子：AI/CS 工具',
-      sota_ai:  'AI for QEC 前沿 SOTA',
-      aux_ref:  '虚线：已掌握锚点 / 非QEC旁支参考'
+      qec_core: 'QEC / FTQC 理论与编码 Core',
+      qec_prob: 'QEC 实验与经典受限瓶颈',
+      tool_sim: 'QEC 仿真 / 经典算法工具',
+      ai_sol:   'AI 特定优势破局代表作',
+      aux_ref:  '虚线：已掌握对照锚点'
     },
     dagStages: [
-      'Stage 1 (W1–W2)\n全景 + 理论起源 + Stim',
-      'Stage 2 (W3–W4)\n拓扑上限 + 真机失配',
-      'Stage 3 (W5–W7)\n格子手术 + 硬件墙 + 校准',
-      'Stage 4 (W8–W9)\nqLDPC 短环 + Relay-BP',
-      'Stage 5 (W10–W12)\n动态逻辑 + SOTA AI'
+      'Stage 1 (W1–W2)\nQEC 第一性原理 + Stim',
+      'Stage 2 (W3–W4)\n拓扑上限 + 真机噪声',
+      'Stage 3 (W5–W6)\n动态 FTQC + 格子手术',
+      'Stage 4 (W7–W9)\n经典受限的 4 大真问题',
+      'Stage 5 (W10–W12)\nAI 特定优势破局 4 大分支'
     ],
     orderStages: {
-      1: 'Stage 1 (W1–W2)｜全景 + 理论起源 + Stim',
-      2: 'Stage 2 (W3–W4)｜拓扑上限 + 真机失配',
-      3: 'Stage 3 (W5–W7)｜格子手术 + 硬件墙 + 校准',
-      4: 'Stage 4 (W8–W9)｜qLDPC 短环 + Relay-BP',
-      5: 'Stage 5 (W10–W12)｜动态逻辑 + SOTA AI'
+      1: 'Stage 1 (W1–W2)｜QEC 第一性原理 + Stim',
+      2: 'Stage 2 (W3–W4)｜拓扑上限 + 真机噪声',
+      3: 'Stage 3 (W5–W6)｜动态 FTQC + 格子手术',
+      4: 'Stage 4 (W7–W9)｜经典受限的 4 大真问题',
+      5: 'Stage 5 (W10–W12)｜AI 特定优势破局 4 大分支'
     }
   },
   ja: {
     htmlLang: 'ja',
-    pageTitle: 'AI for QEC 論文知識依存グラフ v2.3（PhD 徹底討論・日/英/中）',
-    h1: 'AI for QEC 論文知識依存グラフ v2.3（PhD 討論済み必読根拠・3言語）',
-    sub: '各ノードで「必読の核心理由・読まない場合の落とし穴・PhD 合意の精読/スキップ範囲」を確認可能',
+    pageTitle: 'AI for QEC 論文知識依存グラフ v3.0（QEC 課題駆動全景・日/英/中）',
+    h1: 'AI for QEC 知識依存グラフ v3.0（QEC Problem Drives AI・脱アクセラレータ偏重版）',
+    sub: 'HW 高速化・MLSys 偏重を徹底排除 · 15編の中立 QEC/FTQC 基盤 ＋ AI 特有の強みが活きる 4 大課題領域',
     btnForce: '🌊 知識星図',
     btnDag: '📐 Stage 1→5 順序',
     btnReset: '表示リセット',
     themeDark: '🌙 ダーク',
     themeLight: '☀️ ライト',
     progLbl: '読了',
-    stageBanner: 'PhD 合意原則：Stage 1 起源+Stim → Stage 2 実機乖離 → Stage 3 格子手術+HW壁+校正 → Stage 4 qLDPC → Stage 5 課題駆動 SOTA AI',
-    legendTitle: '厳格文献分類（Core と最新 SOTA/非量子を混同しない；矢印 A → B は前提順序）',
+    stageBanner: '基本方針：Stage 1–3 中立 QEC/FTQC 基盤 → Stage 4 古典手法が限界を迎える4大課題 → Stage 5 AI 固有の強みによる突破',
+    legendTitle: '厳格文献分類（Core と AI SOTA を混同しない；矢印 A → B は前提依存）',
     tabDetail: '必読根拠 & 依存',
-    tabOrder: '完全順序 (1→32)',
-    guideTitle: 'v2.3 PhD 徹底討論による主な改訂',
+    tabOrder: '完全順序 (1→26)',
+    guideTitle: 'v3.0 軌道修正の要点（高速化ではなく QEC 課題解決へ）',
     guideItems: [
-      '<strong>全 37 編の 3 段必読根拠</strong>：任意ノードをクリックすると「① 代替不可能な必読理由」「② スキップ時の致命的リスク」「③ PhD 合意の時間上限と精読/省略節」を表示。',
-      '<strong>AI ツール先行の是正</strong>：<code>#19 Guo 2017</code> を Stage 2 から Stage 3（並列窓・UF 後）へ移設し、課題先行原則を徹底。',
-      '<strong>物理・AI 共通の損切り基準</strong>：長大物理論文と最新プレプリントの双方に同一の Tanimoto 証拠基準と読了時間上限を設定。'
+      '<strong>MLSys 偏重を撤去</strong>：Battistel 旧総説・Roofline・QAT・Calibration・INT4 FPGA 等の加速系を外し、<code>QEC Problem drives AI</code> へ回帰。',
+      '<strong>Stage 1–3 中立基盤（15編）</strong>：Knill–Laflamme / Gottesman / Fowler / Stim から直行し、実機ノイズと格子手術動的 FTQC を確立。',
+      '<strong>Stage 4–5 の 4 大 AI 優位領域（11編）</strong>：① オンラインノイズ/DEM 学習・ドリフト制御；② qLDPC 縮退＆動的論理相関復号；③ 格子手術コンパイル・ルーティング；④ ハードウェア適応符号・回路自動発見。'
     ],
     tipsTitle: '操作ヒント',
-    tipsBody: '• ノードをクリック：青＝前提論文、緑＝次の展開論文を強調表示<br>• 上部フィルタ：💎 純粋 QEC Core（17 編）や ⚔️ 格子手術チェーンを抽出<br>• 右上「中文 / 日本語 / EN」で全解説をリアルタイム切替',
+    tipsBody: '• ノードをクリック：右パネルの書誌・解説は自由にコピー可能<br>• 上部フィルタ：💎 純粋 QEC Core や 4 大課題ブランチを即時抽出<br>• 右上「中文 / 日本語 / EN」で全解説をリアルタイム切替',
     citeLbl: '書誌情報 / 出版ステータス',
-    whyLbl: '① 代替不可能性・必読の核心理由（PhD 合意）',
-    pitLbl: '② 読まない場合の致命的落とし穴（査読・設計リスク）',
-    depLbl: '③ PhD 討論合意の読み方（時間上限・精読節 vs 省略節）',
+    whyLbl: '① 代替不可能性・どの QEC 本質課題を解くか',
+    pitLbl: '② スキップ時の落とし穴（物理・設計・研究テーマの盲点）',
+    depLbl: '③ 推奨の読み方（時間上限・精読節 vs 省略節）',
     boundLbl: 'エビデンス境界 / 分類注記（Tanimoto Standard）',
     preLbl: '⬅️ 前提必読（クリックで移動）',
     unlLbl: '➡️ 読了後の展開（クリックで移動）',
     noneLbl: 'なし（始点または終点）',
     markRead: '読了にする',
     markedRead: '✓ 読了',
-    auxBadgeHerq: '参',
-    auxHeader: '補助ノード｜既習アンカー & 非QEC 参考（主順序外）',
+    auxHeader: '既習アンカー（新規読了予算外）',
     tracks: [
-      ['all', '全ノード（主順序 32 編 + 補助 5 編）'],
-      ['pure_qec', '💎 純粋 QEC / Quantum Core のみ（17 編）'],
-      ['lattice', '⚔️ 格子手術 & 動的論理演算チェーン'],
-      ['thesis1', '🥇 方針1：qLDPC ニューラル補助 Relay-BP'],
-      ['thesis2', '🥈 方針2：信頼度ゲート階層型ハイブリッド復号'],
-      ['thesis3', '🥉 方針3：実機乖離対応・低ビット FPGA 協調設計']
+      ['all', '全ノード（主順序 26 編 + アンカー 4 編）'],
+      ['pure_qec', '💎 純粋 QEC / Quantum Core のみ（18 編）'],
+      ['p_noise', '🌡️ 領域A：オンラインノイズ/DEM 学習 & RL 制御'],
+      ['p_decode', '🧩 領域B：qLDPC 短閉路縮退 & 動的論理相関復号'],
+      ['p_compile', '⚔️ 領域C：格子手術コンパイル・ルーティング最適化'],
+      ['p_code', '🧬 領域D：AI によるハードウェア適応符号・回路発見']
     ],
     cats: {
-      qec_core: 'QEC/Quantum 理論・符号 Core',
-      qec_exp:  'QEC 復号器・実機実験 Core',
-      hw_base:  'ツール / ハードウェア基盤',
-      ai_tool:  '非量子：AI/CS 基盤ツール',
-      sota_ai:  'AI for QEC 最先端 SOTA',
-      aux_ref:  '破線：既習アンカー / 非QEC参照'
+      qec_core: 'QEC / FTQC 理論・符号 Core',
+      qec_prob: '実機実験 & 古典限界の QEC 課題',
+      tool_sim: 'QEC シミュレーション / 古典標準',
+      ai_sol:   'AI 固有の強みが活きる代表作',
+      aux_ref:  '破線：既習アンカー'
     },
     dagStages: [
-      'Stage 1 (W1–W2)\n俯瞰 + 理論起源 + Stim',
-      'Stage 2 (W3–W4)\nMLD 上限 + 実機乖離',
-      'Stage 3 (W5–W7)\n格子手術 + HW壁 + 校正',
-      'Stage 4 (W8–W9)\nqLDPC 短閉路 + Relay-BP',
-      'Stage 5 (W10–W12)\n動的論理 + SOTA AI'
+      'Stage 1 (W1–W2)\nQEC 第一原理 + Stim',
+      'Stage 2 (W3–W4)\nMLD 上限 + 実機ノイズ',
+      'Stage 3 (W5–W6)\n動的 FTQC + 格子手術',
+      'Stage 4 (W7–W9)\n古典が限界の 4 大課題',
+      'Stage 5 (W10–W12)\nAI 固有の強み 4 大領域'
     ],
     orderStages: {
-      1: 'Stage 1 (W1–W2)｜俯瞰 + 理論起源 + Stim',
-      2: 'Stage 2 (W3–W4)｜MLD 上限 + 実機乖離',
-      3: 'Stage 3 (W5–W7)｜格子手術 + HW壁 + 校正',
-      4: 'Stage 4 (W8–W9)｜qLDPC 短閉路 + Relay-BP',
-      5: 'Stage 5 (W10–W12)｜動的論理 + SOTA AI'
+      1: 'Stage 1 (W1–W2)｜QEC 第一原理 + Stim',
+      2: 'Stage 2 (W3–W4)｜MLD 上限 + 実機ノイズ',
+      3: 'Stage 3 (W5–W6)｜動的 FTQC + 格子手術',
+      4: 'Stage 4 (W7–W9)｜古典が限界の 4 大課題',
+      5: 'Stage 5 (W10–W12)｜AI 固有の強み 4 大領域'
     }
   },
   en: {
     htmlLang: 'en',
-    pageTitle: 'AI for QEC Knowledge Graph v2.3 (PhD-Debated Necessity · ZH/JA/EN)',
-    h1: 'AI for QEC Knowledge Graph v2.3 (PhD-Debated Necessity · Trilingual)',
-    sub: 'Click any node for Core Necessity, Skip Risk & PhD Consensus Reading Depth · Strict 6-Class Taxonomy',
+    pageTitle: 'AI for QEC Knowledge Graph v3.0 (Problem-Driven Panorama · ZH/JA/EN)',
+    h1: 'AI for QEC Knowledge Graph v3.0 (QEC Problem Drives AI · De-biased Panorama)',
+    sub: 'MLSys/FPGA acceleration bloat removed · 15-Paper Neutral QEC/FTQC Spine + 4 Distinct AI-Advantage QEC Pillars',
     btnForce: '🌊 Star Graph',
     btnDag: '📐 Stage 1→5 DAG',
     btnReset: 'Reset View',
     themeDark: '🌙 Dark',
     themeLight: '☀️ Light',
     progLbl: 'Read',
-    stageBanner: 'PhD Consensus: Stage 1 Origins+Stim → Stage 2 HW Mismatch → Stage 3 Lattice Surgery+HW Wall+Calibration → Stage 4 qLDPC → Stage 5 SOTA AI',
-    legendTitle: 'Strict Taxonomy Legend (Never conflate Core with SOTA/Non-Quantum; Arrow A → B means read A before B)',
+    stageBanner: 'Philosophy: Stage 1–3 Unbiased QEC/FTQC Spine → Stage 4 Four Classical-Bottleneck QEC Problems → Stage 5 AI Used Where It Uniquely Excels',
+    legendTitle: 'Strict Taxonomy (Never conflate Core with SOTA; Arrow A → B means read A before B)',
     tabDetail: 'Necessity & Deps',
-    tabOrder: 'Order (1→32)',
-    guideTitle: 'v2.3 PhD-Battle Upgrades',
+    tabOrder: 'Order (1→26)',
+    guideTitle: 'v3.0 Re-Alignment (Solving QEC Problems, Not Chip Acceleration)',
     guideItems: [
-      '<strong>3-Part Necessity per Paper</strong>: Every node now shows ① Irreplaceable Core Necessity, ② Exact Skip Risk, and ③ PhD-Debated Time Cap & Must-Read vs. Skip-Cut.',
-      '<strong>Fixed AI Pre-emption</strong>: <code>#19 Guo 2017</code> moved from Stage 2 to Stage 3 after Parallel Window + UF so calibration is unlocked strictly by the gating problem.',
-      '<strong>Symmetric Stop-Loss Rules</strong>: Identical time caps and Tanimoto evidence badges applied to both heavy physics classics and 2025–2026 preprints.'
+      '<strong>Removed Acceleration Drift</strong>: Dropped Battistel overview, Roofline, QAT, Calibration, INT4 FPGA, and redundant classical decoder accelerators to refocus strictly on <code>QEC Problem drives AI</code>.',
+      '<strong>Neutral QEC/FTQC Spine (15 papers)</strong>: Starts directly with Knill–Laflamme, Gottesman, Fowler & Stim, spanning real hardware noise and dynamic Lattice Surgery.',
+      '<strong>4 Parallel AI-Advantage Pillars (11 papers)</strong>: A) Online noise/DEM learning & RL drift control; B) qLDPC trapping sets & dynamic logical decoding; C) Lattice-surgery compilation/routing; D) Hardware-aware code & circuit discovery.'
     ],
     tipsTitle: 'Controls',
-    tipsBody: '• Click any node: Blue = prerequisites; Green = unlocked papers<br>• Dropdown: Isolate 💎 Pure QEC Core (17) or ⚔️ Lattice Surgery chain<br>• Switch ZH / JA / EN anytime; language & progress persist locally',
+    tipsBody: '• Click any node: Text in the right sidebar is freely selectable/copyable<br>• Dropdown: Isolate 💎 Pure QEC Core or any of the 4 AI-advantage pillars<br>• Switch ZH / JA / EN anytime',
     citeLbl: 'Citation & Publication Status',
-    whyLbl: '① Irreplaceable Core Necessity (PhD Consensus)',
-    pitLbl: '② Fatal Pitfall If Skipped (Review / Modeling Risk)',
-    depLbl: '③ PhD-Debated Reading Depth (Time Cap · Read vs. Skip)',
+    whyLbl: '① Irreplaceable Necessity · What QEC Problem It Solves',
+    pitLbl: '② Pitfall If Skipped (Physics / Modeling / Research Blind Spot)',
+    depLbl: '③ Recommended Depth (Time Cap · Must-Read vs. Skip-Cut)',
     boundLbl: 'Evidence Boundary & Taxonomy Note (Tanimoto Standard)',
     preLbl: '⬅️ Prerequisites (Click to Jump)',
     unlLbl: '➡️ Unlocks Next (Click to Jump)',
     noneLbl: 'None (Entry or Terminal Node)',
     markRead: 'Mark Read',
     markedRead: '✓ Read',
-    auxBadgeHerq: 'Ref',
-    auxHeader: 'Auxiliary Nodes | Mastered Anchors & Non-QEC Refs (Unnumbered)',
+    auxHeader: 'Mastered Reference Anchors (0 New Hours)',
     tracks: [
-      ['all', 'All Nodes (32 Main + 5 Aux/Anchors)'],
-      ['pure_qec', '💎 Pure QEC / Quantum Core Only (17)'],
-      ['lattice', '⚔️ Lattice Surgery & Dynamic Logic Chain'],
-      ['thesis1', '🥇 Track 1: Neural-Guided Relay-BP (qLDPC)'],
-      ['thesis2', '🥈 Track 2: Confidence-Gated Hierarchical Decoding'],
-      ['thesis3', '🥉 Track 3: Hardware-Mismatch Low-Bit FPGA']
+      ['all', 'All Nodes (26 Main + 4 Anchors)'],
+      ['pure_qec', '💎 Pure QEC / Quantum Core Only (18)'],
+      ['p_noise', '🌡️ Pillar A: Online Noise/DEM Learning & RL Drift Control'],
+      ['p_decode', '🧩 Pillar B: qLDPC Trapping Sets & Dynamic Logic Decoding'],
+      ['p_compile', '⚔️ Pillar C: Lattice Surgery Compilation & Routing'],
+      ['p_code', '🧬 Pillar D: AI Discovery of QEC Codes & FT Circuits']
     ],
     cats: {
-      qec_core: 'QEC/Quantum Theory & Code Core',
-      qec_exp:  'QEC Decoder & Experiment Core',
-      hw_base:  'Eng. Tools & HW Baselines',
-      ai_tool:  'Non-Quantum: AI/CS Tools',
-      sota_ai:  'AI for QEC Frontier SOTA',
-      aux_ref:  'Dashed: Anchors / Non-QEC Refs'
+      qec_core: 'QEC / FTQC Theory & Code Core',
+      qec_prob: 'Experiments & Classical-Limit QEC Problems',
+      tool_sim: 'QEC Simulation & Classical Baselines',
+      ai_sol:   'Problem-Driven AI Solutions',
+      aux_ref:  'Dashed: Mastered Anchors'
     },
     dagStages: [
-      'Stage 1 (W1–W2)\nOverview + Origins + Stim',
-      'Stage 2 (W3–W4)\nMLD Ceiling + HW Mismatch',
-      'Stage 3 (W5–W7)\nLattice Surgery + HW Wall + Calib.',
-      'Stage 4 (W8–W9)\nqLDPC Loops + Relay-BP',
-      'Stage 5 (W10–W12)\nDynamic Logic + SOTA AI'
+      'Stage 1 (W1–W2)\nQEC First Principles + Stim',
+      'Stage 2 (W3–W4)\nMLD Ceiling + Real Noise',
+      'Stage 3 (W5–W6)\nDynamic FTQC + Lattice Surgery',
+      'Stage 4 (W7–W9)\n4 Classical-Limit QEC Problems',
+      'Stage 5 (W10–W12)\n4 AI-Advantage Solutions'
     ],
     orderStages: {
-      1: 'Stage 1 (W1–W2) | Overview + Origins + Stim',
-      2: 'Stage 2 (W3–W4) | MLD Ceiling + HW Mismatch',
-      3: 'Stage 3 (W5–W7) | Lattice Surgery + HW Wall + Calib.',
-      4: 'Stage 4 (W8–W9) | qLDPC Loops + Relay-BP',
-      5: 'Stage 5 (W10–W12) | Dynamic Logic + SOTA AI'
+      1: 'Stage 1 (W1–W2) | QEC First Principles + Stim',
+      2: 'Stage 2 (W3–W4) | MLD Ceiling + Real Noise',
+      3: 'Stage 3 (W5–W6) | Dynamic FTQC + Lattice Surgery',
+      4: 'Stage 4 (W7–W9) | 4 Classical-Limit QEC Problems',
+      5: 'Stage 5 (W10–W12) | 4 AI-Advantage Solutions'
     }
   }
 };
 
 const CAT_STYLE = {
   qec_core: { fill: '#10b981', stroke: '#047857', bg: 'rgba(16,185,129,0.15)', text: '#059669' },
-  qec_exp:  { fill: '#0ea5e9', stroke: '#0369a1', bg: 'rgba(14,165,233,0.15)', text: '#0284c7' },
-  hw_base:  { fill: '#f59e0b', stroke: '#b45309', bg: 'rgba(245,158,11,0.16)', text: '#b45309' },
-  ai_tool:  { fill: '#8b5cf6', stroke: '#6d28d9', bg: 'rgba(139,92,246,0.15)', text: '#7c3aed' },
-  sota_ai:  { fill: '#ef4444', stroke: '#b91c1c', bg: 'rgba(239,68,68,0.15)',  text: '#dc2626' },
+  qec_prob: { fill: '#0ea5e9', stroke: '#0369a1', bg: 'rgba(14,165,233,0.15)', text: '#0284c7' },
+  tool_sim: { fill: '#f59e0b', stroke: '#b45309', bg: 'rgba(245,158,11,0.16)', text: '#b45309' },
+  ai_sol:   { fill: '#ef4444', stroke: '#b91c1c', bg: 'rgba(239,68,68,0.15)',  text: '#dc2626' },
   aux_ref:  { fill: '#64748b', stroke: '#334155', bg: 'rgba(100,116,139,0.16)',text: '#475569' }
 };
 
 const NODES = [
-  { id:'battistel23', order:1, stage:1, week:'W1', cat:'hw_base', r:25,
-    short:{ zh:'Battistel 2023\n实时解码总纲', ja:'Battistel 2023\n実時間復号俯瞰', en:'Battistel 2023\nReal-Time Overview' },
-    title:'Real-time decoding for FTQC: progress, challenges & outlook',
-    cite:'F. Battistel, C. Chamberland, K. Johar, R. Overwater, F. Sebastiano, L. Skoric, Y. Ueno, M. Usman — Nano Futures 7, 032003 (2023) / arXiv:2303.00054',
-    why:{
-      zh:'唯一将“读出—低温/室温 I/O—解码—控制反馈”放进同一张端到端时间预算表的系统总纲，先建全栈延迟坐标系。',
-      ja:'測定・極低温/室温I/O・復号・制御フィードバックを同一の遅延予算図に統合した唯一の俯瞰論文。',
-      en:'Only single-paper map unifying readout, cryo/room-temp I/O, decoding, and control feedback into one end-to-end latency budget.'
-    },
-    pitfall:{
-      zh:'把解码器硬压到 200 ns 却忽视通信/读出 I/O 已吃掉大半周期，或把单轮吞吐率混同为端到端反应时间。',
-      ja:'復号演算だけ 200 ns にしても通信・読出し遅延を見落とし、スループットと反応時間を混同する。',
-      en:'Optimizing compute to 200 ns while ignoring dominant readout/I/O overhead, or conflating throughput with reaction time.'
-    },
-    depth:{
-      zh:'硬上限 1.5–2h：精读 Sec. 2–4 延迟与 I/O 拆解；直接跳过 2022 旧硬件对比表（已被 #20/#21/#27 改写）。',
-      ja:'上限 1.5–2h：Sec.2–4 の遅延・I/O 分解を精読；2022年旧復号器比較表は完全スキップ（#20/#21/#27 で更新済）。',
-      en:'Cap 1.5–2h: Read Sec. 2–4 latency/I/O breakdown; skip 2022 decoder tables (superseded by #20/#21/#27).'
-    },
-    boundary:{
-      zh:'属 2023 年初工程综述入口，非原创理论 Core；严禁引用其旧硬件性能数字。',
-      ja:'2023年初頭の工学サーベイであり理論 Core ではない。旧ハードウェア数値の引用は禁止。',
-      en:'Early-2023 review (not theory Core); do not cite its outdated 2022 hardware baselines.'
-    },
-    tracks:['thesis1','thesis2','thesis3','lattice']
-  },
-  { id:'knill97', order:2, stage:1, week:'W1', cat:'qec_core', r:21,
-    short:{ zh:'Knill–Laflamme 97\n+ 阈值定理起源', ja:'Knill–Laflamme 97\n+ しきい値定理', en:'Knill–Laflamme 97\n+ Threshold Thm' },
+  // Stage 1: QEC First Principles + Stim (6 papers)
+  { id:'knill97', order:1, stage:1, week:'W1', cat:'qec_core', r:22,
+    short:{ zh:'Knill–Laflamme 97\nQEC 条件&阈值起源', ja:'Knill–Laflamme 97\nQEC条件&しきい値', en:'Knill–Laflamme 97\nQEC Conditions' },
     title:'Theory of quantum error-correcting codes (+ Shor 1995 / Steane 1996 / Threshold Theorem)',
     cite:'E. Knill & R. Laflamme — Phys. Rev. A 55, 900–911 (1997); with P. Shor (PRA 1995), A. Steane (PRL 1996), D. Aharonov & M. Ben-Or (STOC 1997 / SIAM J. Comput. 2008)',
     why:{
-      zh:'交付 3 条不可替代的第一性红线：错误靠投影离散化、KL 充要条件 PE_a†E_bP=C_abP、以及阈值定理的局域独立噪声前提。',
-      ja:'①射影測定による誤り離散化、②KL 必要十分条件 PE_a†E_bP=C_abP、③しきい値定理の独立ノイズ前提という3大原理を確立。',
-      en:'Establishes 3 irreplaceable first principles: error discretization, Knill–Laflamme conditions, and local-independent noise assumptions of the Threshold Theorem.'
+      zh:'【真正开局第 1 课】确立 QEC 三大第一性红线：投影离散化、KL 充要条件 PE_a†E_bP=C_abP（同时也是 AI 码发现的直接奖励函数！）与阈值定理独立噪声假设。',
+      ja:'【真の第1講】射影離散化・KL 必要十分条件（AI 符号発見の報酬関数そのもの！）・しきい値定理の独立ノイズ前提を確立。',
+      en:'[True Entry Point] Establishes error discretization, Knill–Laflamme conditions (directly used as the RL reward in AI code discovery!), and Threshold Theorem assumptions.'
     },
     pitfall:{
-      zh:'面对物理审稿人追问“为何真机泄漏（Leakage）与相关底噪会击穿经典假设”时答不上来，或盲用阈值定理外推。',
-      ja:'「実機リーケージや相関誤りフロアがなぜ古典仮定を破るか」を物理査読者に問われ答えられず、しきい値外推を誤用する。',
-      en:'Unable to explain why leakage and correlated error floors violate classical threshold assumptions, or over-extrapolating LER.'
+      zh:'不懂为何真机泄漏/相干错会打破经典假设，也看不懂 AI 码发现论文（#25）如何用 KL 条件构造可计算奖励。',
+      ja:'実機リーケージがなぜ古典仮定を破るか、また AI 符号発見（#25）がどう KL 条件を報酬化するか理解できない。',
+      en:'Cannot explain why leakage/coherent errors break classical assumptions, nor how RL code discovery (#25) computes KL rewards.'
     },
     depth:{
-      zh:'PhD 止损卡 45–60 min：只抓 KL 条件、离散化与阈值前提；严禁陷进完整正交性证明与早期串联码递归构造。',
-      ja:'PhD 損切り 45–60分：KL 条件・離散化・しきい値前提のみ把握；直交性証明や連結符号の再帰構成は完全スキップ。',
-      en:'Hard cap 45–60 min: Grasp KL conditions, discretization & threshold assumptions only; skip full proofs & concatenated constructions.'
+      zh:'45–60 min 边界卡：只抓 KL 条件、错误离散化与阈值前提；跳过完整正交证明与串联码构造。',
+      ja:'45–60分カード：KL 条件・離散化・しきい値前提のみ；直交性証明と連結符号構成は省略。',
+      en:'45–60 min card: Grasp KL conditions, discretization & threshold assumptions; skip proofs & concatenated codes.'
     },
-    tracks:['pure_qec','thesis1','thesis2','thesis3','lattice']
+    tracks:['pure_qec','p_noise','p_decode','p_compile','p_code']
   },
-  { id:'gottesman97', order:3, stage:1, week:'W1', cat:'qec_core', r:23,
-    short:{ zh:'Gottesman 1997\n稳定子形式体系', ja:'Gottesman 1997\nスタビライザ形式', en:'Gottesman 1997\nStabilizer Codes' },
+  { id:'gottesman97', order:2, stage:1, week:'W1', cat:'qec_core', r:24,
+    short:{ zh:'Gottesman 1997\n稳定子与简并性', ja:'Gottesman 1997\nスタビライザ&縮退', en:'Gottesman 1997\nStabilizer Codes' },
     title:'Stabilizer Codes and Quantum Error Correction (Ch. 2–3 + N&C Ch. 10)',
     cite:'Daniel Gottesman — Caltech PhD Thesis (1997); pair with Nielsen & Chuang Ch. 10',
     why:{
-      zh:'稳定子群、CSS 校验矩阵与量子简并性（Degeneracy）的数学源头——直接决定神经解码器必须学逻辑陪集而非物理错误。',
-      ja:'スタビライザ群・CSS 検査行列・量子縮退（Degeneracy）の原典。NN 復号器が物理誤りでなく論理剰余類を学ぶべき根拠。',
-      en:'Mathematical origin of stabilizer groups, CSS checks, and degeneracy—dictating why neural decoders must predict logical cosets, not raw physical errors.'
+      zh:'整个 QEC 领域的共同数学母语：稳定子群、CSS 校验矩阵、逻辑算符与量子简并性（Degeneracy）。',
+      ja:'全 QEC 分野の共通数学言語：スタビライザ群・CSS 検査行列・論理演算子・量子縮退（Degeneracy）。',
+      en:'Universal mathematical language of QEC: stabilizer groups, CSS parity-check matrices, logical operators, and degeneracy.'
     },
     pitfall:{
-      zh:'把 QEC 当经典最小汉明距离译码，用普通物理比特 MSE/BCE 训练网络，被简并等价类撕碎梯度导致精度惨败。',
-      ja:'QEC を古典最小ハミング距離復号と誤認し物理ビット損失で学習させ、縮退等価類により精度が崩壊する。',
-      en:'Treating QEC as classical minimum-distance decoding with raw physical-bit losses, destroying accuracy under degeneracy.'
+      zh:'把量子纠错混同为经典线性码最小距离译码，看不懂简并性为何让经典 BP 卡死、让普通交叉熵失效。',
+      ja:'量子誤り訂正を古典最小距離復号と混同し、縮退がなぜ BP 停止や通常損失崩壊を招くか理解できない。',
+      en:'Conflating QEC with classical minimum-distance decoding, missing why degeneracy breaks naive BP and raw cross-entropy.'
     },
     depth:{
-      zh:'精读 Ch. 2–3（3–4h，配合 N&C Ch.10）：吃透稳定子、逻辑算符与简并性；跳过早期非拓扑码与高维群构造。',
-      ja:'Ch.2–3 精読（3–4h、N&C Ch.10 併用）：スタビライザ・論理演算子・縮退を習得；初期非トポロジカル符号は省略。',
-      en:'Deep read Ch. 2–3 (3–4h with N&C Ch. 10): Master stabilizers, logical ops & degeneracy; skip non-topological/high-dim codes.'
+      zh:'精读 Ch. 2–3（3–4h，配 N&C Ch.10）；跳过早期非拓扑码与高维群论细节。',
+      ja:'Ch.2–3 精読（3–4h、N&C Ch.10 併用）；初期非トポロジカル符号や高次群論は省略。',
+      en:'Deep read Ch. 2–3 (3–4h with N&C Ch. 10); skip early non-topological codes.'
     },
-    tracks:['pure_qec','thesis1','thesis2','thesis3','lattice']
+    tracks:['pure_qec','p_noise','p_decode','p_compile','p_code']
   },
-  { id:'fowler12', order:4, stage:1, week:'W1', cat:'qec_core', r:23,
-    short:{ zh:'Fowler 2012\n表面码工程圣经', ja:'Fowler 2012\n表面符号バイブル', en:'Fowler 2012\nSurface Codes' },
+  { id:'fowler12', order:3, stage:1, week:'W1', cat:'qec_core', r:23,
+    short:{ zh:'Fowler 2012\n表面码与 Hook Error', ja:'Fowler 2012\n表面符号&Hook誤り', en:'Fowler 2012\nSurface Codes' },
     title:'Surface codes: Towards practical large-scale quantum computation',
     cite:'A. G. Fowler, M. Mariantoni, J. M. Martinis, A. N. Cleland — Phys. Rev. A 86, 032324 (2012)',
     why:{
-      zh:'电路级表面码工程圣经：阐明校验提取 CNOT 门序如何催生 Hook Errors（时空对角关联错）并决定有效码距。',
-      ja:'回路レベル表面符号のバイブル。シンドローム抽出 CNOT 順序が Hook Error（時空対角相関誤り）を生む機構を明示。',
-      en:'Circuit-level surface-code bible explaining how syndrome-extraction CNOT scheduling creates Hook Errors that halve effective distance.'
+      zh:'表面码电路级工程圣经：吃透校验提取门序如何引发 Hook Errors 并决定有效码距。',
+      ja:'表面符号の回路レベル聖典：シンドローム抽出ゲート順序が Hook Error を生み実効距離を左右する原理を解明。',
+      en:'Circuit-level surface-code bible explaining how syndrome-extraction CNOT schedules create Hook Errors.'
     },
     pitfall:{
-      zh:'停留在码容量/唯象玩具噪声下评估 AI 解码器、漏掉电路级 Hook Error，2026 年顶会直接秒拒。',
-      ja:'符号容量モデル等の簡易ノイズのみで AI 復号器を評価し Hook Error を欠落させ、トップ会議で即リジェクトされる。',
-      en:'Evaluating AI decoders on toy code-capacity noise without circuit-level Hook Errors—instant reject at top venues.'
+      zh:'停留在理想码容量模型，忽略电路级错误传播，导致后续编码、解码与线路设计脱离物理现实。',
+      ja:'符号容量モデルに留まり回路レベルの誤り伝播を見落とすと、符号・復号・回路設計すべてが現実から乖離する。',
+      en:'Staying in toy code-capacity models without circuit-level error propagation invalidates downstream research.'
     },
     depth:{
-      zh:'精读 Sec. II–V（3h）：吃透校验线路时序与 Hook Errors；彻底跳过已淘汰的 Braiding 逻辑门章节。',
-      ja:'Sec. II–V 精読（3h）：抽出回路順序と Hook Error を習得；時代遅れの Braiding 論理ゲート章は完全スキップ。',
-      en:'Deep read Sec. II–V (3h): Syndrome circuits & Hook Errors; completely skip obsolete braiding logical gates.'
+      zh:'精读 Sec. II–V（3h）：校验线路时序与 Hook Errors；彻底跳过过时的 Braiding 逻辑门。',
+      ja:'Sec.II–V 精読（3h）：抽出回路と Hook Error；時代遅れの Braiding 論理ゲートは完全スキップ。',
+      en:'Deep read Sec. II–V (3h): Syndrome circuits & Hook Errors; completely skip legacy braiding.'
     },
-    tracks:['pure_qec','thesis2','thesis3','lattice']
+    tracks:['pure_qec','p_noise','p_decode','p_compile','p_code']
   },
-  { id:'aaronson04', order:5, stage:1, week:'W2', cat:'qec_core', r:20,
+  { id:'aaronson04', order:4, stage:1, week:'W2', cat:'qec_core', r:20,
     short:{ zh:'Aaronson 2004\n稳定子仿真&Pauli Frame', ja:'Aaronson 2004\n高速仿真&Pauli Frame', en:'Aaronson 2004\nStabilizer Sim & PF' },
     title:'Improved simulation of stabilizer circuits',
     cite:'Scott Aaronson & Daniel Gottesman — Phys. Rev. A 70, 052328 (2004)',
     why:{
-      zh:'确立 Clifford 多项式表仿真（Stim 内核）与 Pauli Frame 软件追踪原理——无需每轮下发物理纠正脉冲。',
-      ja:'Clifford 多項式時間表シミュレーション（Stim の核）と、毎ラウンド物理訂正パルスを不要にする Pauli Frame 追跡を確立。',
-      en:'Establishes polynomial Clifford tableau simulation (Stim’s engine) and classical Pauli Frame tracking without per-round physical feedback.'
+      zh:'解释 Stim 为何能经典多项式级极速采样，以及 Pauli Frame 软件追踪为何让 Clifford 纠错无需每轮物理反馈。',
+      ja:'Stim の多項式高速サンプリング原理と、Clifford 範囲では毎輪物理訂正を不要にする Pauli Frame 追跡を確立。',
+      en:'Explains Stim’s fast tableau simulation and why Pauli Frame tracking eliminates per-round physical feedback for Cliffords.'
     },
     pitfall:{
-      zh:'误以为每 1 µs 必须向超导比特下发物理反馈纠正门，把整个解码—控制硬件接口彻底画错。',
-      ja:'毎 1 µs 物理訂正ゲートを打つ必要があると誤解し、復号器―制御装置間のハードウェアインタフェース設計を誤る。',
-      en:'Assuming physical correction pulses must fire every 1 µs, fundamentally misdesigning the decoder-to-control interface.'
+      zh:'误以为每轮 QEC 都必须立即下发物理纠正脉冲，混淆静态存储与动态非 Clifford 电路的控制边界。',
+      ja:'毎輪必ず物理訂正パルスが必要と誤認し、静的メモリと動的非 Clifford 回路の制御境界を混同する。',
+      en:'Assuming physical feedback is needed every cycle, confusing Clifford tracking with adaptive non-Clifford requirements.'
     },
     depth:{
-      zh:'精读 Sec. II–III（1.5h）：抓 Tableau 更新与 Pauli Frame 机制；略过底层算法常数级加速与复杂性证明。',
-      ja:'Sec. II–III 精読（1.5h）：表更新則と Pauli Frame 機構を把握；計算量証明や定数倍高速化の細部は省略。',
-      en:'Read Sec. II–III (1.5h): Tableau updates & Pauli Frame tracking; skip complexity-theory proofs.'
+      zh:'精读 Sec. II–III（1.5h）：Tableau 更新与 Pauli Frame；跳过复杂性定理证明。',
+      ja:'Sec.II–III 精読（1.5h）：表更新と Pauli Frame；計算量定理の細部証明は省略。',
+      en:'Read Sec. II–III (1.5h): Tableau rules & Pauli Frame; skip complexity proofs.'
     },
-    tracks:['pure_qec','thesis1','thesis2','thesis3','lattice']
+    tracks:['pure_qec','p_noise','p_decode','p_compile','p_code']
   },
-  { id:'stim21', order:6, stage:1, week:'W2', cat:'hw_base', r:23,
-    short:{ zh:'Stim 2021\n电路级仿真引擎', ja:'Stim 2021\n回路レベルシミュレータ', en:'Stim 2021\nCircuit Simulator' },
+  { id:'stim21', order:5, stage:1, week:'W2', cat:'tool_sim', r:23,
+    short:{ zh:'Stim 2021\n电路级仿真与 .dem', ja:'Stim 2021\n回路仿真と .dem', en:'Stim 2021\nCircuit Simulator' },
     title:'Stim: a fast stabilizer circuit simulator',
     cite:'Craig Gidney — Quantum 5, 497 (2021)',
     why:{
-      zh:'现代电路级 QEC 仿真与 Detector Error Model（.dem 超图）的行业事实标准，是经典与 AI 解码器的共同数据底座。',
-      ja:'現代回路レベル QEC シミュレーションと .dem ハイパーグラフの事実上の標準。古典・AI 復号器共通のデータ基盤。',
-      en:'Industry standard for circuit-level QEC simulation and Detector Error Model (.dem) hypergraphs shared by classical and AI decoders.'
+      zh:'现代 QEC 仿真与 Detector Error Model（.dem 超图）的行业标准，是解码、噪声学习与线路验证的共同实验台。',
+      ja:'現代 QEC シミュレーションと .dem ハイパーグラフの事実標準。復号・ノイズ学習・回路検証の共通実験台。',
+      en:'De facto QEC simulation engine and .dem hypergraph standard shared across decoding, noise learning, and circuit verification.'
     },
     pitfall:{
-      zh:'自写慢速有 Bug 的噪声采样器，或看不懂 .dem 超边因果，导致实验基准与业内完全不可比。',
-      ja:'自作の低速シミュレータでバグを混入させたり .dem 構造を理解せず、既存研究と比較不能な実験になる。',
-      en:'Writing buggy custom samplers or misreading .dem hyperedges, making experimental results incomparable to literature.'
+      zh:'不懂 Detector 与 .dem 超边语义，实验结果无法与业内基准对齐。',
+      ja:'Detector と .dem 超辺の物理的意味を理解できず、既存研究と比較可能な実験が組めない。',
+      en:'Misinterpreting detectors and .dem hyperedges leaves experiments non-reproducible and incomparable.'
     },
     depth:{
-      zh:'边读边写码（2–3h）：亲手导出 d=3,5 表面码 .dem 并手算超边；跳过底层 SIMD 位操作实现细节。',
-      ja:'実装並行精読（2–3h）：d=3,5 の .dem を実際に生成し超辺を確認；SIMD ビット演算実装の細部は省略。',
-      en:'Hands-on read (2–3h): Generate d=3,5 .dem hypergraphs & verify edges; skip low-level SIMD bit-packing internals.'
+      zh:'边读边动手（2–3h）：亲手跑通 d=3,5 表面码并导出 .dem；跳过底层 SIMD 位实现。',
+      ja:'実装並行（2–3h）：d=3,5 の .dem を出力して確認；SIMD ビット演算実装は省略。',
+      en:'Hands-on (2–3h): Generate d=3,5 .dem hypergraphs; skip SIMD implementation details.'
     },
     boundary:{
-      zh:'属核心工程仿真软件工具，非 QEC 理论 Core。',
-      ja:'実験用ソフトウェア基盤ツールであり、QEC 理論 Core ではない。',
-      en:'Core simulation engineering tool, not a QEC theory core paper.'
+      zh:'核心科研实验工具，非 QEC 理论 Core。',
+      ja:'研究用シミュレータツールであり QEC 理論 Core ではない。',
+      en:'Core research tool rather than a QEC theory Core paper.'
     },
-    tracks:['thesis1','thesis2','thesis3','lattice']
+    tracks:['p_noise','p_decode','p_compile','p_code']
   },
-  { id:'pymatching25', order:7, stage:1, week:'W2', cat:'hw_base', r:22,
-    short:{ zh:'PyMatching v2\nSparse Blossom', ja:'PyMatching v2\nSparse Blossom', en:'PyMatching v2\nSparse Blossom' },
-    title:'PyMatching & Sparse Blossom (MWPM Golden Classical Baseline)',
+  { id:'pymatching25', order:6, stage:1, week:'W2', cat:'tool_sim', r:21,
+    short:{ zh:'PyMatching v2\nMWPM 黄金基线', ja:'PyMatching v2\nMWPM 黄金基準', en:'PyMatching v2\nMWPM Baseline' },
+    title:'PyMatching & Sparse Blossom (Correlated MWPM Classical Baseline)',
     cite:'Oscar Higgott (ACM TQC 2022) & Oscar Higgott, Craig Gidney — Quantum 9, 1581 (2025)',
     why:{
-      zh:'单核百万轮/秒级精确 MWPM 与 Correlated MWPM 黄金经典基线——表面码所有 AI 解码器必须跨过的第一条红线。',
-      ja:'単一コア毎秒100万ラウンド級の厳密 MWPM および Correlated MWPM の黄金古典基準。全表面符号 AI の必須対比軸。',
-      en:'Million-rounds/core-sec exact MWPM and Correlated MWPM golden baseline—the mandatory first benchmark for surface-code AI.'
+      zh:'表面码经典解码黄金基线（含 Correlated MWPM），用来精准标定经典图论方法在表面码上能做到多好。',
+      ja:'表面符号古典復号の黄金基準（Correlated MWPM 含む）。古典グラフ理論の到達点を正確に把握する基準尺。',
+      en:'Golden classical baseline (including Correlated MWPM) defining exactly how strong graph matching already is on surface codes.'
     },
     pitfall:{
-      zh:'拿 2020 年未关联慢版 MWPM 当靶子吹“AI 精度速度双杀”，在谷本组会或审稿中当场社死。',
-      ja:'2020年頃の低速・非相関 MWPM を比較対象にして AI の優位を主張し、査読やゼミで即座に論破される。',
-      en:'Benchmarking against slow uncorrelated MWPM to claim massive AI speedups/accuracy gains—instant credibility loss.'
+      zh:'在经典 MWPM 已经近最优的理想表面码上硬上复杂 AI，做出没有物理增量的工作。',
+      ja:'古典 MWPM がほぼ最適な理想表面符号に複雑 AI を投入し、物理的意義の薄い研究に陥る。',
+      en:'Throwing heavy AI at ideal surface codes where classical MWPM is already near-optimal.'
     },
     depth:{
-      zh:'精读原理 + 跑通代码（2h）：掌握边权 ln((1-p)/p)、Sparse Blossom 剪枝与关联重加权；跳过 C++ 底层指针优化。',
-      ja:'原理精読＋実測（2h）：辺重み・Sparse Blossom 枝刈り・相関再重み付けを習得；C++ 最適化細部は省略。',
-      en:'Read + run (2h): Edge weights, Sparse Blossom pruning & correlated reweighting; skip low-level C++ pointer internals.'
+      zh:'原理 + 实操（2h）：掌握边权与关联重加权；跳过 C++ 底层优化细节。',
+      ja:'原理＋実測（2h）：辺重みと相関再重み付けを把握；C++ 最適化細部は省略。',
+      en:'Read + run (2h): Edge weights & correlated reweighting; skip C++ internals.'
     },
     boundary:{
-      zh:'属经典软件解码工程基线。',
-      ja:'古典ソフトウェア復号器の標準ベンチマーク基盤。',
-      en:'Classical software decoder engineering baseline.'
+      zh:'经典软件解码基准工具。',
+      ja:'古典ソフトウェア復号ベンチマーク基盤。',
+      en:'Classical software decoder baseline.'
     },
-    tracks:['thesis2','thesis3','lattice']
+    tracks:['p_noise','p_decode']
   },
-  { id:'dennis02', order:8, stage:2, week:'W3', cat:'qec_core', r:22,
+  // Stage 2: Topology, MLD Ceiling & Real Hardware Noise (3 papers)
+  { id:'dennis02', order:7, stage:2, week:'W3', cat:'qec_core', r:22,
     short:{ zh:'Dennis 2002\n+ Kitaev 2003', ja:'Dennis 2002\n+ Kitaev 2003', en:'Dennis 2002\n+ Kitaev 2003' },
     title:'Topological quantum memory (+ Kitaev 2003 Toric Code)',
     cite:'E. Dennis, A. Kitaev, A. Landahl, J. Preskill — J. Math. Phys. 43, 4452 (2002); A. Kitaev — Ann. Phys. 303, 2 (2003)',
     why:{
-      zh:'确立含噪表面码 3D 时空匹配、随机规范伊辛相变阈值映射，以及 2D+1D 局部平移不变几何归纳偏置的物理源头。',
-      ja:'測定誤り込み 3D 時空 MWPM・ランダムゲージイジング模型相転移・2D+1D 局所並進不変帰納バイアスの物理的源泉。',
-      en:'Origin of 3D spacetime MWPM with measurement noise, RBIM statistical-mechanics thresholds, and local translation-invariant inductive bias.'
+      zh:'将含测量噪声的表面码归约为 3D 时空匹配并建立统计相变阈值映射，奠定拓扑局域性与对称性直觉。',
+      ja:'測定誤り込み 3D 時空マッチングと統計力学相転移しきい値を確立し、トポロジカル局所性と対称性の直感を与える。',
+      en:'Establishes 3D spacetime matching with measurement noise, stat-mech threshold mapping, and topological locality/symmetry.'
     },
     pitfall:{
-      zh:'不懂时间维测量错与空间数据错等价性，拿稠密全连接/全局注意力硬套表面码，炸掉片上 SRAM 且跨码距外推崩盘。',
-      ja:'時空対称性や局所性を無視し全結合/大域 Attention を適用して SRAM を消費し尽くし、符号距離外挿も失敗する。',
-      en:'Ignoring spacetime locality with dense global attention—blowing up SRAM and failing cross-distance generalization.'
+      zh:'不懂时间维与空间维错误对称性，设计码形变、解码器或时空窗口时破坏拓扑结构。',
+      ja:'時空対称性と局所性を理解せず、符号変形・復号・時空窓設計でトポロジ構造を壊してしまう。',
+      en:'Ignoring spacetime symmetry and locality when designing decoders, code deformations, or spacetime windows.'
     },
     depth:{
-      zh:'硬止损 3.5–4.5h：Dennis 精读 Sec.II–III + IV.A–B；Kitaev 30 min 速览 Sec.2–3；严禁陷进 4D Toric/伊辛积分/非阿贝尔任意子与 TQFT。',
-      ja:'損切り 3.5–4.5h：Dennis Sec.II–III・IV.A–B 精読＋Kitaev Sec.2–3 速読；4D Toric・イジング積分・非可換エニオン/TQFT は厳禁。',
-      en:'Hard cap 3.5–4.5h: Dennis Sec. II–III & IV.A–B + Kitaev Sec. 2–3 (30 min); skip 4D toric, Ising integrals & non-Abelian TQFT.'
+      zh:'硬止损 3.5–4.5h：Dennis Sec.II–III + IV.A–B，Kitaev 30 min 速览 Sec.2–3；跳过 4D Toric、伊辛积分与非阿贝尔 TQFT。',
+      ja:'損切り 3.5–4.5h：Dennis Sec.II–III・IV.A–B＋Kitaev Sec.2–3；4D Toric・イジング積分・非可換 TQFT は省略。',
+      en:'Hard cap 3.5–4.5h: Dennis Sec. II–III & IV.A–B + Kitaev Sec. 2–3; skip 4D toric, Ising integrals & TQFT.'
     },
-    tracks:['pure_qec','thesis2','thesis3']
+    tracks:['pure_qec','p_decode','p_code']
   },
-  { id:'bsv14', order:9, stage:2, week:'W3', cat:'qec_core', r:21,
+  { id:'bsv14', order:8, stage:2, week:'W3', cat:'qec_core', r:21,
     short:{ zh:'BSV 2014\n张量网络 MLD 上限', ja:'BSV 2014\nテンソル網 MLD 上限', en:'BSV 2014\nTensor-Net MLD' },
     title:'Efficient algorithms for maximum likelihood decoding in the surface code',
     cite:'Sergey Bravyi, Martin Suchara, Alexander Vargo — Phys. Rev. A 90, 032326 (2014)',
     why:{
-      zh:'MPS 张量网络近似最大似然解码（MLD），确立已知噪声模型下表面码不可逾越的精度天花板，量化 MWPM 差距。',
-      ja:'MPS テンソル網による近似最尤復号（MLD）で既知ノイズ下の理論精度上限を画定し、MWPM との縮退ギャップを定量化。',
-      en:'MPS tensor-network approximate MLD establishing the optimal surface-code accuracy ceiling and quantifying MWPM’s degeneracy gap.'
+      zh:'确立已知噪声模型下表面码的近似最大似然（MLD）精度天花板，看清理想 Pauli 噪声下 MWPM 与最优解的真实差距。',
+      ja:'既知ノイズ下の表面符号の近似最尤復号（MLD）上限を画定し、理想ノイズ下で MWPM と最適解の差を定量化。',
+      en:'Sets the approximate MLD accuracy ceiling under known noise, showing how narrow the gap above MWPM really is for ideal Pauli noise.'
     },
     pitfall:{
-      zh:'在理想 Pauli 噪声下盲目高估神经解码器的精度红利，或把打赢 MWPM 吹成“突破最优上限”。',
-      ja:'理想 Pauli ノイズ下で NN 復号の精度利得を過大評価したり、MWPM 超えを「理論上限突破」と誇張してしまう。',
-      en:'Overestimating neural accuracy headroom under ideal Pauli noise or claiming to beat optimal decoding when only beating MWPM.'
+      zh:'误以为理想表面码上有巨大的 AI 精度提升空间，白白卷进物理红利极窄的赛道。',
+      ja:'理想表面符号に巨大な AI 精度余地があると誤解し、物理的利得の薄い領域に時間を浪費する。',
+      en:'Overestimating AI accuracy headroom on ideal Pauli surface codes instead of targeting where classical assumptions fail.'
     },
     depth:{
-      zh:'精读核心思想（1.5h）：抓陪集求和（#P 难）与 2D MPS 近似天花板结论；跳过张量收缩代码细节。',
-      ja:'核心精読（1.5h）：剰余類和（#P 困難）と 2D MPS 近似上限を把握；テンソル縮約の実装細部は省略。',
-      en:'Core read (1.5h): Coset-summation (#P-hard) & 2D MPS accuracy ceiling; skip tensor-contraction implementation details.'
+      zh:'精读核心思想（1.5h）：陪集求和（#P 难）与 2D MPS 天花板结论；跳过张量收缩代码细节。',
+      ja:'核心精読（1.5h）：剰余類和（#P 困難）と MPS 上限結論；テンソル縮約実装は省略。',
+      en:'Core read (1.5h): Coset summation & MPS ceiling; skip contraction implementation details.'
     },
-    tracks:['pure_qec','thesis2','thesis3']
+    tracks:['pure_qec','p_decode']
   },
-  { id:'willow25', order:10, stage:2, week:'W4', cat:'qec_exp', r:24,
-    short:{ zh:'Willow 2025\n真机噪声&DEM失配', ja:'Willow 2025\n実機ノイズ&DEM乖離', en:'Willow 2025\nReal-Device Noise' },
-    title:'Quantum error correction below the surface code threshold (+ leakage / soft-readout modeling)',
+  { id:'willow25', order:9, stage:2, week:'W4', cat:'qec_prob', r:24,
+    short:{ zh:'Willow 2025\n真机噪声/泄漏/底噪', ja:'Willow 2025\n実機ノイズ/リーケージ', en:'Willow 2025\nReal-Device Noise' },
+    title:'Quantum error correction below the surface code threshold',
     cite:'Google Quantum AI — Nature 638, 920–926 (2025; arXiv:2408.13687)',
     why:{
-      zh:'超导真机首次跨阈值指数抑错（Λ≈2.14），暴露真实物理战场：d=5 流式平均延迟 63 µs、泄漏主导误差与每小时级稀有相关底噪。',
-      ja:'超伝導実機初のしきい値以下指数抑圧（Λ≈2.14）。d=5 実時間 63 µs 遅延・リーケージ・1時間毎の稀な相関フロアという現実を提示。',
-      en:'First below-threshold superconducting QEC (Λ≈2.14), exposing real hardware reality: 63 µs d=5 streaming latency, leakage, and rare ~1/h correlated floors.'
+      zh:'【真实物理问题源头】超导真机首次跨阈值指数抑错（Λ≈2.14），同时暴露出解析模型最难处理的真实误差：泄漏、串扰、软读出与稀有相关底噪。',
+      ja:'【実機課題の原点】超伝導初のしきい値以下抑圧（Λ≈2.14）と同時に、解析モデルが苦手なリーケージ・クロストーク・軟読出し・相関フロアを実証。',
+      en:'[Source of Real Hardware Problems] Below-threshold QEC (Λ≈2.14) exposing where analytical models break: leakage, crosstalk, soft readout & correlated floors.'
     },
     pitfall:{
-      zh:'把 1.1 µs 周期误当端到端延迟，把理想 Pauli 仿真当真机，从而找不到 AI 真正胜过经典解码器的物理护城河。',
-      ja:'1.1 µs サイクルを端到端遅延と混同し、理想 Pauli 仿真を実機と同一視して AI の真の優位領域を見失う。',
-      en:'Confusing 1.1 µs cycle time with end-to-end latency or assuming Stim Pauli noise matches hardware—missing AI’s true niche.'
+      zh:'把 Stim 独立 Pauli 仿真当成真实量子芯片，完全看不到 AI 做噪声建模、在线漂移控制与软读出解码的真正不可替代性。',
+      ja:'Stim の独立 Pauli 仿真を実機と同一視し、ノイズ学習・ドリフト制御・軟読出しという AI 本来の優位領域を見落とす。',
+      en:'Equating independent Pauli simulation with real hardware, missing AI’s strongest physical niches in noise modeling and drift control.'
     },
     depth:{
-      zh:'精读正文 + 补充材料误差预算（3h）：紧盯延迟口径、泄漏与稀有底噪；跳过超导芯片微纳加工工艺。',
-      ja:'本文＋補足誤差予算精読（3h）：遅延定義・リーケージ・稀フロアを精査；超伝導チップ微細加工プロセスは省略。',
-      en:'Deep read main + supplementary error budget (3h): Latency metrics, leakage & error floors; skip fab/cryo hardware fabrication details.'
+      zh:'精读正文 + 补充材料误差预算（3h）：抓泄漏、串扰、漂移与稀有底噪来源；跳过芯片制备工艺。',
+      ja:'本文＋補足誤差予算精読（3h）：リーケージ・相関・ドリフト要因を把握；チップ微細加工は省略。',
+      en:'Deep read main + supplementary error budget (3h): Leakage, crosstalk & drift sources; skip fabrication details.'
     },
-    boundary:{
-      zh:'铁律：上神经解码器前，必先测经典软读出与泄漏感知 DEM 重加权基线。',
-      ja:'鉄則：NN 復号器導入前に古典的軟読出し・リーケージ考慮 DEM 重み更新を必ず検証する。',
-      en:'Rule: Always benchmark classical soft-readout & leakage-aware DEM reweighting before claiming neural gains.'
-    },
-    tracks:['pure_qec','thesis2','thesis3']
+    tracks:['pure_qec','p_noise','p_decode']
   },
-  { id:'bk05', order:11, stage:3, week:'W5', cat:'qec_core', r:20,
+  // Stage 3: Dynamic FTQC, Lattice Surgery & System Bottlenecks (6 papers)
+  { id:'bk05', order:10, stage:3, week:'W5', cat:'qec_core', r:20,
     short:{ zh:'Bravyi-Kitaev 05\n魔态蒸馏源头', ja:'Bravyi-Kitaev 05\n魔法状態蒸留の原点', en:'Bravyi-Kitaev 05\nMagic State Distill.' },
     title:'Universal quantum computation with ideal Clifford gates and noisy ancillas',
     cite:'Sergey Bravyi & Alexei Kitaev — Phys. Rev. A 71, 022316 (2005); with Eastin & Knill PRL (2009)',
     why:{
-      zh:'证明通用 FTQC 必建魔态蒸馏工厂，且 T 门注入处的自适应 Pauli 修正是全机 Reaction Time 硬延迟红线的源头。',
-      ja:'汎用 FTQC に魔法状態蒸留が不可欠な理由（Eastin–Knill）と、Tゲート注入の適応補正が反応時間制約を生む源泉を解明。',
-      en:'Proves magic-state distillation is required for universal FTQC and shows adaptive T-gate Pauli feed-forward creates the Reaction Time wall.'
+      zh:'证明通用 FTQC 必须依赖魔态蒸馏工厂，且 T 门注入处的自适应修正直接决定了容错电路的时序与资源瓶颈。',
+      ja:'汎用 FTQC に魔法状態蒸留が不可欠な理由と、Tゲート注入時の適応補正が回路スケジューリング・資源の主因となる構造を解明。',
+      en:'Explains why magic-state distillation factories are essential and how adaptive T-gate injection drives FTQC scheduling & overhead.'
     },
     pitfall:{
-      zh:'只做静态存储评测，被审稿人一句“静态内存离线解码就行，凭什么需要亚微秒硬件？”当场问死。',
-      ja:'静的メモリ評価だけに閉じこもり、「メモリならオフライン復号で十分では？」という査読者の致命的一撃に答えられない。',
-      en:'Evaluating only static memory and failing to answer the killer reviewer question: “Why do we need sub-µs hardware for quantum memory?”'
+      zh:'把 FTQC 狭隘理解为静态量子存储，忽略魔态工厂消耗了真实大规模算法 50% 以上的时空开销。',
+      ja:'FTQC を静的メモリと混同し、大規模アルゴリズムの時空体積の大半を占める魔法状態工場ボトルネックを見落とす。',
+      en:'Treating FTQC as static memory while ignoring that magic-state factories dominate large-scale algorithm spacetime overhead.'
     },
     depth:{
-      zh:'硬止损 1.5h：精读 Sec. I–II 魔态注入与自适应修正（附记 Eastin–Knill 结论）；绝不深推 15-to-1 里德-穆勒代数证明。',
-      ja:'損切り 1.5h：Sec.I–II の注入と適応補正を精読（Eastin–Knill は結論のみ）；15-to-1 代数証明はスキップ。',
-      en:'Hard cap 1.5h: Sec. I–II injection & feed-forward (+ Eastin–Knill takeaway); skip Reed–Muller distillation algebra.'
+      zh:'硬止损 1.5h：精读 Sec. I–II 注入与自适应修正（附 Eastin–Knill 结论）；跳过 15-to-1 代数证明。',
+      ja:'損切り 1.5h：Sec.I–II の注入と適応補正；15-to-1 の細部代数証明はスキップ。',
+      en:'Hard cap 1.5h: Sec. I–II injection & feed-forward (+ Eastin–Knill takeaway); skip Reed–Muller algebra.'
     },
-    tracks:['pure_qec','lattice','thesis2']
+    tracks:['pure_qec','p_compile']
   },
-  { id:'horsman12', order:12, stage:3, week:'W5', cat:'qec_core', r:22,
-    short:{ zh:'Horsman 2012\n格子手术奠基', ja:'Horsman 2012\n格子手術の原論文', en:'Horsman 2012\nLattice Surgery Origin' },
+  { id:'horsman12', order:11, stage:3, week:'W5', cat:'qec_core', r:22,
+    short:{ zh:'Horsman 2012\n格子手术开山作', ja:'Horsman 2012\n格子手術の原論文', en:'Horsman 2012\nLattice Surgery Origin' },
     title:'Surface code quantum computing by lattice surgery',
     cite:'Clare Horsman, Austin G. Fowler, Simon Devitt, Rodney Van Meter — New Journal of Physics 14, 123011 (2012; arXiv:1111.4022)',
     why:{
-      zh:'【格子手术四连 · 角色①：几何直觉】开山定义 2D 近邻补丁 Merge/Split 边界稳定子拼接与逻辑 CNOT，取代高开销 Braiding。',
-      ja:'【格子手術4連・役割①：幾何直感】2D 最近接パッチの Merge/Split による境界スタビライザ結合と論理 CNOT を初定義。',
-      en:'[LS 4-Pack · Role ①: Geometry] Original paper defining 2D-local patch Merge/Split boundary stabilizer stitching and logical CNOTs.'
+      zh:'格子手术（Lattice Surgery）开山 Core：首次用 2D 近邻补丁 Merge/Split 边界稳定子拼接实现逻辑 CNOT 与通用计算。',
+      ja:'格子手術（Lattice Surgery）の原典：2D 最近接パッチの Merge/Split による論理 CNOT と汎用計算を初定義。',
+      en:'Foundational Lattice Surgery paper defining 2D nearest-neighbor patch Merge/Split operations for logical CNOTs.'
     },
     pitfall:{
-      zh:'把多逻辑比特运算误当成几个孤立静态表面码各自解码，完全漏掉合并界面处的跨块边界稳定子演化。',
-      ja:'多論理ビット演算を独立した静的表面符号の並列復号と誤解し、結合境界のスタビライザ変化を見落とす。',
-      en:'Treating multi-qubit logic as isolated static patches, missing cross-patch stabilizer evolution across merge boundaries.'
+      zh:'把多逻辑比特容错计算误当成孤立静态块，看不懂动态边界稳定子如何拼接与演化。',
+      ja:'多論理量子ビット計算を孤立静的ブロックと誤認し、動的境界スタビライザの結合・分割を理解できない。',
+      en:'Viewing multi-qubit FTQC as isolated memory blocks without grasping merge/split boundary stabilizer evolution.'
     },
     depth:{
-      zh:'图解速读 1–1.5h：看透 Fig. 2–6 与 Sec. 2–3（Merge/Split 物理图像）；跳过已被 Litinski 取代的旧开销估算与 Braiding 对比。',
-      ja:'図解速読 1–1.5h：Fig.2–6 と Sec.2–3 で Merge/Split の幾何直感を掴む；旧資源見積り・Braiding 比較は省略。',
-      en:'Visual skim 1–1.5h: Fig. 2–6 & Sec. 2–3 Merge/Split intuition; skip legacy overhead counts & braiding comparisons.'
+      zh:'图解速读 1–1.5h：吃透 Fig. 2–6 与 Sec. 2–3；跳过已被 Litinski 取代的旧开销估算。',
+      ja:'図解速読 1–1.5h：Fig.2–6 と Sec.2–3；旧資源見積り・Braiding 比較は省略。',
+      en:'Visual skim 1–1.5h: Fig. 2–6 & Sec. 2–3; skip legacy overhead counts.'
     },
-    tracks:['pure_qec','lattice','thesis2']
+    tracks:['pure_qec','p_compile','p_decode']
   },
-  { id:'litinski19', order:13, stage:3, week:'W5', cat:'qec_core', r:23,
-    short:{ zh:'Litinski 2019\n格手术&反应时间', ja:'Litinski 2019\n格子手術&反応時間', en:'Litinski 2019\nGame of Surface Codes' },
+  { id:'litinski19', order:12, stage:3, week:'W5', cat:'qec_core', r:23,
+    short:{ zh:'Litinski 2019\n格手术时空体积', ja:'Litinski 2019\n格子手術と時空体積', en:'Litinski 2019\nGame of Surface Codes' },
     title:'A Game of Surface Codes: Large-Scale Quantum Computing with Lattice Surgery',
     cite:'Daniel Litinski — Quantum 3, 128 (2019)',
     why:{
-      zh:'【格子手术四连 · 角色②：系统红线】将格子手术抽象为全芯片时空体积，定量证明解码尾延迟（Reaction Time）直接锁死逻辑时钟频率。',
-      ja:'【格子手術4連・役割②：システム制約】格子手術を時空体積コストへ抽象化し、復号尾遅延（反応時間）が論理クロックを律速する構造を証明。',
-      en:'[LS 4-Pack · Role ②: System Redline] Compiles lattice surgery into spacetime volume, proving decoder tail latency sets logical clock speed.'
+      zh:'FTQC 体系结构标准抽象：将格子手术编译为逻辑时空体积（Q×T）、Pauli 乘积测量与反应时间约束。',
+      ja:'FTQC アーキテクチャ標準抽象：格子手術を論理時空体積（Q×T）・Pauli 積測定・反応時間制約へと体系化。',
+      en:'Standard FTQC architecture abstraction mapping lattice surgery to logical spacetime volume (Q×T), PPMs, and reaction time.'
     },
     pitfall:{
-      zh:'论文只报批量离线吞吐率而无视 Reaction Time 对整机时空体积的乘数放大——体系结构顶会致命口径错误。',
-      ja:'バッチ処理スループットのみを報告し、反応時間遅延がシステム全体の時空体積を乗算拡大する事実を落とす（アーキ会議で致命傷）。',
-      en:'Reporting offline batch throughput while ignoring Reaction Time’s multiplicative spacetime penalty—fatal at ISCA/HPCA/ASPLOS.'
+      zh:'无法把码开销、路由拥堵或解码尾延迟换算成整机算法时空体积 Q×T，缺乏体系结构级评估标尺。',
+      ja:'符号負荷・配線混雑・復号遅延をアルゴリズム全体の時空体積 Q×T へ換算できず、システム評価軸が欠落する。',
+      en:'Unable to translate code overhead, routing congestion, or reaction time into end-to-end spacetime volume Q×T.'
     },
     depth:{
-      zh:'核心精读 3–4h：吃透 Sec. 2–4（PPM、Reaction Time、快/慢块权衡）；略读繁琐的二维手工拼图布局案例。',
-      ja:'中核精読 3–4h：Sec.2–4（PPM・反応時間・高速/低速ブロック比較）を熟読；煩雑な2D手作業レイアウト例は流し読み。',
-      en:'Core deep read 3–4h: Sec. 2–4 (PPM, Reaction Time, fast/slow blocks); skim tedious 2D floorplan puzzle diagrams.'
+      zh:'核心精读 3–4h：吃透 Sec. 2–4（PPM、时空体积、魔态消费）；略读繁琐二维拼图案例。',
+      ja:'中核精読 3–4h：Sec.2–4（PPM・時空体積・魔法状態消費）；煩雑な2Dパズル配置例は流し読み。',
+      en:'Core deep read 3–4h: Sec. 2–4 (PPMs, spacetime volume, magic-state consumption); skim floorplan puzzles.'
     },
-    tracks:['pure_qec','lattice','thesis1','thesis2']
+    tracks:['pure_qec','p_compile','p_decode']
   },
-  { id:'chamberland22', order:14, stage:3, week:'W5', cat:'qec_core', r:21,
-    short:{ zh:'Chamberland 2022\n时域格手术解码', ja:'Chamberland 2022\n時空格子手術復号', en:'Chamberland 2022\nTwist-Free LS Decode' },
+  { id:'chamberland22', order:13, stage:3, week:'W6', cat:'qec_core', r:21,
+    short:{ zh:'Chamberland 2022\n动态格手术类时错', ja:'Chamberland 2022\n動的格子手術復号', en:'Chamberland 2022\nDynamic LS Decoding' },
     title:'Universal Quantum Computing with Twist-Free and Temporally Encoded Lattice Surgery',
     cite:'Christopher Chamberland & Earl T. Campbell — PRX Quantum 3, 010331 (2022; arXiv:2109.02746)',
     why:{
-      zh:'【格子手术四连 · 角色③：动态解码物理】揭示电路级格子手术中的类时错误（Timelike Errors）、合并边界有效码距退化与动态时空解码图。',
-      ja:'【格子手術4連・役割③：動的復号物理】回路レベル格子手術で生じる時間的誤り（Timelike Errors）と動的変形時空復号グラフを解明。',
-      en:'[LS 4-Pack · Role ③: Dynamic Decoding] Exposes circuit-level timelike errors, boundary distance drops, and dynamically deforming spacetime graphs.'
+      zh:'揭示电路级动态格子手术中的类时错误（Timelike Errors）、合并边界码距退化与动态变形时空图。',
+      ja:'回路レベル動的格子手術で生じる時間的誤り（Timelike Errors）・境界距離低下・動的変形時空復号グラフを解明。',
+      en:'Reveals circuit-level timelike errors, merge-boundary distance drops, and dynamically deforming decoding graphs in lattice surgery.'
     },
     pitfall:{
-      zh:'把神经或 FPGA 解码器写死在固定静态图拓扑上，遇到 Merge/Split 边界切换与类时测量错误链时精度瞬间塌缩。',
-      ja:'固定静的トポロジ前提で NN/FPGA 復号器を設計し、Merge/Split 境界切替や時間的誤り連鎖で即座に破綻する。',
-      en:'Hard-coding static topologies into neural/FPGA decoders that fail as soon as Merge/Split boundaries and timelike errors appear.'
+      zh:'以为格手术解码只是拼接几块静态表面码，忽略类时错误链与动态拓扑重构。',
+      ja:'格子手術復号を静的表面符号の単純連結と誤認し、時間的誤り連鎖と動的トポロジ変化を見落とす。',
+      en:'Assuming lattice-surgery decoding is just stitched static patches, missing timelike errors and dynamic topology changes.'
     },
     depth:{
-      zh:'靶向精读 2–3h：只攻 Sec. II–IV（类时错误、边界退化与动态解码图构造）；跳过特化布局变体与手工调度琐碎细节。',
-      ja:'狙い撃ち精読 2–3h：Sec.II–IV の時間的誤りと動的復号グラフ構成に集中；細かな変種レイアウト列挙は省略。',
-      en:'Targeted read 2–3h: Sec. II–IV timelike errors & dynamic decoding graphs; skip bespoke twist-free floorplan variants.'
+      zh:'靶向精读 2–3h：Sec. II–IV（类时错误与动态解码图）；跳过琐碎布局变体。',
+      ja:'狙い撃ち精読 2–3h：Sec.II–IV の時間的誤りと動的グラフ；細かな配置変種は省略。',
+      en:'Targeted read 2–3h: Sec. II–IV timelike errors & dynamic decoding graphs; skip bespoke layout variants.'
     },
-    tracks:['pure_qec','lattice']
+    tracks:['pure_qec','p_compile','p_decode']
   },
-  { id:'qulatis22', order:15, stage:3, week:'W6', cat:'hw_base', r:21,
-    short:{ zh:'QULATIS 2022\n格手术硬件微架构', ja:'QULATIS 2022\n格子手術HW微構造', en:'QULATIS (HPCA 2022)\nLS HW Microarch' },
-    title:'QULATIS: A Quantum Error Correction Methodology toward Lattice Surgery',
-    cite:'Yosuke Ueno, Masaaki Kondo, Masamitsu Tanaka, Yasunari Suzuki, Yutaka Tabuchi — IEEE HPCA (2022)',
-    why:{
-      zh:'【格子手术四连 · 角色④：硬件微架构】日本量子体系结构学派顶会标杆，直面动态格子手术拓扑重构、在线流式调度与低温功耗墙。',
-      ja:'【格子手術4連・役割④：HW微構造】日本の量子計算機アーキテクチャ学派 HPCA 代表作。動的境界再構成・オンライン流式制御・極低温電力壁を実装論で解く。',
-      en:'[LS 4-Pack · Role ④: HW Microarch] Landmark HPCA paper tackling dynamic LS topology reconfiguration, streaming control, and cryo power walls.'
-    },
-    pitfall:{
-      zh:'只按静态单块设计 FPGA/ASIC 加速器，投稿 HPCA/ISCA 时答不出动态边界重配置、片上布线与功耗面积评测口径。',
-      ja:'静的単一パッチ前提で加速器を設計し、HPCA/ISCA 査読で動的再構成・配線・電力面積評価手法を突かれ沈没する。',
-      en:'Designing static-only accelerators unable to answer HPCA/ISCA reviewers on dynamic reconfiguration, wiring, and power/area modeling.'
-    },
-    depth:{
-      zh:'架构精读 2–3h：重点吃透动态格手术流式微架构与 HPCA 评测口径；跳过 SFQ 约瑟夫森结底层电路细节。',
-      ja:'構造精読 2–3h：動的格子手術向け流式微構造と HPCA 評価手法を精読；SFQ ジョセフソン接合回路の細部は省略。',
-      en:'Arch read 2–3h: Dynamic LS streaming microarchitecture & HPCA evaluation methodology; skip SFQ Josephson-junction circuit details.'
-    },
-    boundary:{
-      zh:'属体系结构硬件论文（HPCA），非纯 QEC 编码理论 Core。',
-      ja:'計算機アーキテクチャ論文（HPCA）であり、純粋な符号理論 Core ではない。',
-      en:'Computer architecture paper (HPCA), not a pure QEC coding-theory Core paper.'
-    },
-    tracks:['lattice','thesis2']
-  },
-  { id:'terhal15', order:16, stage:3, week:'W6', cat:'qec_core', r:21,
+  { id:'terhal15', order:14, stage:3, week:'W6', cat:'qec_core', r:20,
     short:{ zh:'Terhal 2015\nBacklog 积压理论', ja:'Terhal 2015\nBacklog 爆発理論', en:'Terhal 2015\nBacklog Problem' },
     title:'Quantum error correction for quantum memories',
     cite:'Barbara M. Terhal — Reviews of Modern Physics 87, 307 (2015)',
     why:{
-      zh:'统一 MLD/MLE 与统计物理视角，严格推导自适应非 Clifford 操作下指数级解码积压（Backlog Problem）的发散条件。',
-      ja:'MLD/MLE と統計物理を統一整理し、適応的非 Clifford 操作下で生じる指数的復号滞留（Backlog 問題）の発散条件を厳密導出。',
-      en:'Unifies MLD/MLE and statistical physics and derives the exact divergence condition for the exponential Backlog Problem.'
+      zh:'统一 MLD/MLE 视角并严格给出自适应操作下指数级解码积压（Backlog）的物理触发条件。',
+      ja:'MLD/MLE を統一整理し、適応的操作下で生じる指数的復号滞留（Backlog）の発散条件を厳密定義。',
+      en:'Unifies MLD/MLE and derives the exact physical trigger condition for the exponential Backlog Problem.'
     },
     pitfall:{
-      zh:'Motivation 里乱用“Backlog 爆炸”（把不触发积压的静态存储混为自适应电路），或只报平均延迟忽视 p99 尾延迟导致排队死锁。',
-      ja:'静的メモリにまで Backlog 爆発を誤用したり、平均遅延だけ見て p99 尾遅延を放置し深回路で待ち行列が発散する。',
-      en:'Misusing “backlog explosion” for static memory, or ignoring p99 tail latency until adaptive queues diverge in deep circuits.'
+      zh:'在论文动机里把“需要实时解码的自适应逻辑”与“可离线追踪的静态存储”混为一谈。',
+      ja:'論文動機で「実時間必須の適応論理」と「オフライン可能な静的メモリ」を混同してしまう。',
+      en:'Conflating adaptive real-time logic with static memory when motivating QEC system bottlenecks.'
     },
     depth:{
-      zh:'硬止损 2–2.5h：仅精读 Sec. II.A–C（MLD 视角）+ Sec. IV.C（Backlog 推导）；略过高维非实用拓扑码与早期综述。',
-      ja:'損切り 2–2.5h：Sec.II.A–C（MLD 視点）と Sec.IV.C（Backlog 導出）のみ精読；高次元非実用符号や長大な周辺章は省略。',
-      en:'Hard cap 2–2.5h: Read only Sec. II.A–C (MLD view) & Sec. IV.C (Backlog proof); skip high-dim non-practical codes.'
+      zh:'硬止损 2h：仅精读 Sec. II.A–C（MLD）与 Sec. IV.C（Backlog）；跳过非实用高维拓扑码。',
+      ja:'損切り 2h：Sec.II.A–C と Sec.IV.C のみ精読；高次元非実用符号章はスキップ。',
+      en:'Hard cap 2h: Read only Sec. II.A–C & Sec. IV.C; skip high-dimensional non-practical codes.'
     },
-    tracks:['pure_qec','lattice','thesis2']
+    tracks:['pure_qec','p_decode','p_compile']
   },
-  { id:'parallelwin23', order:17, stage:3, week:'W6', cat:'qec_exp', r:22,
+  { id:'parallelwin23', order:15, stage:3, week:'W6', cat:'qec_prob', r:21,
     short:{ zh:'Parallel Window\n2023 并行窗口', ja:'Parallel Window\n2023 並列窓復号', en:'Parallel Window\n2023 Decoding' },
     title:'Parallel window decoding enables scalable fault tolerant quantum computation',
     cite:'L. Skorić, D. E. Browne, K. M. Barnes, N. I. Gillespie, E. T. Campbell — Nature Communications 14, 7080 (2023)',
     why:{
-      zh:'现代抗 Backlog 标准系统抽象：严格解耦吞吐率（并行窗口防积压）与单窗口延迟（决定反应时间），并量化接缝误差。',
-      ja:'Backlog を解消する現代標準抽象：並列スループットと単一窓遅延を厳密分離し、窓境界（Commit/Buffer）の結合誤差を定量化。',
-      en:'Modern anti-backlog abstraction decoupling parallel throughput from single-window latency while quantifying window-stitching errors.'
+      zh:'现代系统级解耦抽象：用并行滑动窗口把“防积压吞吐”与“单窗口响应延迟”彻底解耦，并量化窗口接缝误差。',
+      ja:'並列スライド窓により「Backlog 防止スループット」と「単一窓遅延」を分離し、窓境界誤差を定量化した標準抽象。',
+      en:'Standard systems abstraction decoupling anti-backlog throughput from single-window latency while bounding stitching errors.'
     },
     pitfall:{
-      zh:'误以为解码器必须串行在 1 µs 算完 d 轮，或在做块并行神经解码（如 AQ2）时漏算窗口接缝引入的额外 LER。',
-      ja:'1 µs で全 d ラウンドを直列完了する必要があると誤解し、あるいはブロック並列 NN 復号で窓境界 LER 劣化を見落とす。',
-      en:'Assuming serial 1 µs decoding over d rounds, or overlooking commit/buffer stitching LER degradation in block-parallel neural decoders.'
+      zh:'误以为必须靠单片超高速加速器串行解完整个深电路，看不到系统级并行分解的根本杠杆。',
+      ja:'深回路全体を単一加速器で直列処理すべきと誤解し、システム並列分割の本質的解決策を見落とす。',
+      en:'Assuming deep circuits require monolithic serial decoding instead of system-level parallel window decomposition.'
     },
     depth:{
-      zh:'精读 2h：吃透 Commit/Buffer 窗口划分、合并误差与吞吐-延迟权衡；跳过特定软件调度脚本附录。',
-      ja:'精読 2h：Commit/Buffer 窓分割・結合誤差・遅延対帯域のトレードオフを習得；実装スクリプト付録は省略。',
-      en:'Deep read 2h: Commit/Buffer regions, stitching errors & latency-throughput tradeoff; skip software scheduler appendices.'
+      zh:'精读 2h：抓 Commit/Buffer 窗口划分与合并误差；跳过软件调度代码附录。',
+      ja:'精読 2h：Commit/Buffer 分割と結合誤差；実装スクリプト付録は省略。',
+      en:'Deep read 2h: Commit/Buffer regions & stitching errors; skip implementation appendices.'
     },
-    tracks:['pure_qec','lattice','thesis2','thesis3']
+    tracks:['pure_qec','p_decode','p_compile']
   },
-  { id:'uf21', order:18, stage:3, week:'W6', cat:'qec_exp', r:21,
-    short:{ zh:'Union-Find 2021\n+ Helios FPGA', ja:'Union-Find 2021\n+ Helios FPGA', en:'Union-Find 2021\n+ Helios FPGA' },
-    title:'Almost-linear time decoding (UF) + Helios Distributed FPGA UF',
-    cite:'N. Delfosse & N. H. Nickerson (Quantum 5, 595, 2021) + N. Liyanage, Y. Wu, S. Tagare, L. Zhong (IEEE QCE/TQE 2023/2024)',
+  // Stage 4: Four Classical-Limit QEC Problems (6 papers)
+  { id:'spitzwagner', order:16, stage:4, week:'W7', cat:'qec_prob', r:22,
+    short:{ zh:'[问题A] Spitz 18\n+ Wagner 23 DEM学习', ja:'[課題A] Spitz 18\n+ Wagner 23 DEM学習', en:'[Prob A] Spitz 18\n+ Wagner 23 DEM' },
+    title:'Adaptive weight estimator (Spitz 2018) + Learning Logical Pauli Noise in QEC (Wagner 2023)',
+    cite:'S. T. Spitz et al. — Adv. Quantum Technol. 1(1), 1800012 (2018); T. Wagner, H. Kampermann, D. Bruß, M. Kliesch — Phys. Rev. Lett. 130, 200601 (2023)',
     why:{
-      zh:'O(Nα(N)) 硬件友好经典解码器 Core + 分布式 FPGA 标杆（Helios 在 d=21 达 11.5 ns/轮），是分级解码一级快路径最硬基准。',
-      ja:'O(Nα(N)) の HW 親和古典復号器 Core と分散 FPGA 実装 Helios（d=21 で 11.5 ns/輪）。階層復号第1段高速パスの最強基準。',
-      en:'Almost-linear O(Nα(N)) hardware-friendly decoder + Helios FPGA (11.5 ns/round at d=21)—the toughest fast-path baseline for hierarchical decoding.'
+      zh:'【问题域 A：不靠昂贵层析，直接从综合征流学习真实噪声】证明无需停机做量子过程层析，即可从 QEC 综合征统计反演时变边权与逻辑 Pauli 通道——奠定“外环学噪声 + 内环经典解码”正道。',
+      ja:'【課題A：シンドローム流からの実機ノイズ学習】高コストなトモグラフィ無しに、シンドローム統計から時変重みと論理 Pauli チャネルを直接推定する理論基盤。',
+      en:'[Pillar A: In-Situ Noise/DEM Learning] Proves time-varying weights and logical Pauli channels can be learned directly from syndromes without costly tomography.'
     },
     pitfall:{
-      zh:'辛辛苦苦做出的神经快路径比 Helios 慢 50 倍、大 100 倍，或不懂如何从簇生长中低成本提取门控置信信号。',
-      ja:'苦労して作った NN 高速パスが Helios より50倍遅く100倍大きくなったり、クラスタ成長からの信頼度抽出法を知らない。',
-      en:'Building a neural fast path 50x slower and 100x larger than Helios, or missing cheap cluster-based gating signals.'
+      zh:'以为面对漂移噪声只能硬上重型端到端神经解码器，忽略了“在线学准 DEM 模型 + 喂给经典解码器”物理更透明、开销低百倍。',
+      ja:'ドリフトノイズ対策＝重い端到端 NN 復号と思い込み、高精度 DEM 学習＋高速古典復号という高コスパ正道を見落とす。',
+      en:'Assuming drifting noise requires end-to-end neural decoders, missing the cleaner path of online DEM learning feeding classical decoders.'
     },
     depth:{
-      zh:'精读 2h：抓 UF 生长/剥离逻辑与 Helios 分布式 PE 通信；跳过反阿克曼复杂度纯数学证明与底层 RTL。',
-      ja:'精読 2h：UF 成長/剥離と Helios 分散 PE 通信網を把握；逆アッカーマン計算量証明と RTL 細部は省略。',
-      en:'Deep read 2h: UF grow/peel logic & Helios distributed PE interconnect; skip inverse-Ackermann proofs & RTL details.'
+      zh:'精读 2.5h：Spitz 看时变相关权重反演公式，Wagner 抓可学习性定理条件；跳过繁琐代数反演附录。',
+      ja:'精読 2.5h：Spitz の時変重み推定と Wagner の学習可能条件を把握；代数証明付録は省略。',
+      en:'Deep read 2.5h: Spitz adaptive correlations & Wagner learnability conditions; skip lengthy algebraic appendices.'
     },
-    tracks:['pure_qec','thesis2']
+    tracks:['pure_qec','p_noise']
   },
-  { id:'guo17', order:19, stage:3, week:'W7', cat:'ai_tool', r:21,
-    short:{ zh:'[JIT工具①]\nGuo 2017 校准', ja:'[JITツール①]\nGuo 2017 信頼度校正', en:'[JIT Tool ①]\nGuo 2017 Calibration' },
-    title:'On Calibration of Modern Neural Networks',
-    cite:'Chuan Guo, Geoff Pleiss, Yu Sun, Kilian Q. Weinberger — ICML (2017)',
-    why:{
-      zh:'【Round 2 激辩移至 Stage 3】在见识 Willow 尾底噪 + Parallel Window/UF 分级门控后解锁：揭示深度网络在低错误尾部严重过自信。',
-      ja:'【Round 2 合意で Stage 3 へ移設】Willow 末尾フロアと並列窓/UF 階層ゲートを確認後に解放。深層網の過信を正す ECE・温度スケーリングの原典。',
-      en:'[Moved to Stage 3 by PhD Consensus] Unlocked right after Willow error floors & UF hierarchical gating: reveals neural overconfidence in 10^-6 tails.'
-    },
-    pitfall:{
-      zh:'直接拿未校准 softmax 做 10^-6 LER 尾部置信门控，导致错判被高置信放行或频繁误唤醒二级解码器引发 Backlog 雪崩。',
-      ja:'未校正 softmax を 10^-6 LER 領域の信頼度ゲートに直結し、誤判定通過や誤起動多発で Backlog 雪崩を起こす。',
-      en:'Using raw uncalibrated softmax for 10^-6 LER gating, causing silent logical errors or false escalations that trigger backlog collapse.'
-    },
-    depth:{
-      zh:'条件 JIT 精读 1.5h（Sec. 2–4）：掌握可靠性图、ECE 与温度缩放；完全跳过 CV 图像分类数据集实验表。',
-      ja:'条件付 JIT 精読 1.5h（Sec.2–4）：信頼性図・ECE・温度スケーリングを習得；CV 画像分類の実験表は全スキップ。',
-      en:'Conditional JIT read 1.5h (Sec. 2–4): Reliability diagrams, ECE & temperature scaling; skip all CV image benchmarks.'
-    },
-    boundary:{
-      zh:'纯机器学习工具论文，非 Quantum/QEC 论文；仅在切入分级门控/后选择赛道时精读。',
-      ja:'純粋な機械学習ツール論文であり Quantum/QEC 論文ではない。階層ゲーティング・事後選択に取り組む際に精読。',
-      en:'Pure ML methodology paper (non-quantum); deep-read specifically when targeting hierarchical gating or post-selection.'
-    },
-    tracks:['thesis2','thesis3']
-  },
-  { id:'cc25', order:20, stage:3, week:'W7', cat:'hw_base', r:24,
-    short:{ zh:'Collision Clustering\n2025 ASIC 标杆', ja:'Collision Clustering\n2025 ASIC 基準', en:'Collision Clustering\n2025 ASIC Wall' },
-    title:'A real-time, scalable, fast and highly resource-efficient decoder for a quantum computer',
-    cite:'Ben Barber et al. (Riverlane) — Nature Electronics (2025)',
-    why:{
-      zh:'【硬性硬件闸门 #1】ASIC 仅 0.06 mm²、8 mW 即实现 1,057 物理比特 MHz 实时解码，立下最严苛的面积功耗帕累托底线。',
-      ja:'【必須HW関門 #1】わずか 0.06 mm²・8 mW の ASIC で 1,057 物理量子ビットの MHz 実時間復号を達成。面積・電力パレート下限を規定。',
-      en:'[Mandatory HW Gate #1] 0.06 mm², 8 mW ASIC sustaining MHz real-time decoding for 1,057 physical qubits—sets the area/power Pareto floor.'
-    },
-    pitfall:{
-      zh:'在理想 Pauli 表面码上推出占满整片 FPGA、功耗 10W 级的神经解码器，被审稿人拿 0.06 mm²/8 mW 一击秒杀。',
-      ja:'理想 Pauli 表面符号で FPGA 満載・10W 級の NN 復号器を提案し、0.06 mm²/8 mW の壁で査読即死する。',
-      en:'Proposing a 10W FPGA neural decoder on ideal Pauli surface codes, instantly crushed by 0.06 mm² / 8 mW ASIC metrics.'
-    },
-    depth:{
-      zh:'精读 2h：吃透架构抽象、存储/计算开销与 LER–Latency–Area–Power 全指标；略过代工厂物理版图与测试台细节。',
-      ja:'精読 2h：アーキテクチャ抽象・メモリ/演算コスト・LER–遅延–面積–電力指標を把握；物理レイアウト詳細は省略。',
-      en:'Deep read 2h: Microarchitecture, memory/compute budgets & full Pareto metrics; skip foundry layout & testbench details.'
-    },
-    boundary:{
-      zh:'2025 工业级 ASIC 硬件基线，非传统 QEC 理论 Core。',
-      ja:'2025 年産業級 ASIC ハードウェア基盤であり、古典的 QEC 理論 Core ではない。',
-      en:'2025 industrial ASIC hardware baseline, not a traditional QEC theory Core paper.'
-    },
-    tracks:['thesis2','thesis3']
-  },
-  { id:'microblossom25', order:21, stage:3, week:'W7', cat:'hw_base', r:24,
-    short:{ zh:'Micro Blossom\nASPLOS 2025', ja:'Micro Blossom\nASPLOS 2025', en:'Micro Blossom\nASPLOS 2025' },
-    title:'Micro Blossom: Accelerated Minimum-Weight Perfect Matching Decoding for QEC',
-    cite:'Yue Wu, Namitha Liyanage, Lin Zhong (Yale) — ASPLOS (2025)',
-    why:{
-      zh:'【硬性硬件闸门 #2】首个 d=13 亚微秒（0.8 µs）精确 MWPM FPGA 加速器，彻底粉碎“精确匹配不能亚微秒硬件化”的旧叙事。',
-      ja:'【必須HW関門 #2】史上初の d=13 サブマイクロ秒（0.8 µs）厳密 MWPM FPGA 加速器。「厳密 MWPM は実時間 HW 不可」の旧説を破壊。',
-      en:'[Mandatory HW Gate #2] First sub-µs exact MWPM FPGA accelerator (0.8 µs at d=13), overturning the claim that exact MWPM cannot run sub-µs.'
-    },
-    pitfall:{
-      zh:'论文 Introduction 还在写“MWPM 太慢所以必须换 AI”，2026 年审稿人一眼判定文献脱节两年。',
-      ja:'論文の導入で「MWPM は遅いので AI が必須」と書いてしまい、2026 年査読で2年遅れと断定される。',
-      en:'Writing “MWPM is too slow in hardware so AI is needed” in 2026—immediately flagged as two years out of date.'
-    },
-    depth:{
-      zh:'精读 2.5h（ASPLOS 写法典范）：吃透软硬协同卸载、FPGA LUT/BRAM/延迟分解；跳过细碎硬件状态机表。',
-      ja:'精読 2.5h（ASPLOS 記述範本）：協調オフロードと LUT/BRAM/遅延内訳を精読；細かな状態遷移表は省略。',
-      en:'Deep read 2.5h (ASPLOS gold standard): HW/SW offload & LUT/BRAM/latency breakdown; skip detailed FSM tables.'
-    },
-    boundary:{
-      zh:'2025 体系结构顶会 FPGA 硬件基线。',
-      ja:'2025 年トップ会議（ASPLOS）の FPGA 復号ベースライン。',
-      en:'2025 top architecture-venue FPGA hardware baseline.'
-    },
-    tracks:['thesis2','thesis3']
-  },
-  { id:'roofline09', order:22, stage:3, week:'W7', cat:'ai_tool', r:21,
-    short:{ zh:'[CS工具②]\nRoofline 访存墙', ja:'[CSツール②]\nRoofline メモリ壁', en:'[CS Tool ②]\nRoofline Model' },
-    title:'Roofline: An Insightful Visual Performance Model for Multicore Architectures',
-    cite:'Samuel Williams, Andrew Waterman, David Patterson — CACM 52(4), 65 (2009)',
-    why:{
-      zh:'体系结构第一性性能模型，用算术强度区分算力墙与访存墙——彻底破除实时 QEC batch=1 下“数 FLOPs 猜延迟”的错觉。',
-      ja:'演算強度から計算律速とメモリ帯域律速を切り分ける第一原理モデル。実時間 QEC（batch=1）で「FLOPs 削減＝高速化」の幻想を破壊。',
-      en:'First-principles performance model separating compute-bound vs. memory-bound regimes—killing the FLOPs-equals-latency myth at batch=1.'
-    },
-    pitfall:{
-      zh:'沉迷压低 FLOPs 宣称轻量，一综合上 FPGA/ASIC 立刻撞死在片上 SRAM/BRAM 权重访存带宽墙。',
-      ja:'FLOPs 削減に没頭して軽量を謳うが、FPGA/ASIC 合成するとオンチップ SRAM/BRAM 重み読出し帯域壁に激突する。',
-      en:'Optimizing FLOPs on paper only to hit an on-chip SRAM/BRAM weight-bandwidth wall upon FPGA/ASIC synthesis.'
-    },
-    depth:{
-      zh:'全文精读 1h（极短经典）：吃透操作强度计算并直接用于 Month 3 算子 Profiling；略过 2009 老旧多核 CPU 实测案例。',
-      ja:'全文精読 1h（簡潔な名著）：演算強度モデルを Month 3 のプロファイリングへ直結；2009年旧 CPU 実測例は省略。',
-      en:'Full read 1h (short classic): Apply operational intensity directly to Month 3 profiling; skip 2009 multicore CPU examples.'
-    },
-    boundary:{
-      zh:'计算机体系结构经典模型，不是 Quantum/QEC 论文。',
-      ja:'計算機アーキテクチャの古典モデルであり Quantum/QEC 論文ではない。',
-      en:'Classic computer architecture model—not a Quantum/QEC paper.'
-    },
-    tracks:['thesis1','thesis2','thesis3']
-  },
-  { id:'qat18', order:23, stage:3, week:'W7', cat:'ai_tool', r:20,
-    short:{ zh:'[AI工具③]\nQAT 量化 (Jacob 18)', ja:'[AIツール③]\nQAT 量子化 (Jacob 18)', en:'[AI Tool ③]\nInteger QAT (Jacob 18)' },
-    title:'Integer-Only QAT (Jacob 2018) [+ Deep Compression (Han 2016) / Distillation (Hinton 2015) on demand]',
-    cite:'B. Jacob et al. (CVPR 2018); optional reference: S. Han et al. (ICLR 2016) & G. Hinton et al. (arXiv:1503.02531)',
-    why:{
-      zh:'【Round 2 瘦身为单核】任何部署至 FPGA/ASIC 的神经模块都绕不开纯整数定点推理与防百轮递推隐状态量化漂移。',
-      ja:'【Round 2 で単核化】FPGA/ASIC 搭載 NN に不可欠な純整数固定小数点推論と、100ラウンド超の隠れ状態量子化発散防止の基盤。',
-      en:'[Slimmed to Single Core in Round 2] Essential for FPGA/ASIC integer-only inference and preventing recurrent hidden-state drift over 100+ rounds.'
-    },
-    pitfall:{
-      zh:'对循环神经解码器做朴素离线量化（PTQ），20 轮后隐状态数值漂移崩盘，或低估非结构化剪枝的硬件索引开销。',
-      ja:'再帰 NN 復号器に単純な事後量子化（PTQ）を適用し数十ラウンドで発散、または非構造枝刈りの配線・索引負荷を見落とす。',
-      en:'Applying naive PTQ to recurrent decoders—causing hidden-state divergence after ~20 rounds or underestimating irregular-pruning index overhead.'
-    },
-    depth:{
-      zh:'按需工具精读 1.5h：只精读 Jacob 2018 伪量化/纯整数算子；Deep Compression 与 Distillation 降为查表；必跳 CV 调参表。',
-      ja:'必要時精読 1.5h：Jacob 2018 の疑似量子化・整数演算のみ精読；圧縮/蒸留は参照用、CV 調整表は全スキップ。',
-      en:'On-demand 1.5h: Deep-read Jacob 2018 fake-quant & integer ops only; keep Han/Hinton as lookup; skip CV tuning tables.'
-    },
-    boundary:{
-      zh:'通用深度学习量化工具，非 Quantum/QEC 论文；仅在做神经硬件协同时触发。',
-      ja:'汎用深層学習量子化ツールであり Quantum/QEC 論文ではない。HW 協調設計時のみ発動。',
-      en:'General DL quantization tool (non-quantum); triggered specifically for neural-hardware co-design.'
-    },
-    tracks:['thesis2','thesis3']
-  },
-  { id:'qldpc21', order:24, stage:4, week:'W8', cat:'qec_core', r:23,
-    short:{ zh:'Breuckmann 2021\n+ IBM BB Code 24', ja:'Breuckmann 2021\n+ IBM BB 符号 24', en:'Breuckmann 2021\n+ IBM BB Code 24' },
+  { id:'qldpc21', order:17, stage:4, week:'W7', cat:'qec_core', r:23,
+    short:{ zh:'[问题B] Breuckmann 21\n+ IBM BB Code 24', ja:'[課題B] Breuckmann 21\n+ IBM BB 符号 24', en:'[Prob B] Breuckmann 21\n+ IBM BB Code 24' },
     title:'Quantum LDPC Codes (Review) + High-threshold & Low-overhead BB (Gross) Code',
     cite:'N. P. Breuckmann & J. N. Eberhardt (PRX Quantum 2, 040101, 2021) + S. Bravyi et al. (Nature 627, 778, 2024)',
     why:{
-      zh:'高码率 qLDPC 革命里程碑：Gross Code [[144,12,12]] 仅需 6 度连接即可省一个数量级物理比特，同时让表面码 MWPM 彻底失效。',
-      ja:'高符号化率 qLDPC 革命の金字塔。Gross 符号 [[144,12,12]] は次数6で物理ビットを1桁削減する一方、MWPM を無効化する。',
-      en:'High-rate qLDPC milestone: Gross Code [[144,12,12]] saves ~10x physical qubits at degree-6 connectivity while breaking MWPM.'
+      zh:'【问题域 B：高码率 qLDPC 革命】Gross Code [[144,12,12]] 省一个数量级物理比特，但非平面超图让 MWPM 彻底失效——创造出 AI/新算法真正有物理用武之地的非图解码战场。',
+      ja:'【課題B：高符号化率 qLDPC 革命】Gross 符号 [[144,12,12]] は物理量子ビット数を1桁削減するが、非平面超グラフのため MWPM が使えず新復号法が必須。',
+      en:'[Pillar B: High-Rate qLDPC] Gross Code [[144,12,12]] cuts physical qubits ~10x while breaking MWPM—creating a genuine frontier beyond graph matching.'
     },
     pitfall:{
-      zh:'视野锁死在 2D 表面码 CNN，完全忽视非平面 Tanner 图对片上 NoC 互连与实时硬件解码赛道的颠覆性机会。',
-      ja:'2D 表面符号 CNN に視野が固定され、非平面タナーグラフがもたらす NoC 配線課題と最重要研究領域を見逃す。',
-      en:'Tunnel-visioning on 2D surface-code CNNs while missing non-planar Tanner-graph NoC constraints and the hottest qLDPC decoding frontier.'
+      zh:'视野永远锁死在 2D 表面码，错过当前 QEC 编码开销下降 10 倍的核心范式转移。',
+      ja:'2D 表面符号に視野が固定され、物理ビット数を1桁削減する qLDPC へのパラダイム転換を見逃す。',
+      en:'Staying locked into 2D surface codes and missing the ~10x overhead shift toward high-rate qLDPC codes.'
     },
     depth:{
-      zh:'精读 3h：吃透 IBM BB 码构造、度数与电路级阈值，速览 Breuckmann 谱系；跳过高阶同调代数与纤维丛证明。',
-      ja:'精読 3h：IBM BB 符号構成・次数・回路しきい値を精読、Breuckmann は系譜俯瞰；高次ホモロジー代数証明は省略。',
-      en:'Deep read 3h: IBM BB construction, Tanner degrees & circuit thresholds + Breuckmann taxonomy; skip homological-algebra proofs.'
+      zh:'精读 3h：吃透 BB 码构造、6 度连接与电路级阈值，速览 Breuckmann 谱系；跳过高阶同调代数证明。',
+      ja:'精読 3h：BB 符号構成・次数6・回路しきい値を精読、Breuckmann は俯瞰；高次ホモロジー証明は省略。',
+      en:'Deep read 3h: BB construction, degree-6 connectivity & circuit thresholds + taxonomy; skip homological proofs.'
     },
-    tracks:['pure_qec','thesis1']
+    tracks:['pure_qec','p_decode','p_code']
   },
-  { id:'factorgraph01', order:25, stage:4, week:'W8', cat:'ai_tool', r:21,
-    short:{ zh:'[信息论工具④]\nFactor Graphs 01', ja:'[情報理論④]\nFactor Graphs 01', en:'[Info Theory ④]\nFactor Graphs 01' },
-    title:'Factor Graphs and the Sum-Product Algorithm',
-    cite:'Frank R. Kschischang, Brendan J. Frey, Hans-Andrea Loeliger — IEEE Trans. Info. Theory 47(2), 498 (2001)',
+  { id:'bposd21', order:18, stage:4, week:'W8', cat:'qec_prob', r:22,
+    short:{ zh:'[问题B] Factor Graphs 01\n+ BP+OSD 20/21', ja:'[課題B] Factor Graphs 01\n+ BP+OSD 20/21', en:'[Prob B] Factor Graphs\n+ BP+OSD 20/21' },
+    title:'Factor Graphs & Sum-Product (Kschischang 2001) + BP+OSD (Panteleev-Kalachev 2021 / Roffe 2020)',
+    cite:'F. R. Kschischang et al. (IEEE TIT 2001); P. Panteleev & G. Kalachev (Quantum 5, 585, 2021); J. Roffe et al. (PRR 2, 043423, 2020)',
     why:{
-      zh:'经典 BP、Relay-BP、GNN 与 Neural-BP 共同的数学母语：打通 LLR 消息传递律与 Tanner 图短环振荡机理。',
-      ja:'古典 BP・Relay-BP・GNN・Neural-BP 共通の数学母語。LLR メッセージ更新則と短閉路振動の発生機構を一貫理解。',
-      en:'Shared mathematical language of classical BP, Relay-BP, GNNs, and Neural-BP: LLRs, sum-product updates, and short-cycle oscillation.'
+      zh:'【经典消息传递的数学根基与死穴】看透 qLDPC 短 4-环/6-环如何引发 LLR 振荡与简并陷阱集卡死标准 BP，而 OSD 虽救精度却引入 O(N³) 高斯消元灾难。',
+      ja:'【古典メッセージ伝播の原理と急所】量子4/6閉路による LLR 振動と縮退トラッピングセットで標準 BP が止まり、OSD が O(N³) 計算爆発を起こす根本原因を解明。',
+      en:'[Classical Message-Passing Limits] Explains how short quantum cycles & degenerate trapping sets stall standard BP while OSD explodes as O(N³).'
     },
     pitfall:{
-      zh:'把 BP、Relay-BP 和 GNN 当三个割裂黑盒，根本诊断不出量子 4-环/6-环为何触发 LLR 震荡与置信度过冲。',
-      ja:'BP・Relay-BP・GNN を別個のブラックボックス扱いし、量子4/6閉路が LLR 振動を起こす原因を診断できない。',
-      en:'Treating BP, Relay-BP, and GNNs as disconnected black boxes without understanding why quantum 4/6-cycles cause LLR oscillation.'
+      zh:'把 GNN / Neural-BP 当黑盒堆层数，根本诊断不出“AI 到底要帮经典消息传递修什么数学毛病”。',
+      ja:'GNN / Neural-BP をブラックボックス扱いし、古典 BP のどの数学的欠陥（短閉路・縮退）を直すのか見失う。',
+      en:'Treating GNN/Neural-BP as black boxes without knowing the exact mathematical failure (short-cycle trapping sets) to fix.'
     },
     depth:{
-      zh:'精读 Sec. II–V（2.5h）：抓因子图、Sum-Product 与有环 BP 行为；跳过卡尔曼滤波、FFT 等传统通信统一特例。',
-      ja:'Sec. II–V 精読（2.5h）：因子グラフ・Sum-Product・閉路付き BP を習得；カルマンフィルタや FFT 特例はスキップ。',
-      en:'Read Sec. II–V (2.5h): Factor graphs, sum-product & loopy BP dynamics; skip Kalman-filter/FFT unification appendices.'
+      zh:'精读 3.5h：Factor Graphs Sec.II–V（LLR 更新律）+ BP+OSD 陷阱集与 O(N³) 瓶颈；跳过经典通信特例与次要扫参。',
+      ja:'精読 3.5h：Factor Graphs Sec.II–V＋BP+OSD のトラッピングセットと O(N³) 限界；通信特例と細部掃引は省略。',
+      en:'Deep read 3.5h: Factor Graphs Sec. II–V + BP+OSD trapping sets & O(N³) wall; skip telecom examples.'
     },
-    boundary:{
-      zh:'经典编码/概率图模型奠基作，非量子论文。',
-      ja:'古典符号理論・確率グラフィカルモデルの原典であり量子論文ではない。',
-      en:'Classical coding/graphical-model foundation—not a quantum paper.'
-    },
-    tracks:['thesis1']
+    tracks:['pure_qec','p_decode']
   },
-  { id:'bposd21', order:26, stage:4, week:'W9', cat:'qec_exp', r:22,
-    short:{ zh:'BP+OSD 2020/21\n+ Tesseract 2025*', ja:'BP+OSD 2020/21\n+ Tesseract 2025*', en:'BP+OSD 2020/21\n+ Tesseract 2025*' },
-    title:'BP+OSD (Panteleev-Kalachev 2021 / Roffe 2020) + Tesseract A* MLE (2025, Preprint)',
-    cite:'P. Panteleev & G. Kalachev (Quantum 5, 585, 2021); J. Roffe et al. (PRR 2, 043423, 2020); L. A. Beni, O. Higgott, N. Shutty (arXiv:2503.10988, Preprint)',
-    why:{
-      zh:'暴露经典 qLDPC 高精度解码双死穴：标准 BP 卡死在简并陷阱集出现错误地板，OSD 虽救精度却引入 O(N³) 高斯消元延迟墙；Tesseract 提供通用 A* MLE 上限。',
-      ja:'古典 qLDPC 高精度復号の2大急所を露呈：BP は縮退トラッピングセットで止まり、OSD は O(N³) ガウス消去遅延壁を生む。Tesseract は汎用 A* 上限を提示。',
-      en:'Exposes the classical qLDPC bottleneck: BP stalls on degenerate trapping sets while OSD incurs O(N³) Gaussian elimination; Tesseract adds a general A* MLE ceiling.'
-    },
-    pitfall:{
-      zh:'评测 qLDPC 神经解码器时缺强精度基准，或讲不清“为何高精度 OSD 无法亚微秒硬件化”。',
-      ja:'qLDPC 向け NN 復号の強精度基準を欠き、「なぜ高精度 OSD がサブマイクロ秒 HW 化できないか」を説明できない。',
-      en:'Lacking strong qLDPC accuracy baselines or failing to explain why accurate OSD cannot meet sub-µs hardware latency.'
-    },
-    depth:{
-      zh:'精读 2.5h：吃透简并陷阱集、OSD O(N³) 瓶颈与 Tesseract 搜索剪枝；略过次要码族与 OSD-CS 细碎扫参附录。',
-      ja:'精読 2.5h：トラッピングセット・OSD O(N³) 壁・Tesseract 枝刈りを把握；細かな OSD-CS パラメータ掃引は省略。',
-      en:'Deep read 2.5h: Trapping sets, O(N³) OSD wall & Tesseract pruning; skip secondary code sweeps & OSD-CS tuning appendices.'
-    },
-    boundary:{
-      zh:'BP+OSD 属正式发表经典 Core；Tesseract 为 2025 Preprint。',
-      ja:'BP+OSD は査読済み古典 Core；Tesseract は 2025 プレプリント。',
-      en:'BP+OSD is peer-reviewed Core; Tesseract is a 2025 Preprint.'
-    },
-    tracks:['pure_qec','thesis1']
-  },
-  { id:'relaybp25', order:27, stage:4, week:'W9', cat:'hw_base', preprint:true, r:24,
-    short:{ zh:'IBM Relay-BP\n+ FPGA 2025*', ja:'IBM Relay-BP\n+ FPGA 2025*', en:'IBM Relay-BP\n+ FPGA 2025*' },
-    title:'Improved BP for Real-Time QEC + Real-Time Decoding of Gross Code with FPGAs (Preprint)',
-    cite:'T. Müller et al. (arXiv:2506.01779, Preprint) + T. Maurer et al. (arXiv:2510.21600, Preprint)',
-    why:{
-      zh:'【硬性硬件闸门 #3】绕开 OSD，靠无序记忆阻尼破除 BP 震荡，在真实 FPGA 上以 24 ns/迭代实现 Gross 码亚微秒解码。',
-      ja:'【必須HW関門 #3】OSD を回避し無秩序メモリ減衰で BP 振動を打破。実機 FPGA 上で 24 ns/反復の Gross 符号サブマイクロ秒復号を実証。',
-      en:'[Mandatory HW Gate #3] Bypasses OSD via disordered memory damping, achieving 24 ns/iter sub-µs Gross-code decoding on real FPGA.'
-    },
-    pitfall:{
-      zh:'误以为“qLDPC 还没有亚微秒经典硬件”，拿重型 Transformer 上去比被直接碾压；或反过来神化预印本、忽视其未测真机泄漏的空白。',
-      ja:'「qLDPC に実時間古典 HW は無い」と誤認して大型 NN で敗北、逆に本プレプリントの実機リーケージ未検証の余白も見落とす。',
-      en:'Assuming no sub-µs classical qLDPC hardware exists—or conversely over-trusting a preprint untested under real-device leakage.'
-    },
-    depth:{
-      zh:'精读 2.5–3h：吃透无序阻尼破环机理、定点 FPGA 微架构与 LUT/LER 曲线；跳过非 Gross 码次要消融与未定稿附录。',
-      ja:'精読 2.5–3h：無秩序減衰機構・固定小数点 FPGA 構造・LUT/LER 曲線を精読；Gross 符号以外の細部消融は省略。',
-      en:'Deep read 2.5–3h: Disordered damping, fixed-point FPGA microarch & LUT/LER curves; skip secondary non-Gross ablations.'
-    },
-    boundary:{
-      zh:'[Preprint｜独立 Pauli 电路级仿真｜FPGA 实测] 未经同行评议且真机关联/泄漏下阻尼退化未验——恰是方向 1（神经辅助 Relay-BP）的科学切口！',
-      ja:'[Preprint｜独立 Pauli 回路仿真｜FPGA 実測] 未査読かつ実機相関/リーケージ下での減衰劣化は未検証—方針1の突破口。',
-      en:'[Preprint | Independent Pauli circuit sim | FPGA measured] Unrefereed & untested under real correlated/leakage noise—the exact opening for Track 1.'
-    },
-    tracks:['thesis1','thesis2']
-  },
-  { id:'geyan26', order:28, stage:5, week:'W10', cat:'sota_ai', r:23,
-    short:{ zh:'Ge Yan ICML 2026\nINT4 FPGA 解码', ja:'Ge Yan ICML 2026\nINT4 FPGA 復号', en:'Ge Yan ICML 2026\nINT4 FPGA Decode' },
-    title:'Rethink the Role of Neural Decoders in Quantum Error Correction',
-    cite:'Ge Yan, Shanchuan Li, Yuxuan Du — ICML (2026) / arXiv:2605.12046',
-    why:{
-      zh:'首个实测综合至 FPGA 的亚微秒 INT4 表面码神经解码器（d≤9），用实证揭示“几何归纳偏置 + 数据规模 > 炫技架构”且 INT4 是硬件定时生死线。',
-      ja:'実機 FPGA（d≤9）へ合成実装したサブマイクロ秒 INT4 神経復号器。幾何帰納バイアスとデータ規模、INT4 量子化の決定的重要性を実証。',
-      en:'First FPGA-synthesized sub-µs INT4 neural decoder (d≤9), proving geometric bias + data scale outweigh flashy architectures and INT4 is essential.'
-    },
-    pitfall:{
-      zh:'盲目魔改复杂架构却不碰量化综合；或反过来误将其当成“神经已在标准表面码打赢经典 ASIC/FPGA”的伪证据。',
-      ja:'複雑モデル魔改造に走り量子化を軽視する、あるいは理想表面符号で古典 ASIC/FPGA に勝った証拠と誤用してしまう。',
-      en:'Over-engineering complex architectures without quantization—or mis-citing it as proof neural decoders beat classical ASICs on ideal Pauli codes.'
-    },
-    depth:{
-      zh:'全文精读 2.5h：重点看消融结论、INT4 QAT 综合开销，以及 d≥15 BRAM 墙与缺乏软读出/泄漏验证的真实边界。',
-      ja:'全文精読 2.5h：消融結果・INT4 QAT 合成負荷、および d≥15 BRAM 壁・軟読出し未検証の境界を精査。',
-      en:'Full read 2.5h: Ablations, INT4 QAT synthesis costs, and open gaps (d≥15 BRAM wall, lack of soft-readout/leakage tests).'
-    },
-    boundary:{
-      zh:'[d≤9 理想 Pauli 仿真｜未胜 #20 Collision Clustering / #21 Micro Blossom] 仅作方法学标杆，立项必须绑定真机软读出/泄漏失配！',
-      ja:'[d≤9 理想 Pauli 仿真｜#20/#21 に未勝利] 方法論ベンチマークに留め、立案は必ず実機軟読出し・リーケージ乖離と結合する。',
-      en:'[d≤9 ideal Pauli sim | trails #20/#21 in area/power] Methodological reference only; proposals must anchor on hardware mismatch.'
-    },
-    tracks:['thesis3']
-  },
-  { id:'cain24', order:29, stage:5, week:'W10', cat:'qec_exp', r:22,
-    short:{ zh:'Cain 2024 (PRL)\n逻辑算法关联解码', ja:'Cain 2024 (PRL)\n論理回路相関復号', en:'Cain 2024 (PRL)\nCorrelated Logic Dec.' },
+  { id:'cain24', order:19, stage:4, week:'W8', cat:'qec_prob', r:22,
+    short:{ zh:'[问题B] Cain 2024\n动态逻辑关联解码', ja:'[課題B] Cain 2024\n動的論理相関復号', en:'[Prob B] Cain 2024\nCorrelated Logic Dec.' },
     title:'Correlated decoding of logical algorithms with transversal gates',
     cite:'M. Cain, C. Zhao, H. Zhou, N. Meister, J. P. Bonilla Ataides, A. Jaffe, D. Bluvstein, M. D. Lukin — Phys. Rev. Lett. 133, 240602 (2024; arXiv:2403.03272)',
     why:{
-      zh:'证明横向多比特门会在逻辑块间确定性传播物理错误，跨块关联解码大幅碾压独立解码，可将综合征提取从 O(d) 压至 O(1)。',
-      ja:'横断多ビットゲートが論理ブロック間へ誤りを決定論的に伝播させることを示し、結合相関復号により抽出を O(d) から O(1) へ削減。',
-      en:'Proves transversal gates deterministically propagate errors across logical blocks; joint correlated decoding cuts syndrome rounds from O(d) to O(1).'
+      zh:'【超越静态存储与超导微秒框】证明横向多比特门会在逻辑块间确定性传播错误；跨块关联解码可将逻辑门间综合征提取从 O(d) 压至 O(1)（中性原子平台周期在 ms 级）。',
+      ja:'【静的メモリ・超伝導µs枠の突破】横断多ビットゲートによるブロック間誤り伝播を結合復号し、抽出輪数を O(d)→O(1) へ削減（中性原子は ms 級）。',
+      en:'[Beyond Static Memory & µs Superconductors] Joint correlated decoding across transversal gates cuts syndrome rounds from O(d) to O(1) on ms-scale neutral atoms.'
     },
     pitfall:{
-      zh:'把容错算法解码误解为“并行开 k 个静态存储解码器”，彻底错失动态逻辑电路的跨块物理关联红利。',
-      ja:'FTQC アルゴリズム復号を「k 個の静的メモリ復号器の並列稼働」と誤認し、ブロック間相関の物理的利得を完全に見落とす。',
-      en:'Misconceiving FTQC algorithm decoding as k independent memory decoders, missing huge correlated cross-block gains.'
+      zh:'把容错算法解码误以为“并行开 k 个独立存储解码器”，且误把超导 1 µs 当所有量子平台的唯一红线。',
+      ja:'論理回路復号を k 個の独立メモリ復号と誤認し、超伝導 1 µs 制約を全量子プラットフォーム共通の壁と思い込む。',
+      en:'Treating logical circuits as k independent memories and assuming superconducting 1 µs cycles apply to every platform.'
     },
     depth:{
-      zh:'精读 2h：抓横向 CNOT 错误传播与跨块关联超图构建机理；跳过中性原子光镊物理装置细节。',
-      ja:'精読 2h：横断 CNOT 誤り伝播とブロック間相関ハイパーグラフ構成を習得；中性原子光ピンセット実験装置の細部は省略。',
-      en:'Deep read 2h: Transversal CNOT propagation & correlated hypergraph decoding; skip neutral-atom optical-tweezer hardware details.'
+      zh:'精读 2h：抓横向 CNOT 错误传播与跨块超图关联增益；跳过光镊激光实验装置细节。',
+      ja:'精読 2h：横断 CNOT 誤り伝播と相関超グラフ利得を習得；光ピンセット実験装置の細部は省略。',
+      en:'Deep read 2h: Transversal error propagation & correlated hypergraph gains; skip optical-tweezer hardware details.'
     },
-    tracks:['pure_qec','lattice','thesis1']
+    tracks:['pure_qec','p_decode']
   },
-  { id:'liupoulin19', order:30, stage:5, week:'W10', cat:'sota_ai', r:22,
-    short:{ zh:'MPNN 17 + Liu 19\nNeural-BP (+GraphQEC* T1)', ja:'MPNN 17 + Liu 19\nNeural-BP (+GraphQEC* T1)', en:'MPNN 17 + Liu 19\nNeural-BP (+GraphQEC* T1)' },
-    title:'MPNN (Gilmer 2017) → Neural-BP (Liu & Poulin 2019) [T1 Ref: GraphQEC 2025, Preprint]',
-    cite:'J. Gilmer et al. (ICML 2017); Y.-H. Liu & D. Poulin (PRL 122, 200501, 2019); T1 Software Ref: G. Hu et al. (arXiv:2502.19971, Preprint)',
+  { id:'beverland22', order:20, stage:4, week:'W9', cat:'qec_prob', r:23,
+    short:{ zh:'[问题C] Beverland 22\n+ QULATIS 格手术路由', ja:'[課題C] Beverland 22\n+ QULATIS 格子手術配線', en:'[Prob C] Beverland 22\n+ QULATIS LS Routing' },
+    title:'Surface Code Compilation via Edge-Disjoint Paths (Beverland 2022) + QULATIS (Ueno, HPCA 2022)',
+    cite:'M. E. Beverland, V. Kliuchnikov, E. Schoute — PRX Quantum 3, 020342 (2022); Y. Ueno et al. — IEEE HPCA (2022)',
     why:{
-      zh:'【方向① 理论内核】打通消息传递框架与首个将 BP 展开并显式构造量子简并损失函数的 PRL 开山作，直指保住规整互连的“神经辅助 Relay-BP”。',
-      ja:'【方針① 理論核】メッセージパッシングと量子縮退損失関数を組み込んだ BP 展開の PRL 先駆作。規則配線を保つ「ニューラル補助 Relay-BP」の王道。',
-      en:'[Track 1 Core] Connects MPNN message passing with the pioneering PRL unrolled Neural-BP & quantum degeneracy loss toward hardware-friendly neural-guided Relay-BP.'
+      zh:'【问题域 C：FTQC 格子手术编译、路由与体系结构核心】将 2D 表面码远程逻辑门与魔态路由形式化为图论边不相交路径（EDPC / Max-Flow）组合优化，配合 QULATIS 建立动态格手术微架构约束。',
+      ja:'【課題C：格子手術コンパイル・ルーティング＆微構造】2D 表面符号の長距離演算と魔法状態配線を辺素パス（EDPC/最大流）組合せ最適化へ定式化し、QULATIS で動的制約を補完。',
+      en:'[Pillar C: LS Compilation & Routing] Formalizes 2D lattice-surgery long-range ops & magic-state routing as edge-disjoint paths / max-flow, paired with QULATIS architecture constraints.'
     },
     pitfall:{
-      zh:'用普通二元交叉熵训 qLDPC 网络被简并性毁掉梯度、用稠密 Transformer 炸掉 NoC，或把纯软件预印本 GraphQEC* 误当硬件 SOTA。',
-      ja:'通常 BCE 損失で縮退勾配を壊し、密 Transformer で NoC を破綻させ、あるいは純ソフトプレプリント GraphQEC* を HW SOTA と誤認する。',
-      en:'Training qLDPC nets with raw BCE (broken by degeneracy), blowing up NoCs with dense Transformers, or treating software-only GraphQEC* as HW SOTA.'
+      zh:'只盯着微观解码器，忽视大规模容错计算中“逻辑比特布局、辅助路由走廊争用与魔态调度”直接决定 30%–50% 的整机时空体积。',
+      ja:'ミクロな復号器だけを見て、大規模 FTQC の時空体積の 30–50% を左右する論理配置・配線競合・魔法状態調度を見落とす。',
+      en:'Overlooking logical layout, routing-corridor contention, and magic-state scheduling—which govern 30%–50% of FTQC spacetime volume.'
     },
     depth:{
-      zh:'权重拆分（共 3h）：核心精读 Liu–Poulin 19（2h，简并损失与 BP 展开）+ MPNN 17 统一公式（45m，跳过化学实验）；GraphQEC* 降为 T1 开源软件对照。',
-      ja:'配分精読（計3h）：Liu–Poulin 19（2h：縮退損失・BP展開）＋MPNN 17（45分：化学実験省略）；GraphQEC* は T1 ソフト比較用。',
-      en:'Split read (3h): Deep-read Liu–Poulin 19 (2h) + MPNN 17 formula (45m, skip chemistry); keep GraphQEC* as T1 software-only reference.'
+      zh:'精读 3.5h：Beverland 吃透 EDPC 与 Max-Flow 归约；QULATIS 抓动态格手术拓扑重构与 HPCA 评测口径（跳过 SFQ 底层电路）。',
+      ja:'精読 3.5h：Beverland の EDPC・最大流帰着＋QULATIS の動的境界制御と HPCA 評価手法（SFQ 接合回路は省略）。',
+      en:'Deep read 3.5h: Beverland EDPC/max-flow reductions + QULATIS dynamic LS microarch (skip SFQ junction circuits).'
+    },
+    tracks:['pure_qec','p_compile']
+  },
+  { id:'herzog25', order:21, stage:4, week:'W9', cat:'qec_prob', r:21,
+    short:{ zh:'[问题C] Herzog 2025\n超越表面码格手术编译', ja:'[課題C] Herzog 2025\n汎用格子手術コンパイル', en:'[Prob C] Herzog 2025\nBeyond-SC LS Compile' },
+    title:'Lattice Surgery Compilation Beyond the Surface Code (MQT-QECC)',
+    cite:'L. S. Herzog, L. Berent, A. Kubica, R. Wille — IEEE QCE (2025) / arXiv:2504.10591',
+    why:{
+      zh:'将格子手术编译从传统表面码推广至色码、折叠表面码等更广拓扑码，把微观细节抽象为宏观路由图问题并提供开源框架 MQT-QECC。',
+      ja:'格子手術コンパイルをカラー符号・折畳み表面符号等へ一般化し、マクロなルーティンググラフ問題へ抽象化（MQT-QECC 公開）。',
+      en:'Generalizes lattice-surgery compilation beyond surface codes (color/folded codes) into a macroscopic routing-graph abstraction with open-source MQT-QECC.'
+    },
+    pitfall:{
+      zh:'编译算法写死在标准旋转表面码网格上，无法迁移到色码或未来 qLDPC 逻辑操作框架。',
+      ja:'標準回転表面符号の格子に固定されたコンパイラしか考えられず、カラー符号や qLDPC 論理演算へ展開できない。',
+      en:'Hard-coding compilation heuristics to rotated surface codes so they cannot generalize to color or qLDPC codes.'
+    },
+    depth:{
+      zh:'精读 2h：抓宏观路由图抽象与 MQT-QECC 评测接口；跳过细枝末节软件工程封装。',
+      ja:'精読 2h：マクロルーティンググラフ抽象と MQT-QECC ベンチマーク構成を把握；細かな実装ラッパは省略。',
+      en:'Deep read 2h: Macroscopic routing-graph abstraction & MQT-QECC benchmark setup; skip software wrappers.'
+    },
+    tracks:['p_compile']
+  },
+  // Stage 5: Problem-Driven AI Solutions — Where AI Has Specific Advantages (5 papers)
+  { id:'willowrl26', order:22, stage:5, week:'W10', cat:'ai_sol', r:24,
+    short:{ zh:'[AI优势A] Sivak 23\n→ Willow RL 2026', ja:'[AI強みA] Sivak 23\n→ Willow RL 2026', en:'[AI Edge A] Sivak 23\n→ Willow RL 2026' },
+    title:'Real-Time QEC Beyond Break-Even (Nature 2023) → RL Control of QEC on Willow (Nature 2026)',
+    cite:'V. V. Sivak et al. — Nature 616, 50–55 (2023); V. Sivak, A. Morvan et al. (Google Quantum AI) — Nature 655 (July 2026; arXiv:2511.08493)',
+    why:{
+      zh:'【AI 特定优势 #1：无模型物理适应与在线抗漂移】当真实硬件噪声不可解析建模且随时间漂移时，用无模型 RL 直接吃实验/综合征信号在线优化控制——玻色码首次超 break-even（G=2.27），Willow 真机抗漂移稳态提升 3.5×！',
+      ja:'【AI 特有の強み #1：モデルフリー実機適応＆耐ドリフト制御】解析不能な時変ノイズに対し、実機シンドロームから直接 RL 制御を学習。ボソン符号初の break-even 超え（G=2.27）と Willow 実機 3.5 倍安定化を実証。',
+      en:'[AI Edge #1: Model-Free Physical Adaptation] When hardware noise is analytically intractable and drifting, model-free RL optimizes directly from syndromes—first break-even QEC (G=2.27) and 3.5x drift stability on Willow.'
+    },
+    pitfall:{
+      zh:'把 AI for QEC 狭隘等同于“替代经典解码器”，错过目前真机实证最硬、最不需要跟经典解码拼微秒延迟的闭环控制赛道。',
+      ja:'AI for QEC＝古典復号器の置換と思い込み、実機実証済みかつマイクロ秒遅延壁を回避できるオンライン制御領域を見逃す。',
+      en:'Equating AI-for-QEC only with decoder replacement and missing the strongest hardware-proven closed-loop RL control paradigm.'
+    },
+    depth:{
+      zh:'精读 3h：对比两篇 Nature 如何构造无层析奖励信号、绕开精确物理建模；跳过底层微波脉冲参数细节。',
+      ja:'精読 3h：2本の Nature でトモグラフィ不要の報酬設計と制御ループ分離を比較；マイクロ波パルス細部は省略。',
+      en:'Deep read 3h: Contrast reward shaping from raw syndromes across both Nature papers; skip microwave pulse-level details.'
     },
     boundary:{
-      zh:'Liu & Poulin 2019 属 PRL 严审先驱；GraphQEC* 强标 [Preprint｜纯 GPU 软件｜无 FPGA 延迟/面积]，严禁当作硬件实时标杆。',
-      ja:'Liu & Poulin 2019 は PRL 査読済み先駆作；GraphQEC* は [Preprint｜純 GPU ソフト｜FPGA 未評価] として厳格隔離。',
-      en:'Liu & Poulin 2019 is peer-reviewed PRL; GraphQEC* is strictly [Preprint | GPU software only | no FPGA metrics].'
+      zh:'2023/2026 真机实验里程碑（SOTA，非经典理论 Core）；慢控制环与快解码环的系统协同仍开放。',
+      ja:'実機実証 SOTA（古典理論 Core ではない）。低速制御ループと高速復号の統合設計は未解決課題。',
+      en:'Hardware-proven SOTA (not classic theory Core); co-design between slow RL control and fast decoding remains open.'
     },
-    tracks:['thesis1']
+    tracks:['p_noise']
   },
-  { id:'bonilla26', order:31, stage:5, week:'W11', cat:'sota_ai', r:23,
-    short:{ zh:'Bonilla 2026\n通用逻辑算法解码', ja:'Bonilla 2026\n汎用論理アルゴリズム復号', en:'Bonilla 2026\nUniversal Alg. Dec.' },
+  { id:'liupoulin19', order:23, stage:5, week:'W10', cat:'ai_sol', r:23,
+    short:{ zh:'[AI优势B] MPNN 17\n+ Liu 19 Neural-BP', ja:'[AI強みB] MPNN 17\n+ Liu 19 Neural-BP', en:'[AI Edge B] MPNN 17\n+ Liu 19 Neural-BP' },
+    title:'MPNN (Gilmer 2017) → Neural Belief-Propagation Decoders for QEC (Liu & Poulin 2019) [Ref: GraphQEC* 2025]',
+    cite:'J. Gilmer et al. (ICML 2017); Y.-H. Liu & D. Poulin (PRL 122, 200501, 2019); Optional software ref: G. Hu et al. (arXiv:2502.19971, Preprint)',
+    why:{
+      zh:'【AI 特定优势 #2：在经典消息传递骨架上定向破短环与简并陷阱】将 BP 迭代展开为可学习消息传递，并显式引入量子简并损失函数——精准对准经典 BP 在 qLDPC 上的数学死穴。',
+      ja:'【AI 特有の強み #2：古典 BP 骨格上で短閉路・縮退トラッピングセットを打破】BP 反復を学習可能 MP へ展開し量子縮退損失を導入。qLDPC 固有の数学的弱点を狙い撃ち。',
+      en:'[AI Edge #2: Breaking Short-Cycle Degeneracy in BP] Unrolls BP into learnable message passing with an explicit quantum degeneracy loss—directly attacking qLDPC trapping sets.'
+    },
+    pitfall:{
+      zh:'抛弃因子图结构盲目硬套稠密黑盒网络，或未显式计入量子简并等价类导致训练崩盘。',
+      ja:'因子グラフ構造を捨てて密なブラックボックス網を適用したり、量子縮退等価類を損失関数に組み込まず学習が破綻する。',
+      en:'Discarding factor-graph structure for black-box dense nets or omitting quantum degeneracy from the loss function.'
+    },
+    depth:{
+      zh:'精读 2.5h：核心吃透 Liu–Poulin 19 的展开结构与简并损失 + MPNN 17 统一消息律（跳过分子实验）；GraphQEC* 仅作开源代码对照。',
+      ja:'精読 2.5h：Liu–Poulin 19 の展開構造・縮退損失＋MPNN 17 統一式（化学実験省略）；GraphQEC* はコード参照のみ。',
+      en:'Deep read 2.5h: Liu–Poulin 19 unrolled BP & degeneracy loss + MPNN formula (skip chemistry); GraphQEC* as code ref only.'
+    },
+    boundary:{
+      zh:'Liu & Poulin 2019 为 PRL 严审先驱作；GraphQEC* 为 2025 Preprint 纯软件对照。',
+      ja:'Liu & Poulin 2019 は PRL 査読済み先駆作；GraphQEC* は 2025 未査読ソフト参照。',
+      en:'Liu & Poulin 2019 is peer-reviewed PRL; GraphQEC* is an unrefereed 2025 software preprint.'
+    },
+    tracks:['p_decode']
+  },
+  { id:'bonilla26', order:24, stage:5, week:'W11', cat:'ai_sol', r:23,
+    short:{ zh:'[AI优势B] Bonilla 26\n通用动态算法解码', ja:'[AI強みB] Bonilla 26\n汎用動的回路復号', en:'[AI Edge B] Bonilla 26\nUniversal Alg. Dec.' },
     title:'Neural Decoders for Universal Quantum Algorithms',
     cite:'J. Pablo Bonilla Ataides, Andi Gu, Susanne F. Yelin, Mikhail D. Lukin — PRX Intelligence 1(1), 013008 (Aug 2026; arXiv:2509.11370)',
     why:{
-      zh:'承接 Litinski 19 与 Cain 24，首次用模块化神经解码器突破静态存储，覆盖动态多逻辑算法、2D 色码与中性原子擦除/丢失读出。',
-      ja:'Litinski 19・Cain 24 を継承し、静的メモリを超えて動的論理回路・2D カラー符号・中性原子消失誤りへ拡張したモジュール型 NN 復号。',
-      en:'Extends neural decoding beyond static memory to dynamic multi-logical algorithms, 2D color codes, and neutral-atom erasure/loss readout.'
+      zh:'【AI 特定优势 #3：统一处理动态多逻辑算法与异构擦除错误】当电路拓扑随逻辑门动态变化、且混入中性原子擦除/丢失读出（loss-resolving）时，手工设计专用解析匹配器极其困难，模块化神经解码展现强大通用性。',
+      ja:'【AI 特有の強み #3：動的論理回路と異種消失誤りの統一復号】論理ゲートで構造が動的変化し中性原子の消失読出しが混在する系では専用古典復号の設計が難しく、モジュール型 NN が汎用性を発揮。',
+      en:'[AI Edge #3: Dynamic Circuits & Heterogeneous Erasure] Where hand-crafting matchers for dynamic multi-logical circuits, color codes & neutral-atom erasures breaks down, modular neural decoders generalize cleanly.'
     },
     pitfall:{
-      zh:'把 AI-for-QEC 狭隘锁死在静态表面码红海，看不到动态电路与异构擦除读出才是 AI 真正拉开通用性差距的高地。',
-      ja:'AI-for-QEC を静的表面符号のレッドオーシャンに閉じ込め、動的論理回路や異種消失誤りという真の優位領域を見逃す。',
-      en:'Confining AI-for-QEC to static surface-code memory while missing dynamic logic and heterogeneous erasure errors where fixed matchers struggle.'
+      zh:'只把 AI 解码当静态表面码的替代品，看不到“动态算法线路 + 异构物理信号（擦除/软读出）”才是 AI 真正不可替代的生态位。',
+      ja:'AI 復号を静的表面符号の代替としか見ず、動的回路＋異種信号（消失・軟読出し）という真の活躍領域を見落とす。',
+      en:'Confining neural decoders to static surface codes while missing dynamic algorithms and heterogeneous erasure signals.'
     },
     depth:{
-      zh:'精读 2h：重点学模块化时空输入表示如何处理动态电路与擦除事件；跳过纯 GPU 仿真训练琐碎细节。',
-      ja:'精読 2h：動的回路と消失イベントを扱うモジュール型時空表現を精読；GPU 学習の細かな設定は省略。',
-      en:'Deep read 2h: Modular spacetime tokenization for dynamic circuits & erasure events; skip GPU training minutiae.'
+      zh:'精读 2h：抓模块化时空编码如何同时表达动态电路、色码与擦除事件；跳过纯 GPU 训练琐碎超参。',
+      ja:'精読 2h：動的回路・カラー符号・消失イベントを統一表現するモジュール設計を精読；細かな学習設定は省略。',
+      en:'Deep read 2h: Modular spacetime representations for dynamic circuits, color codes & erasures; skip training minutiae.'
     },
     boundary:{
-      zh:'2026 前沿 SOTA（非 Core）；基于中等规模仿真，尚未验证真机闭环与 FPGA 硬件低延迟。',
-      ja:'2026 最先端 SOTA（Core ではない）。中規模仿真に留まり実機閉ループや FPGA 低遅延は未検証。',
-      en:'2026 frontier SOTA (not Core); medium-scale simulations only—no real-device closed-loop or FPGA latency tests.'
+      zh:'2026 前沿 SOTA（非 Core）；基于中等规模线路仿真，尚未验证真机闭环。',
+      ja:'2026 最先端 SOTA（Core ではない）。中規模回路仿真に留まり実機閉ループは未検証。',
+      en:'2026 frontier SOTA (not Core); medium-scale simulations without real-device closed-loop validation.'
     },
-    tracks:['lattice','thesis1']
+    tracks:['p_decode']
   },
-  { id:'willowrl26', order:32, stage:5, week:'W12', cat:'sota_ai', r:23,
-    short:{ zh:'Willow RL 2026\n在线漂移控制', ja:'Willow RL 2026\n実機RLドリフト制御', en:'Willow RL 2026\nOnline Drift Control' },
-    title:'Reinforcement learning control of quantum error correction',
-    cite:'Volodymyr Sivak, Alexis Morvan, ..., Google Quantum AI — Nature 655 (July 2026; arXiv:2511.08493)',
+  { id:'olle24', order:25, stage:5, week:'W11', cat:'ai_sol', r:24,
+    short:{ zh:'[AI优势D] Nautrup 19\n→ Ollé 24 RL发现新码', ja:'[AI強みD] Nautrup 19\n→ Ollé 24 RL符号発見', en:'[AI Edge D] Nautrup 19\n→ Ollé 24 RL Code Disc.' },
+    title:'Optimizing QEC Codes with RL (Nautrup 2019) → Simultaneous Discovery of QEC Codes & Encoders (Ollé 2024)',
+    cite:'H. P. Nautrup et al. — Quantum 3, 215 (2019); J. Olle, R. Zen, M. Puviani, F. Marquardt — npj Quantum Information 10, 126 (2024; arXiv:2311.04750)',
     why:{
-      zh:'开辟“慢环控制替代硬解码”降维赛道：复用 QEC 检测事件在 Willow 真机在线 RL 抗非平稳漂移，稳定性提升 3.5×。',
-      ja:'マイクロ秒復号壁を回避する新軸：検出イベントをオンライン RL 制御へ再利用し、Willow 実機で耐ドリフト安定性を 3.5 倍向上。',
-      en:'Opens a latency-wall-free axis: reuses QEC detection events for online RL drift control on Willow hardware, boosting stability 3.5x.'
+      zh:'【AI 特定优势 #4：硬件约束与偏置噪声下的大规模离散搜索】手写适配特定芯片连通度/偏置噪声的码与编码线路是组合爆炸难题；用 Knill–Laflamme 奖励 + 向量化 RL（开源 QDX）直接从零联合发现新码与线路（扩展至 >20 物理比特、d=5）！',
+      ja:'【AI 特有の強み #4：ハードウェア制約・偏りノイズ下の大規模離散探索】実機の結合制約に最適化した符号・符号化回路の手動設計は組合せ爆発する。KL 条件報酬＋RL（QDX）でゼロから同時自動発見。',
+      en:'[AI Edge #4: Combinatorial Search for Hardware-Tailored Codes] Hand-designing codes & encoders for custom connectivity/biased noise explodes combinatorially; KL-reward RL (QDX) discovers both jointly.'
     },
     pitfall:{
-      zh:'把 AI for QEC 狭隘等同于“替代 1 µs 解码器”，错失“快解码环 + 慢漂移控制环”共享近端硬件且已获真机验证的系统蓝海。',
-      ja:'AI for QEC を「1 µs 復号器の置換」だけに狭め、高速復号＋低速制御の近端 HW 協調という実機実証済み領域を見逃す。',
-      en:'Equating AI-for-QEC strictly with replacing 1 µs decoders and overlooking proven fast-decode / slow-control hardware co-design.'
+      zh:'误以为 QEC 只能被动接受教科书标准码，看不到针对真实硬件拓扑与偏置噪声“用 AI 自动设计码与容错线路”的巨大蓝海（且纯离线、无 1 µs 延迟墙！）。',
+      ja:'教科書の標準符号しか選択肢がないと思い込み、実機制約に最適化した符号・回路自動発見（完全オフラインで 1 µs 壁なし！）の巨大領域を見逃す。',
+      en:'Assuming codes must be hand-picked from textbooks and overlooking offline AI discovery of hardware-tailored codes & circuits.'
     },
     depth:{
-      zh:'精读 2h：抓检测事件奖励构造、快/慢双环时间尺度隔离与真机收益；跳过超导门脉冲底层调谐与 PPO 超参附录。',
-      ja:'精読 2h：検出イベント報酬設計・高速/低速二重ループ分離・実機利得を把握；パルス調整と PPO 付録は省略。',
-      en:'Deep read 2h: Detection-event reward shaping, fast/slow loop decoupling & hardware gains; skip pulse tuning & PPO appendices.'
+      zh:'精读 3h：Nautrup 19 速览码形变 RL 思想（45m）+ Ollé 24 精读 KL 奖励、噪声感知元智能体与 QDX 框架（2h）。',
+      ja:'精読 3h：Nautrup 19 の符号変形 RL 構想（45分）＋Ollé 24 の KL 報酬・ノイズ適応メタエージェント・QDX（2h）。',
+      en:'Deep read 3h: Nautrup 19 code-adaptation concept (45m) + Ollé 24 KL reward, noise-aware meta-agent & QDX (2h).'
     },
     boundary:{
-      zh:'2026 前沿 SOTA（非 Core）；属秒/分钟级慢环，与微秒解码环如何共享近端硬件仍开放。',
-      ja:'2026 最先端 SOTA（Core ではない）。秒〜分単位の低速ループでありマイクロ秒復号との HW 共有は未解決。',
-      en:'2026 frontier SOTA (not Core); slow second/minute timescale—co-design with µs decoding loops remains open.'
+      zh:'目前自动化发现仍处于中小规模（≤20–70 比特、d≤5）；如何结合代数对称性扩展到大码距 / qLDPC 线路合成是极佳开放课题！',
+      ja:'自動発見は現状中小規模（≤20–70 ビット・d≤5）。対称性や qLDPC 構造を組み込み大規模化する課題は絶好の研究テーマ。',
+      en:'Current discovery scales to small/medium sizes (≤20–70 qubits, d≤5); scaling via symmetry to qLDPC circuits is a prime open problem.'
     },
-    tracks:['thesis3']
+    tracks:['p_code']
   },
-  { id:'aux_herqules', order:0, stage:2, week:'aux', cat:'aux_ref',
-    auxTag:{ zh:'非QEC·读出前端', ja:'非QEC・読出し前端', en:'Non-QEC Readout FE' }, r:17,
-    short:{ zh:'[非QEC·读出前端]\nHERQULES 2023', ja:'[非QEC・読出し前端]\nHERQULES 2023', en:'[Non-QEC Frontend]\nHERQULES 2023' },
-    title:'Scaling Qubit Readout with Hardware Efficient ML Architectures [Readout Frontend]',
-    cite:'S. Maurya, C. N. Mude, W. D. Oliver, B. Lienhard, S. Tannu — ISCA (2023) / arXiv:2212.03895',
+  { id:'lsrl26', order:26, stage:5, week:'W12', cat:'ai_sol', r:24,
+    short:{ zh:'[AI优势C] GNN+RL 格手术\n布局分配 & 3D 路由', ja:'[AI強みC] GNN+RL 格子手術\n配置割当 & 3D 配線', en:'[AI Edge C] GNN+RL LS\nAllocation & 3D Routing' },
+    title:'Graph-Based RL for Logical Qubit Allocation (QST 2026) & 3D Lattice-Surgery Path Routing (Quantum 2026)',
+    cite:'Graph-Based RL for Logical Qubit Allocation — Quantum Sci. Technol. (Sep 2026); Hamada, Suzuki, Tokunaga — Quantum (Apr 2026, 3D LS Path Routing)',
     why:{
-      zh:'ISCA 超导单发 I/Q 读出 FPGA 轻量 ML 典范：衔接 AlphaQubit 软读出上游接口，并提供体系结构顶会 FPGA 评测写作模板。',
-      ja:'ISCA 超伝導単発 I/Q 読出し FPGA 軽量 ML の範本。AlphaQubit 軟読出しの上流インタフェースとトップ会議評価手法を学ぶ。',
-      en:'ISCA archetype for lightweight FPGA single-shot I/Q readout ML—bridges AlphaQubit’s soft-readout upstream and models ISCA evaluation rigor.'
+      zh:'【AI 特定优势 #5：大规模 3D 时空卷上的组合编译与路由】把逻辑比特分配到 2D 格子手术芯片并避开路由走廊冲突是 NP 难组合优化（精确 ILP/SAT 迅速爆炸）；用 GNN 估值路由代价 + RL 序列化布局，直接压低整机时空体积 Q×T——完全离线、极度契合计算机体系结构实验室！',
+      ja:'【AI 特有の強み #5：大規模 3D 時空体積上の組合せコンパイル＆配線】論理ビット配置と格子手術配線競合回避は NP 困難（ILP/SAT が爆発）。GNN コスト推定＋RL 配置で時空体積 Q×T を大幅削減—完全オフラインでアーキテクチャ研究室に最適！',
+      en:'[AI Edge #5: Combinatorial 3D Spacetime Compilation] Logical-qubit allocation and collision-free LS routing are NP-hard (ILP/SAT blow up); GNN cost estimation + RL slashes Q×T spacetime volume completely offline!'
     },
     pitfall:{
-      zh:'将其混入 QEC 解码器对比矩阵（致命概念错误），或算错模拟读出与逻辑解码各自的延迟归属。',
-      ja:'QEC 復号器の比較表へ混入させる致命的誤認、または物理層読出し遅延と論理復号遅延の切り分けミス。',
-      en:'Conflating a physical readout classifier with QEC decoders in comparison tables, or misattributing readout vs. decoding latency.'
+      zh:'以为体系结构实验室做 AI for QEC 只能去做 FPGA 解码器加速，错失最正宗的“量子 EDA / FTQC 编译器优化”赛道（无微秒硬件墙，AI 组合优化优势干净利落）。',
+      ja:'アーキテクチャ研究室の AI for QEC＝FPGA 復号加速と決めつけ、マイクロ秒壁が無く AI 組合せ最適化が最も綺麗に効く量子 EDA/FTQC コンパイラ領域を見逃す。',
+      en:'Assuming architecture labs must build FPGA decoder accelerators, missing clean offline quantum-EDA / FTQC compiler optimization.'
     },
     depth:{
-      zh:'虚线旁支 1h 速读：只看匹配滤波 + 微型 FNN 软概率输出接口与 ISCA 评测口径；严禁深究模拟 RF 混频电路。',
-      ja:'破線参照 1h 速読：整合フィルタ＋極小 FNN 出力 I/F と ISCA 評価手法のみ；アナログ RF 回路は省略。',
-      en:'1h side-ref skim: Matched filter + tiny FNN interface & ISCA methodology only; skip analog RF mixer circuits.'
+      zh:'精读 3h：抓 GNN 如何编码芯片路由拓扑、RL 状态/动作/时空体积奖励设计，以及与经典启发式（EDPC / ECMAS+）和 3D 路由器的对比口径。',
+      ja:'精読 3h：GNN による配線トポロジ表現、RL の状態/行動/Q×T 報酬設計、古典手法（EDPC・3D ルータ）との比較口径を精査。',
+      en:'Deep read 3h: GNN routing-cost encoding, RL state/action/Q×T rewards & comparisons against EDPC / 3D path routers.'
     },
     boundary:{
-      zh:'[物理层读出前端 ≠ QEC 解码器｜非 QEC Core] 已移出 #01–#32 主序，严禁混入解码器对比表！',
-      ja:'[物理層読出し前端 ≠ QEC 復号器｜非 QEC Core] 主順序から隔離済み。復号器比較表への混入厳禁。',
-      en:'[Physical Readout Frontend ≠ QEC Decoder | NOT QEC Core] Removed from #01–#32 sequence; never mix into decoder tables.'
+      zh:'2026 前沿 SOTA（非 Core）；向 qLDPC 逻辑操作路由与动态魔态工厂联合调度的迁移仍高度开放，极适合 M1 开题！',
+      ja:'2026 最先端 SOTA（Core ではない）。qLDPC 論理演算配線や動的魔法状態工場との協調最適化は未開拓で M1 テーマに最適。',
+      en:'2026 frontier SOTA (not Core); extending to qLDPC logical routing & dynamic magic-state scheduling is wide open for an M1 thesis!'
     },
-    tracks:['thesis3']
+    tracks:['p_compile']
   },
+  // 4 Mastered Anchors (unnumbered dashed reference nodes)
   { id:'anchor_aq1', order:0, stage:2, week:'anc', cat:'aux_ref',
     auxTag:{ zh:'已掌握锚点', ja:'既習アンカー', en:'Mastered Anchor' }, r:18,
     short:{ zh:'[锚点] AlphaQubit\nNature 2024', ja:'[既習] AlphaQubit\nNature 2024', en:'[Anchor] AlphaQubit\nNature 2024' },
     title:'Learning high-accuracy error decoding for quantum processors (Read)',
     cite:'J. Bausch et al. — Nature 635, 834–840 (2024)',
     why:{
-      zh:'已掌握对照坐标：其真正不可替代的物理启示是“在真机软读出 + 泄漏/串扰 DEM 失配下胜过 Correlated MWPM”。',
-      ja:'既習基準座標：実機軟読出し・リーケージ/クロストーク DEM 乖離下で Correlated MWPM を上回るという本質的示唆を保持。',
-      en:'Mastered anchor: its true irreplaceable lesson is beating Correlated MWPM under real-device soft readout, leakage, and crosstalk mismatch.'
+      zh:'已掌握物理对照锚点：最核心启示不是“Transformer 多快”，而是证明 AI 在真机软 I/Q 读出、泄漏与串扰导致 DEM 失配时具有经典匹配器没有的数据驱动优势。',
+      ja:'既習物理アンカー：本質は「Transformer の速度」ではなく、実機軟読出し・リーケージ・クロストークによる DEM 乖離下でデータ駆動優位を実証した点。',
+      en:'Mastered physics anchor: its core lesson is data-driven accuracy gain under real-device soft I/Q readout, leakage & crosstalk mismatch.'
     },
     pitfall:{
-      zh:'只记“Transformer 精度高”，却把真机软读出红利与理想 Pauli 仿真混为一谈，或遗忘其仅限静态存储且未达 1 µs。',
-      ja:'「Transformer は高精度」とだけ覚え、実機軟読出し利得と理想仿真を混同し、静的メモリ限定・遅延未達を忘れる。',
-      en:'Conflating real soft-readout gains with ideal Pauli sim, or forgetting its static-memory scope and >1 µs latency.'
+      zh:'把它仅当成“需要做 FPGA 加速的慢解码器”，忽视其背后揭示的“真实物理噪声信息利用”科学问题。',
+      ja:'「FPGA 高速化すべき遅い復号器」とだけ捉え、背後の実機物理情報活用という本質的示唆を見落とす。',
+      en:'Viewing it merely as a slow model needing FPGA acceleration rather than a probe of real-device noise information.'
     },
     depth:{
-      zh:'不占新预算（查表锚点）：写 Related Work 或实验对比时回查 Extended Data 软读出消融与延迟表即可。',
-      ja:'新規時間不要（参照用）：Related Work や比較実験時に Extended Data の軟読出し消融・遅延表のみ再確認。',
-      en:'Lookup anchor (0 new hours): Revisit Extended Data soft-readout ablations & latency tables when drafting baselines.'
+      zh:'不占新预算（查表锚点）：聚焦 Extended Data 中软读出与泄漏消融分析。',
+      ja:'新規時間不要（参照用）：Extended Data の軟読出し・リーケージ消融のみ再参照。',
+      en:'Lookup anchor (0 new hours): Revisit Extended Data soft-readout & leakage ablations.'
     },
-    tracks:['thesis2','thesis3']
+    tracks:['p_noise','p_decode']
   },
   { id:'anchor_ge21', order:0, stage:3, week:'anc', cat:'aux_ref',
     auxTag:{ zh:'已掌握锚点', ja:'既習アンカー', en:'Mastered Anchor' }, r:18,
@@ -1264,21 +1042,21 @@ const NODES = [
     title:'How to factor 2048 bit RSA integers in 8 hours (Read)',
     cite:'C. Gidney & M. Ekerå — Quantum 5, 433 (2021)',
     why:{
-      zh:'已掌握全栈资源坐标：将 Reaction Time、魔态工厂与码距 d 换算为算法级时空体积与物理比特开销。',
-      ja:'既習資源座標：反応時間・魔法状態工場・符号距離 d をアルゴリズム全体の時空体積・物理ビット数へ換算する実例。',
-      en:'Mastered resource anchor: translates Reaction Time, magic-state factories, and code distance into concrete algorithm spacetime volume.'
+      zh:'已掌握宏观资源标尺：连接微观格手术编译/路由（#12, #20）到大规模容错算法总物理比特与运行时间。',
+      ja:'既習マクロ資源尺：ミクロな格子手術コンパイル（#12, #20）を大規模 FTQC の総物理ビット数と実行時間へ接続。',
+      en:'Mastered macro resource yardstick connecting lattice-surgery compilation (#12, #20) to full-scale qubit & runtime costs.'
     },
     pitfall:{
-      zh:'脱离门错误率、周期与假设把“2000 万比特”当普适常数乱引，或只报解码器绝对延迟却算不出整机收益。',
-      ja:'前提仮定を抜きに「2000万ビット」を一般定数扱いしたり、復号遅延削減のシステム全体への寄与を換算できない。',
-      en:'Citing “20M qubits” as a universal constant without its noise/cycle assumptions, or failing to translate latency into system savings.'
+      zh:'脱离具体门错误率与假设把“2000 万比特”当普适常数乱引。',
+      ja:'前提の誤り率・仮定を省いて「2000万ビット」を一般定数のように引用してしまう。',
+      en:'Citing “20M qubits” as a universal constant without its noise and factory assumptions.'
     },
     depth:{
-      zh:'不占新预算（查表锚点）：写开题动机与收益量化模型时回查 Reaction Time 假设与单位。',
-      ja:'新規時間不要（参照用）：研究動機やシステム利得モデル構築時に反応時間前提と単位のみ照合。',
-      en:'Lookup anchor (0 new hours): Verify reaction-time assumptions and units when quantifying proposal impact.'
+      zh:'不占新预算（查表锚点）：核算时空体积收益时回查假设与单位。',
+      ja:'新規時間不要（参照用）：時空体積利得を見積る際に前提・単位を確認。',
+      en:'Lookup anchor (0 new hours): Check assumptions & units when estimating spacetime savings.'
     },
-    tracks:['lattice','thesis1','thesis2']
+    tracks:['p_compile']
   },
   { id:'anchor_aq2', order:0, stage:5, week:'anc', cat:'aux_ref', preprint:true,
     auxTag:{ zh:'已掌握锚点', ja:'既習アンカー', en:'Mastered Anchor' }, r:18,
@@ -1286,21 +1064,21 @@ const NODES = [
     title:'A scalable and real-time neural decoder for topological quantum codes (Read)',
     cite:'A. W. Senior, J. Bausch et al. — arXiv:2512.07737v2 (Mar 2026, Preprint)',
     why:{
-      zh:'已掌握 SOTA 坐标：暴露神经解码核心变体撕裂——高精度全量版（d=23）与亚微秒版 AQ2-RT（RG-LRU, d≤11）分属不同变体。',
-      ja:'既習 SOTA 座標：高精度フル版（d=23）とサブマイクロ秒版 AQ2-RT（RG-LRU, d≤11）が別変種に分裂している現実を示す。',
-      en:'Mastered SOTA anchor exposing the core variant split: full accuracy (d=23) and sub-µs latency (AQ2-RT, d≤11) live in different models.'
+      zh:'已掌握 SOTA 对照坐标：展示大规模拓扑码神经解码的能力上限与精度/延迟变体分离边界。',
+      ja:'既習 SOTA 対照軸：大符号距離トポロジカル符号での神経復号上限と精度/遅延変種分離の境界を示す。',
+      en:'Mastered SOTA anchor illustrating large-distance neural decoding accuracy ceilings and variant-isolation boundaries.'
     },
     pitfall:{
-      zh:'把 AQ2-Full 精度嫁接到 AQ2-RT 速度上宣传“神经已实时解决大码距”，或忘记其 Preprint 身份与长轮次量化难题。',
-      ja:'AQ2-Full の精度と AQ2-RT の速度を混同引用し、プレプリントである点や長期反復量子化課題を見落とす。',
-      en:'Splicing AQ2-Full accuracy onto AQ2-RT speed in claims, or omitting its Preprint status and recurrent quantization challenge.'
+      zh:'混淆 AQ2-Full 精度与 AQ2-RT 实时变体，或忽略其 Preprint 未审状态。',
+      ja:'AQ2-Full と AQ2-RT を混同引用したり、プレプリント未査読である点を落とす。',
+      en:'Conflating AQ2-Full and AQ2-RT variants or omitting its Preprint status.'
     },
     depth:{
-      zh:'不占新预算（查表锚点）：严格按变体拆分引用，重点对照其 RG-LRU 递推状态在长轮次下的定点量化难题。',
-      ja:'新規時間不要（参照用）：変種を厳格分離して引用し、RG-LRU 隠れ状態の固定小数点量子化課題と対照。',
-      en:'Lookup anchor (0 new hours): Always isolate variants when citing; contrast its RG-LRU state with fixed-point quantization.'
+      zh:'不占新预算（查表锚点）：引用时严格区分变体与预印本口径。',
+      ja:'新規時間不要（参照用）：引用時に変種分離とプレプリント表記を厳守。',
+      en:'Lookup anchor (0 new hours): Enforce strict variant isolation and Preprint labeling.'
     },
-    tracks:['thesis2','thesis3']
+    tracks:['p_decode']
   },
   { id:'anchor_mamba', order:0, stage:5, week:'anc', cat:'aux_ref',
     auxTag:{ zh:'已掌握锚点', ja:'既習アンカー', en:'Mastered Anchor' }, r:17,
@@ -1308,199 +1086,206 @@ const NODES = [
     title:'Scalable neural decoders for practical real-time QEC (Read)',
     cite:'C. Lee, T. Hur, D. K. Park — npj Quantum Information (2026)',
     why:{
-      zh:'已掌握反面标尺：教科书级案例——用 O(d²) 线性 SSM 替代注意力，但未测完整解码计时，实时优势依赖未验证假设延迟模型。',
-      ja:'既習反面教材：O(d²) 線形 SSM を導入しつつも完全端到端計測を欠き、未検証の仮定遅延モデルに依存した典型事例。',
-      en:'Mastered negative benchmark: replaces attention with O(d²) SSM but omits full decoder timing, relying on an unvalidated latency model.'
+      zh:'已掌握方法学反面自检标尺：警示“仅靠替换 AI 骨干模型刷复杂度符号、缺乏完整问题驱动与实测验证”的常见陷阱。',
+      ja:'既習の方法論反面教材：AI バックボーン置換と漸近計算量だけで実測検証を欠く典型的落とし穴を戒める。',
+      en:'Mastered methodological caution against swapping AI backbones and citing asymptotic Big-O without full evidence.'
     },
     pitfall:{
-      zh:'被纸面大 O 渐近复杂度忽悠，自己也犯“不算 batch=1 常数项与 Amdahl 端到端剖析就宣称亚微秒”的低级错误。',
-      ja:'漸近計算量 O(d²) に惑わされ、batch=1 定数項やアムダール端到端実測なしに実時間性を主張する過ちを自ら犯す。',
-      en:'Falling for asymptotic O(d²) claims and making the same mistake—claiming sub-µs without batch=1 end-to-end hardware timing.'
+      zh:'陷入“给 QEC 换个最新流行 AI 架构（Transformer→Mamba→…）水一篇论文”的伪问题路线。',
+      ja:'流行の AI モデル（Transformer→Mamba→…）を QEC に当てはめるだけの「AI 駆動」偽課題に陥る。',
+      en:'Falling into “apply the latest trendy AI backbone to QEC” instead of starting from a genuine QEC problem.'
     },
     depth:{
-      zh:'不占新预算（审稿自检标尺）：用来质检所有宣称“线性复杂度实时”的新论文与自己未来的实验口径。',
-      ja:'新規時間不要（査読自検軸）：「線形計算量で実時間」と謳う新論文や自身の実験口径の検算に使用。',
-      en:'Lookup checklist (0 new hours): Use to audit any paper (and your own experiments) claiming real-time speed from Big-O scaling.'
+      zh:'不占新预算（审稿自检标尺）：用来提醒自己坚守“QEC Problem drives AI”。',
+      ja:'新規時間不要（自検軸）：「QEC Problem drives AI」を忘れないための警戒指標。',
+      en:'Lookup anchor (0 new hours): Reminder to always keep QEC problems in the driver’s seat.'
     },
-    tracks:['thesis3']
+    tracks:['p_decode']
   }
 ];
 
 const EDGES = [
-  { from:'battistel23', to:'knill97', r:{ zh:'先建全栈实时延迟视野，再补齐 QEC 理论第一性基础', ja:'全体遅延予算を掴んだ上で QEC の第一原理へ入る', en:'Frame full-stack latency before QEC first principles' } },
-  { from:'battistel23', to:'parallelwin23', r:{ zh:'控制回路与低温 I/O 预算直接引出并行窗口架构', ja:'制御ループと極低温 I/O 予算から並列窓復号へ直結', en:'Control-loop & cryo I/O budgets motivate parallel windows' } },
   { from:'knill97', to:'gottesman97', r:{ zh:'由一般纠错充要条件收敛至实用稳定子群形式体系', ja:'一般誤り訂正条件から実用的なスタビライザ形式へ', en:'Specializes general QEC criteria to stabilizer codes' } },
+  { from:'knill97', to:'olle24', r:{ zh:'Knill–Laflamme 充要条件直接作为 RL 自动发现新码的奖励函数', ja:'KL 必要十分条件が RL 符号発見の直接報酬関数になる', en:'KL conditions directly serve as the RL reward for code discovery' } },
   { from:'gottesman97', to:'fowler12', r:{ zh:'稳定子与 CSS 码是理解表面码校验线路的前提', ja:'スタビライザ・CSS 符号が表面符号抽出回路の前提', en:'Stabilizers & CSS codes underpin surface-code circuits' } },
   { from:'gottesman97', to:'aaronson04', r:{ zh:'稳定子表形式体系驱动高效经典仿真', ja:'スタビライザ表形式が高速古典シミュレーションを駆動', en:'Stabilizer tableau enables fast classical simulation' } },
   { from:'gottesman97', to:'qldpc21', r:{ zh:'稳定子校验矩阵推广至高码率非局域 qLDPC', ja:'検査行列を高符号化率・非局所 qLDPC へ一般化', en:'Generalizes parity-check matrices to high-rate qLDPC' } },
   { from:'fowler12', to:'stim21', r:{ zh:'先懂校验线路与 Hook Error 才看得懂 .dem 超边', ja:'抽出回路と Hook Error の理解が .dem 解読の鍵', en:'Syndrome circuits & hook errors explain .dem hyperedges' } },
   { from:'aaronson04', to:'stim21', r:{ zh:'Pauli Frame 与稳定子表算法是 Stim 引擎内核', ja:'Pauli Frame と表形式アルゴリズムが Stim の核', en:'Tableau simulation & Pauli Frame power Stim' } },
-  { from:'stim21', to:'pymatching25', r:{ zh:'Stim 导出 .dem 直接输入 PyMatching 跑出首个基线', ja:'Stim の .dem を PyMatching へ入力し初基準を計測', en:'Feed Stim .dem directly into PyMatching for baselines' } },
-  { from:'fowler12', to:'dennis02', r:{ zh:'先见工程实例再深入 3D 时空匹配与统计相变', ja:'具体回路から 3D 時空マッチング・統計相転移へ深化', en:'Concrete circuits illuminate 3D spacetime matching' } },
+  { from:'stim21', to:'pymatching25', r:{ zh:'Stim 导出 .dem 直接输入 PyMatching 建立经典基线', ja:'Stim の .dem を PyMatching へ入力し古典基準を確立', en:'Feed Stim .dem into PyMatching for classical baselines' } },
+  { from:'fowler12', to:'dennis02', r:{ zh:'先见电路实例再深入 3D 时空匹配与统计相变', ja:'具体回路から 3D 時空マッチング・統計相転移へ深化', en:'Concrete circuits illuminate 3D spacetime matching' } },
   { from:'stim21', to:'dennis02', r:{ zh:'3D 检测事件图实例帮助直观吸收 Dennis 2002', ja:'3D 検出グラフの実体験で Dennis 2002 を直感理解', en:'3D detector graphs build intuition for Dennis 2002' } },
-  { from:'dennis02', to:'bsv14', r:{ zh:'统计力学相变映射直接导向张量网络 MLD 上限', ja:'統計力学マッピングからテンソル網 MLD 上限へ', en:'Stat-mech mapping leads directly to tensor-net MLD' } },
-  { from:'pymatching25', to:'bsv14', r:{ zh:'对比 MWPM 与 MLD 量化简并性精度差距', ja:'MWPM と MLD を比較し縮退精度ギャップを定量化', en:'Quantifies the degeneracy gap between MWPM and MLD' } },
-  { from:'pymatching25', to:'willow25', r:{ zh:'真机实验以相关性匹配为实时解码基线', ja:'実機実験は相関重み付き MWPM を基準に評価', en:'Willow benchmarks real-time correlated MWPM on hardware' } },
-  { from:'bsv14', to:'willow25', r:{ zh:'对照理想上限识别真机泄漏/串扰/稀有底噪', ja:'理想上限との対比で実機リーケージ・相関フロアを特定', en:'Contrasts ideal ceiling against real leakage & error floors' } },
-  { from:'willow25', to:'aux_herqules', r:{ zh:'真机软 I/Q 读出串扰引出上游物理读出前端参考（非解码器）', ja:'実機の軟 I/Q 読出しクロストークから上流前端を参照（非復号器）', en:'Soft I/Q crosstalk links to upstream readout frontend (non-decoder)' } },
-  { from:'willow25', to:'anchor_aq1', r:{ zh:'真机软读出与泄漏是 AlphaQubit 核心护城河', ja:'実機軟読出し・リーケージが AlphaQubit の優位源泉', en:'Soft readout & leakage explain AlphaQubit’s edge' } },
-  { from:'fowler12', to:'bk05', r:{ zh:'表面码缺横向非 Clifford 门引出魔态蒸馏', ja:'表面符号の非横断 T ゲート課題から魔法状態蒸留へ', en:'Lack of transversal T gate motivates magic-state distillation' } },
-  { from:'fowler12', to:'horsman12', r:{ zh:'用 2D 近邻 Merge/Split 格子手术替代高开销 Braiding', ja:'高コストな Braiding を 2D 近接格子手術（Merge/Split）で置換', en:'Replaces costly braiding with 2D-local Merge/Split lattice surgery' } },
-  { from:'horsman12', to:'litinski19', r:{ zh:'将基础格手术操作编译为全芯片 FTQC 布局与反应时间预算', ja:'基礎格子手術をチップ全体の FTQC コンパイル・反応時間へ拡張', en:'Compiles primitive lattice surgery into full FTQC layouts & reaction time' } },
-  { from:'bk05', to:'litinski19', r:{ zh:'魔态蒸馏与 T 门自适应决定格手术反应时间红线', ja:'魔法状態蒸留と適応的 T ゲートが反応時間制約を決定', en:'Magic-state feed-forward fixes the lattice-surgery reaction time' } },
+  { from:'dennis02', to:'bsv14', r:{ zh:'统计力学相变映射导向张量网络 MLD 精度上限', ja:'統計力学マッピングからテンソル網 MLD 上限へ', en:'Stat-mech mapping leads directly to tensor-net MLD' } },
+  { from:'pymatching25', to:'bsv14', r:{ zh:'对比 MWPM 与 MLD 量化简并性差距', ja:'MWPM と MLD を比較し理想ノイズ下の縮退差を定量化', en:'Quantifies the degeneracy gap between MWPM and MLD' } },
+  { from:'pymatching25', to:'willow25', r:{ zh:'真机实验以相关性匹配为基线对照真实误差', ja:'実機実験は相関重み付き MWPM を基準に実機誤差を検証', en:'Willow evaluates correlated MWPM against real hardware noise' } },
+  { from:'bsv14', to:'willow25', r:{ zh:'对照理想上限识别真机泄漏/串扰/漂移与稀有底噪', ja:'理想上限との対比で実機リーケージ・ドリフト・相関フロアを特定', en:'Contrasts ideal ceiling against real leakage, drift & error floors' } },
+  { from:'willow25', to:'anchor_aq1', r:{ zh:'真机软读出与泄漏是 AlphaQubit 胜过经典的核心物理原因', ja:'実機軟読出し・リーケージが AlphaQubit の物理的優位源泉', en:'Real soft readout & leakage explain AlphaQubit’s physical edge' } },
+  { from:'willow25', to:'spitzwagner', r:{ zh:'真机时变噪声与 DEM 失配催生“从综合征在线学噪声”', ja:'実機の時変ノイズ・DEM 乖離がシンドロームからのノイズ学習を要請', en:'Hardware drift & DEM mismatch motivate in-situ syndrome noise learning' } },
+  { from:'spitzwagner', to:'willowrl26', r:{ zh:'从解析权重反演跃升至无模型在线 RL 闭环抗漂移控制', ja:'解析重み推定からモデルフリーオンライン RL 制御へ発展', en:'Advances from analytical weight inversion to model-free online RL control' } },
+  { from:'willow25', to:'willowrl26', r:{ zh:'直接复用 Willow 检测事件流实现不中断计算的在线 RL 控制', ja:'Willow 検出イベント流を直接再利用し非中断オンライン RL 制御を実現', en:'Reuses Willow detection events directly for uninterrupted online RL control' } },
+  { from:'fowler12', to:'bk05', r:{ zh:'表面码缺横向非 Clifford 门引出魔态蒸馏与自适应反馈', ja:'表面符号の非横断 T ゲート課題から魔法状態蒸留へ', en:'Lack of transversal T gate motivates magic-state distillation' } },
+  { from:'fowler12', to:'horsman12', r:{ zh:'用 2D 近邻 Merge/Split 格子手术取代高开销 Braiding', ja:'高コストな Braiding を 2D 近接格子手術（Merge/Split）で置換', en:'Replaces costly braiding with 2D-local Merge/Split lattice surgery' } },
+  { from:'horsman12', to:'litinski19', r:{ zh:'将基础格手术编译为全芯片时空体积 Q×T 与反应时间模型', ja:'基礎格子手術を全チップ時空体積 Q×T・反応時間モデルへ体系化', en:'Compiles primitive lattice surgery into full spacetime volume Q×T' } },
+  { from:'bk05', to:'litinski19', r:{ zh:'魔态蒸馏工厂与 T 门自适应主导整机时空开销与反应时间', ja:'魔法状態工場と適応 T ゲートが時空体積と反応時間を支配', en:'Magic-state factories & adaptive T gates dominate spacetime volume' } },
   { from:'litinski19', to:'chamberland22', r:{ zh:'从架构编译深入动态格手术类空/类时错误联合解码', ja:'レイアウト設計から動的格子手術の時空結合復号へ深化', en:'Moves from layouts to joint spacelike/timelike LS decoding' } },
-  { from:'litinski19', to:'qulatis22', r:{ zh:'将动态格手术拓扑变化落地为低温近端硬件微架构', ja:'動的格子手術の境界変化を極低温近端 HW 微構造へ実装', en:'Translates dynamic LS boundaries into cryogenic HW microarchitecture' } },
-  { from:'litinski19', to:'terhal15', r:{ zh:'自适应非 Clifford 延迟触发指数级 Backlog 爆炸', ja:'適応的非 Clifford 遅延が指数的 Backlog 爆発を誘発', en:'Adaptive non-Clifford latency triggers exponential backlog' } },
-  { from:'litinski19', to:'anchor_ge21', r:{ zh:'格手术时空体积直接用于 RSA-2048 资源估算', ja:'格子手術の時空体積が RSA-2048 資源見積りの直接入力', en:'Lattice-surgery spacetime volume feeds RSA-2048 resource counts' } },
-  { from:'chamberland22', to:'cain24', r:{ zh:'由静态/格手术解码迈向多逻辑比特动态算法关联解码', ja:'格子手術復号から多論理量子ビット動的回路の相関復号へ', en:'Progresses from LS decoding to multi-logical correlated decoding' } },
-  { from:'cain24', to:'bonilla26', r:{ zh:'横向门/动态逻辑关联解码直接启发通用量子算法神经解码', ja:'動的論理相関復号が汎用量子アルゴリズム向け NN 復号を直接着想', en:'Correlated logical decoding directly inspires neural universal decoders' } },
-  { from:'litinski19', to:'bonilla26', r:{ zh:'动态容错逻辑操作需求驱动超越静态存储的 AI 解码', ja:'動的 FTQC 論理演算の要求が静的メモリ超えの AI 復号を駆動', en:'Dynamic FTQC logic motivates neural decoding beyond static memory' } },
-  { from:'terhal15', to:'parallelwin23', r:{ zh:'并行窗口是工程化解 Backlog 的标准架构', ja:'並列窓復号は Backlog 問題を解消する標準システム構造', en:'Parallel windowing is the standard architecture against backlog' } },
-  { from:'pymatching25', to:'uf21', r:{ zh:'对比精确匹配与近线性硬件友好簇生长', ja:'厳密マッチングと準線形 HW 親和クラスタ成長を対比', en:'Contrasts exact matching with near-linear cluster growth' } },
-  { from:'willow25', to:'guo17', r:{ zh:'真机稀有底噪暴露低错误尾部概率校准缺口', ja:'実機の稀な誤りフロアが低 LER 末尾の校正課題を露呈', en:'Rare hardware error floors expose tail calibration gaps' } },
-  { from:'parallelwin23', to:'guo17', r:{ zh:'并行窗口与 Backlog 稳定性直接触发分级门控校准需求', ja:'並列窓と Backlog 安定性が階層ゲーティング校正を要請', en:'Parallel windowing & backlog stability trigger gating calibration' } },
-  { from:'uf21', to:'guo17', r:{ zh:'一级快路径（UF/Helios）置信度门控依赖严格校准理论', ja:'第1段高速パス（UF/Helios）の信頼度ゲートには厳密校正が必須', en:'Fast-path (UF/Helios) confidence gating requires strict calibration' } },
-  { from:'parallelwin23', to:'cc25', r:{ zh:'窗口并行 + 局域簇生长落地为 0.06 mm² ASIC', ja:'窓並列と局所クラスタ成長を 0.06 mm² ASIC へ結実', en:'Window parallelism + local clustering realized in 0.06 mm² ASIC' } },
-  { from:'uf21', to:'cc25', r:{ zh:'硬件簇生长演化至 Collision Clustering', ja:'ハードウェア向けクラスタ成長が Collision Clustering へ進化', en:'Hardware cluster growth evolves into Collision Clustering' } },
-  { from:'pymatching25', to:'microblossom25', r:{ zh:'Sparse Blossom 硬件化为 0.8 µs 精确 MWPM FPGA', ja:'Sparse Blossom を 0.8 µs 厳密 MWPM FPGA へ実装', en:'Hardware-accelerates Sparse Blossom to 0.8 µs exact MWPM on FPGA' } },
-  { from:'parallelwin23', to:'microblossom25', r:{ zh:'支撑多轮并行流水线实现亚微秒吞吐', ja:'多ラウンド並列パイプラインでサブマイクロ秒スループット実現', en:'Enables pipelined multi-round sub-µs throughput' } },
-  { from:'cc25', to:'roofline09', r:{ zh:'硬件面积/功耗壁垒触发 batch=1 访存墙剖析', ja:'ASIC 面積・電力壁が batch=1 メモリ帯域解析を要請', en:'ASIC area/power wall triggers batch=1 memory-wall analysis' } },
-  { from:'microblossom25', to:'roofline09', r:{ zh:'对比 FPGA 精确匹配建立访存带宽红线', ja:'FPGA 厳密 MWPM 対比でオンチップ帯域の赤線を画定', en:'Sets on-chip bandwidth bounds against FPGA exact MWPM' } },
-  { from:'roofline09', to:'qat18', r:{ zh:'片上 SRAM 带宽墙直接催生 INT4 量化与定点推理', ja:'オンチップ SRAM 帯域壁が INT4 量子化・整数推論を必然化', en:'On-chip SRAM bandwidth wall necessitates INT4 QAT & integer inference' } },
-  { from:'qldpc21', to:'factorgraph01', r:{ zh:'高码率 Tanner 图与短环触发因子图消息传递', ja:'高符号化率タナーグラフと短閉路が因子グラフ理論を要請', en:'High-rate Tanner graphs & short cycles trigger factor-graph BP' } },
-  { from:'factorgraph01', to:'bposd21', r:{ zh:'因子图 LLR 振荡解释 BP 陷阱集与 O(N³) OSD 瓶颈', ja:'因子グラフ LLR 振動がトラッピングセットと O(N³) OSD 壁を説明', en:'LLR oscillations explain BP trapping sets & O(N³) OSD cost' } },
-  { from:'qldpc21', to:'bposd21', r:{ zh:'BB Gross Code 迫切需要超越 MWPM 的 qLDPC 解码', ja:'BB Gross 符号は MWPM を超える qLDPC 復号器が不可欠', en:'BB Gross Code requires qLDPC decoders beyond MWPM' } },
-  { from:'bposd21', to:'relaybp25', r:{ zh:'Relay-BP 绕开 OSD 实现 Gross Code <1 µs FPGA', ja:'Relay-BP は OSD を回避し Gross 符号 <1 µs FPGA 復号を実現', en:'Relay-BP bypasses OSD to achieve <1 µs Gross-code FPGA decoding' } },
-  { from:'roofline09', to:'relaybp25', r:{ zh:'评估 qLDPC 规整互连与低比特 FPGA 资源占用', ja:'qLDPC 規則配線と低ビット FPGA 資源占有を Roofline 評価', en:'Evaluates qLDPC interconnect regularity & low-bit FPGA footprint' } },
-  { from:'cc25', to:'geyan26', r:{ zh:'先过硬件墙再审视神经 FPGA 的真实边界', ja:'ASIC 壁を通過した視点で FPGA ニューラル復号の真の境界を検証', en:'Tests neural FPGA claims against the ASIC hardware wall' } },
-  { from:'microblossom25', to:'geyan26', r:{ zh:'对比 0.8 µs 精确 MWPM 检验 INT4 神经解码收益', ja:'0.8 µs 厳密 MWPM 対比で INT4 ニューラル復号の利得を検証', en:'Benchmarks INT4 neural FPGA gains against 0.8 µs exact MWPM' } },
-  { from:'qat18', to:'geyan26', r:{ zh:'INT4 量化感知训练是 FPGA 亚微秒关键', ja:'INT4 量子化認識学習が FPGA サブマイクロ秒化の決定打', en:'INT4 QAT is the key enabler for sub-µs FPGA inference' } },
-  { from:'parallelwin23', to:'anchor_aq2', r:{ zh:'块并行流式与并行窗口共享吞吐-延迟权衡', ja:'ブロック並列ストリーミングと並列窓の遅延-帯域トレードオフ', en:'Block-parallel streaming shares parallel-window latency tradeoffs' } },
-  { from:'qat18', to:'anchor_aq2', r:{ zh:'对照 AQ2-RT 压缩变体的精度-速度折中', ja:'AQ2-RT 軽量変種の精度・速度トレードオフを量子化理論で対照', en:'Contextualizes AQ2-RT lightweight variant accuracy-speed tradeoffs' } },
-  { from:'roofline09', to:'anchor_mamba', r:{ zh:'以访存与 Amdahl 剖析审视 Mamba 算子加速', ja:'メモリ帯域とアムダール則から Mamba 高速化主張を精査', en:'Audits Mamba latency claims via memory-wall & Amdahl analysis' } },
-  { from:'factorgraph01', to:'liupoulin19', r:{ zh:'将因子图 BP 迭代展开为可学习神经消息传递', ja:'因子グラフ BP 反復を学習可能なニューラル MP へ展開', en:'Unrolls factor-graph BP iterations into learnable neural MP' } },
-  { from:'relaybp25', to:'liupoulin19', r:{ zh:'瞄准 Relay-BP 触顶的关联噪声与短环残差修正', ja:'Relay-BP が頭打ちになる相関ノイズ・短閉路残差補正を狙う', en:'Targets correlated noise & short-loop residuals beyond Relay-BP' } },
-  { from:'willow25', to:'willowrl26', r:{ zh:'复用真机检测事件实现不中断计算的在线 RL 抗漂移', ja:'実機検出イベントを再利用し計算非中断のオンライン RL 制御へ', en:'Reuses hardware detection events for online RL drift stabilization' } },
-  { from:'guo17', to:'anchor_aq2', r:{ zh:'置信度校准决定后选择与异构分层门控可靠性', ja:'信頼度校正が事後選択と階層ゲーティングの安全性を決定', en:'Calibration governs post-selection & hierarchical gating safety' } },
-  { from:'guo17', to:'geyan26', r:{ zh:'低比特量化后的尾概率校准直接影响分层安全', ja:'低ビット量子化後の末尾確率校正が階層復号の安全境界を左右', en:'Post-quantization tail calibration directly impacts gating safety' } }
+  { from:'litinski19', to:'terhal15', r:{ zh:'自适应非 Clifford 延迟触发指数级 Backlog 积压理论', ja:'適応的非 Clifford 遅延が指数的 Backlog 理論へ接続', en:'Adaptive non-Clifford latency connects to exponential backlog' } },
+  { from:'litinski19', to:'anchor_ge21', r:{ zh:'格手术时空体积直接用于 RSA-2048 宏观资源估算', ja:'格子手術の時空体積が RSA-2048 マクロ資源見積りの基盤', en:'Lattice-surgery spacetime volume drives RSA-2048 resource estimates' } },
+  { from:'terhal15', to:'parallelwin23', r:{ zh:'并行滑动窗口从系统架构层面化解 Backlog 吞吐与延迟耦合', ja:'並列スライド窓が Backlog の帯域・遅延結合を構造的に解消', en:'Parallel windowing structurally resolves backlog coupling' } },
+  { from:'litinski19', to:'beverland22', r:{ zh:'全芯片格子手术远程交互引出边不相交路径路由（EDPC）与动态微架构', ja:'チップ規模の格子手術長距離演算が辺素パス配線（EDPC）と動的微構造を要請', en:'Chip-scale lattice surgery motivates edge-disjoint path routing & microarch' } },
+  { from:'beverland22', to:'herzog25', r:{ zh:'将表面码格手术路由推广至色码与折叠拓扑码的通用路由图', ja:'表面符号格子手術配線をカラー符号等の汎用ルーティンググラフへ拡張', en:'Generalizes surface-code LS routing to broader topological codes' } },
+  { from:'beverland22', to:'lsrl26', r:{ zh:'经典图路由组合爆炸直接催生 GNN+RL 逻辑比特分配与 3D 路由优化', ja:'古典配線の組合せ爆発が GNN+RL 論理配置・3D ルーティングを駆動', en:'Combinatorial routing blowup drives GNN+RL logical allocation & 3D routing' } },
+  { from:'herzog25', to:'lsrl26', r:{ zh:'宏观路由图抽象为学习型 GNN/RL 编译器提供统一输入表示', ja:'マクロルーティンググラフ抽象が GNN/RL コンパイラの統一入力となる', en:'Macroscopic routing graphs provide unified inputs for GNN/RL compilers' } },
+  { from:'qldpc21', to:'bposd21', r:{ zh:'高码率 BB 码非平面超图迫切需要超越 MWPM 的因子图与 BP+OSD', ja:'高符号化率 BB 符号は MWPM を超える因子グラフ・BP+OSD が不可欠', en:'High-rate BB codes require factor-graph BP+OSD beyond MWPM' } },
+  { from:'bposd21', to:'liupoulin19', r:{ zh:'短环 LLR 振荡与简并陷阱集催生可学习 Neural-BP 与量子简并损失', ja:'短閉路 LLR 振動と縮退トラッピングセットが Neural-BP と縮退損失を要請', en:'Short-cycle oscillations & trapping sets motivate unrolled Neural-BP' } },
+  { from:'chamberland22', to:'cain24', r:{ zh:'从动态格手术解码迈向多逻辑比特横向门跨块关联解码', ja:'動的格子手術復号から多論理ビット横断ゲートの相関復号へ', en:'Progresses from dynamic LS decoding to multi-logical correlated decoding' } },
+  { from:'cain24', to:'bonilla26', r:{ zh:'跨块关联逻辑算法解码直接启发通用量子算法模块化神经解码', ja:'ブロック間相関復号が汎用量子アルゴリズム向けモジュール NN 復号を直接着想', en:'Correlated logical decoding directly inspires universal neural decoders' } },
+  { from:'litinski19', to:'bonilla26', r:{ zh:'动态容错逻辑操作需求驱动超越静态存储的 AI 解码', ja:'動的 FTQC 論理演算の要求が静的メモリ超えの AI 復号を駆動', en:'Dynamic FTQC logic drives neural decoding beyond static memory' } },
+  { from:'dennis02', to:'olle24', r:{ zh:'由人工构造拓扑码转向针对硬件拓扑与偏置噪声的 RL 自动码发现', ja:'手動トポロジカル符号設計から実機制約向け RL 自動符号発見へ', en:'Expands from hand-crafted topological codes to RL hardware-aware code discovery' } },
+  { from:'qldpc21', to:'olle24', r:{ zh:'高码率低开销编码目标激励 AI 联合搜索非标准码与低深度编码线路', ja:'高符号化率・低負荷目標が非標準符号と低深度回路の AI 同時探索を後押し', en:'Low-overhead QEC goals motivate joint AI discovery of codes & encoders' } },
+  { from:'parallelwin23', to:'anchor_aq2', r:{ zh:'块并行流式与并行窗口共享系统分解思想', ja:'ブロック並列と並列窓復号がシステム分割の設計思想を共有', en:'Block parallelism shares parallel-window decomposition principles' } },
+  { from:'liupoulin19', to:'anchor_mamba', r:{ zh:'对比“从物理简并结构出发的 AI”与“仅换流行骨干模型”的方法学差异', ja:'物理構造起点の AI と流行モデル置換のみの方法論的違いを対照', en:'Contrasts physics-structured AI against generic backbone-swapping' } }
 ];
 
-const STORAGE_KEY = 'ai_qec_kg_read_v21';
+
+const STORAGE_KEY = 'ai_qec_kg_read_v30';
+const LEGACY_KEY = 'ai_qec_kg_read_v21';
 const LANG_KEY = 'ai_qec_kg_lang_v22';
-let lang = 'zh';
-try {
-  const q = new URLSearchParams(location.search).get('lang');
-  const saved = localStorage.getItem(LANG_KEY);
-  if (q && UI[q]) lang = q;
-  else if (saved && UI[saved]) lang = saved;
-} catch(_) {}
+const DEFAULT_READ = ['anchor_aq1','anchor_ge21','anchor_aq2','anchor_mamba'];
+const nodeMap = Object.fromEntries(NODES.map(n => [n.id, n]));
 
-let readSet = new Set(['anchor_aq1','anchor_aq2','anchor_mamba','anchor_ge21']);
-try {
-  const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ai_qec_kg_read_notion_v1') || 'null');
-  if (Array.isArray(s)) readSet = new Set(s);
-} catch(_) {}
-function saveRead() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...readSet])); } catch(_) {}
-  document.getElementById('read-count').textContent = readSet.size;
+function loadReadSet() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const valid = parsed.filter(id => nodeMap[id]);
+      return new Set([...DEFAULT_READ, ...valid]);
+    }
+  } catch (e) {}
+  return new Set(DEFAULT_READ);
 }
-function T(obj) { return typeof obj === 'string' ? obj : (obj[lang] || obj.zh || ''); }
+function saveReadSet() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...readSet])); } catch (e) {}
+}
 
-let layoutMode = 'force', trackFilter = 'all', selectedId = null, hoverId = null, dragNode = null, isPanning = false;
-let panStart = { x:0, y:0, cx:0, cy:0 }, cam = { x:0, y:0, zoom:1 };
-const nodeById = Object.fromEntries(NODES.map(n => [n.id, n]));
-const incomingMap = {}, outgoingMap = {};
-NODES.forEach(n => { incomingMap[n.id] = []; outgoingMap[n.id] = []; });
-EDGES.forEach(e => { incomingMap[e.to].push(e); outgoingMap[e.from].push(e); });
+function initLang() {
+  try {
+    const p = new URLSearchParams(window.location.search).get('lang');
+    if (p && UI[p]) return p;
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved && UI[saved]) return saved;
+  } catch (e) {}
+  return 'zh';
+}
 
-const wrap = document.getElementById('canvas-wrap'), canvas = document.getElementById('graph-canvas'), ctx = canvas.getContext('2d');
-let W = 800, H = 600, dpr = window.devicePixelRatio || 1;
+let lang = initLang();
+let readSet = loadReadSet();
+let layoutMode = 'force';
+let trackFilter = 'all';
+let selectedId = null;
+let hoveredId = null;
+let dragNode = null;
+let isPanning = false;
+let panStart = { x: 0, y: 0 };
+let cam = { x: 0, y: 0, k: 0.92 };
+let isDark = false;
+let simAlpha = 1.0;
+
+const t = (val) => (val && typeof val === 'object' ? (val[lang] || val.zh || '') : (val || ''));
+const isVisible = (n) => trackFilter === 'all' || n.tracks.includes(trackFilter);
 
 function computeDagPositions() {
-  const g = {1:[],2:[],3:[],4:[],5:[]};
-  NODES.forEach(n => g[n.stage].push(n));
-  Object.values(g).forEach(a => a.sort((x,y) => (x.order||99) - (y.order||99)));
-  const colX = { 1: -640, 2: -380, 4: 340, 5: 600 };
-  for (let s=1; s<=5; s++) {
-    const arr = g[s];
-    if (s === 3) {
-      const left = arr.filter(n => (n.order > 0 && n.order <= 16) || n.id === 'anchor_ge21');
-      const right = arr.filter(n => n.order >= 17);
-      const placeCol = (list, cx) => {
-        const rg = 108, sy = -((list.length - 1) * rg) / 2 + 24;
-        list.forEach((n, idx) => { n.dagX = cx; n.dagY = sy + idx * rg; });
-      };
-      placeCol(left, -100);
-      placeCol(right, 100);
+  const byStage = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+  NODES.forEach(n => byStage[n.stage].push(n));
+  Object.keys(byStage).forEach(s => {
+    const arr = byStage[s].sort((a, b) => (a.order === 0 ? 999 : a.order) - (b.order === 0 ? 999 : b.order));
+    const cx = -560 + (Number(s) - 1) * 280;
+    const rowGap = arr.length <= 4 ? 132 : (arr.length <= 6 ? 116 : 106);
+    const totalH = (arr.length - 1) * rowGap;
+    arr.forEach((n, idx) => {
+      n.tx = cx;
+      n.ty = -totalH / 2 + idx * rowGap + 24;
+    });
+  });
+}
+
+function initForcePositions() {
+  const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  const totals = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  NODES.forEach(n => totals[n.stage]++);
+  NODES.forEach(n => {
+    if (n.id === 'gottesman97') {
+      n.x = 0; n.y = 0;
     } else {
-      const rg = Math.max(106, Math.min(126, 740 / Math.max(1, arr.length)));
-      const sy = -((arr.length - 1) * rg) / 2 + 24;
-      arr.forEach((n, idx) => { n.dagX = colX[s]; n.dagY = sy + idx * rg; });
+      const idx = counts[n.stage]++;
+      const rad = 120 + (n.stage - 1) * 98;
+      const ang = (idx / Math.max(1, totals[n.stage])) * Math.PI * 2 + n.stage * 0.65;
+      n.x = Math.cos(ang) * rad * 1.18;
+      n.y = Math.sin(ang) * rad * 0.92;
     }
+    n.vx = 0; n.vy = 0;
+  });
+}
+computeDagPositions();
+initForcePositions();
+
+const canvas = document.getElementById('graph-canvas');
+const wrap = document.getElementById('canvas-wrap');
+const ctx = canvas.getContext('2d');
+let W = 800, H = 600, DPR = 1;
+
+function resize() {
+  W = wrap.clientWidth; H = wrap.clientHeight;
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * DPR; canvas.height = H * DPR;
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+}
+window.addEventListener('resize', resize);
+resize();
+
+function screenToWorld(sx, sy) {
+  return { x: (sx - W / 2) / cam.k - cam.x, y: (sy - H / 2) / cam.k - cam.y };
+}
+function findNodeAt(wx, wy) {
+  for (let i = NODES.length - 1; i >= 0; i--) {
+    const n = NODES[i];
+    if (!isVisible(n)) continue;
+    const dx = wx - n.x, dy = wy - n.y;
+    if (dx * dx + dy * dy <= (n.r + 6) * (n.r + 6)) return n;
+  }
+  return null;
+}
+
+function resetCamera() {
+  if (layoutMode === 'dag') {
+    const scaleX = (W - 60) / 1460;
+    const scaleY = (H - 110) / 890;
+    cam.k = Math.max(0.45, Math.min(1.05, Math.min(scaleX, scaleY)));
+    cam.x = 0; cam.y = -12;
+  } else {
+    const scale = Math.min((W - 60) / 1180, (H - 90) / 920);
+    cam.k = Math.max(0.55, Math.min(1.05, scale));
+    cam.x = 0; cam.y = 0;
   }
 }
-function initForcePositions() {
-  NODES.forEach((n, i) => {
-    const ang = (i / NODES.length) * Math.PI * 2;
-    const rad = n.id === 'battistel23' ? 0 : 120 + n.stage * 72;
-    n.x = Math.cos(ang) * rad; n.y = Math.sin(ang) * rad * 0.74; n.vx = 0; n.vy = 0;
-  });
-}
-computeDagPositions(); initForcePositions();
 
-function resizeCanvas() {
-  const r = wrap.getBoundingClientRect();
-  W = r.width; H = r.height; dpr = window.devicePixelRatio || 1;
-  canvas.width = Math.max(1, Math.floor(W*dpr)); canvas.height = Math.max(1, Math.floor(H*dpr));
-  canvas.style.width = W+'px'; canvas.style.height = H+'px';
-  if (!resizeCanvas._ok) { fitView(); resizeCanvas._ok = true; }
-}
-function fitView() {
-  let minX=1e9, maxX=-1e9, minY=1e9, maxY=-1e9;
-  NODES.forEach(n => {
-    const tx = layoutMode==='dag' ? n.dagX : n.x, ty = layoutMode==='dag' ? n.dagY : n.y;
-    minX=Math.min(minX, tx-95); maxX=Math.max(maxX, tx+95); minY=Math.min(minY, ty-75); maxY=Math.max(maxY, ty+75);
-  });
-  cam.zoom = Math.min(1.12, Math.max(0.35, Math.min((W-50)/Math.max(200,maxX-minX), (H-110)/Math.max(200,maxY-minY))));
-  cam.x = -(minX+maxX)/2; cam.y = -(minY+maxY)/2 + 12;
-}
-function s2w(sx, sy) { return { x:(sx-W/2)/cam.zoom - cam.x, y:(sy-H/2)/cam.zoom - cam.y }; }
-function getAnc(id) { const s=new Set(), st=[id]; while(st.length){ const c=st.pop(); incomingMap[c].forEach(e=>{ if(!s.has(e.from)){s.add(e.from);st.push(e.from);} }); } return s; }
-function getDesc(id) { const s=new Set(), st=[id]; while(st.length){ const c=st.pop(); outgoingMap[c].forEach(e=>{ if(!s.has(e.to)){s.add(e.to);st.push(e.to);} }); } return s; }
-
-function applyLang(l) {
-  lang = UI[l] ? l : 'zh';
-  try { localStorage.setItem(LANG_KEY, lang); } catch(_) {}
+function applyLang() {
   const u = UI[lang];
   document.documentElement.lang = u.htmlLang;
   document.title = u.pageTitle;
-  ['zh','ja','en'].forEach(k => document.getElementById('lang-'+k).className = k===lang ? 'active' : '');
   document.getElementById('ui-h1').textContent = u.h1;
   document.getElementById('ui-sub').textContent = u.sub;
   document.getElementById('btn-force').textContent = u.btnForce;
   document.getElementById('btn-dag').textContent = u.btnDag;
   document.getElementById('btn-reset').textContent = u.btnReset;
-  const isD = document.documentElement.classList.contains('dark');
-  document.getElementById('btn-theme').textContent = isD ? u.themeLight : u.themeDark;
+  document.getElementById('btn-theme').textContent = isDark ? u.themeLight : u.themeDark;
   document.getElementById('ui-prog-lbl').textContent = u.progLbl;
   document.getElementById('stage-banner').textContent = u.stageBanner;
   document.getElementById('ui-legend-title').textContent = u.legendTitle;
-  const lr = document.getElementById('ui-legend-row'); lr.innerHTML = '';
-  Object.keys(CAT_STYLE).forEach(k => {
-    const sp = document.createElement('span'); sp.className = 'legend-item';
-    const d = k==='aux_ref' ? '<span class="dot-dashed"></span>' : '<span class="dot" style="background:'+CAT_STYLE[k].fill+'"></span>';
-    sp.innerHTML = d + u.cats[k]; lr.appendChild(sp);
-  });
-  const sel = document.getElementById('track-filter');
-  sel.innerHTML = '';
-  u.tracks.forEach(([val, lbl]) => {
-    const o = document.createElement('option'); o.value = val; o.textContent = lbl; sel.appendChild(o);
-  });
-  sel.value = trackFilter;
   document.getElementById('tab-detail').textContent = u.tabDetail;
   document.getElementById('tab-order').textContent = u.tabOrder;
   document.getElementById('ui-guide-title').textContent = u.guideTitle;
-  document.getElementById('ui-guide-list').innerHTML = u.guideItems.map(x => '<li>'+x+'</li>').join('');
+  document.getElementById('ui-guide-list').innerHTML = u.guideItems.map(item => '<li>' + item + '</li>').join('');
   document.getElementById('ui-tips-title').textContent = u.tipsTitle;
   document.getElementById('ui-tips-body').innerHTML = u.tipsBody;
   document.getElementById('ui-cite-lbl').textContent = u.citeLbl;
@@ -1510,247 +1295,427 @@ function applyLang(l) {
   document.getElementById('ui-bound-lbl').textContent = u.boundLbl;
   document.getElementById('ui-pre-lbl').textContent = u.preLbl;
   document.getElementById('ui-unl-lbl').textContent = u.unlLbl;
-  renderDetail();
+
+  ['zh','ja','en'].forEach(l => document.getElementById('lang-' + l).classList.toggle('active', l === lang));
+
+  const sel = document.getElementById('track-filter');
+  sel.innerHTML = u.tracks.map(([val, lbl]) => '<option value="' + val + '">' + lbl + '</option>').join('');
+  sel.value = trackFilter;
+
+  const lRow = document.getElementById('ui-legend-row');
+  lRow.innerHTML = ['qec_core','qec_prob','tool_sim','ai_sol','aux_ref'].map(k => {
+    const dotCls = k === 'aux_ref' ? 'dot-dashed' : 'dot';
+    const dotStyle = k === 'aux_ref' ? '' : ' style="background:' + CAT_STYLE[k].fill + '"';
+    return '<span class="legend-item"><span class="' + dotCls + '"' + dotStyle + '></span>' + u.cats[k] + '</span>';
+  }).join('');
+
+  document.getElementById('total-count').textContent = NODES.length;
+  updateProgress();
+  if (selectedId) renderDetail();
   renderOrderList();
 }
 
 function step() {
   if (layoutMode === 'dag') {
-    NODES.forEach(n => { if (n!==dragNode){ n.x += (n.dagX-n.x)*0.16; n.y += (n.dagY-n.y)*0.16; } });
+    NODES.forEach(n => {
+      if (n === dragNode) return;
+      n.x += (n.tx - n.x) * 0.16;
+      n.y += (n.ty - n.y) * 0.16;
+      n.vx = 0; n.vy = 0;
+    });
     return;
   }
-  for (let i=0; i<NODES.length; i++) {
-    const a = NODES[i]; if (a===dragNode) continue;
-    let fx = -a.x*0.013, fy = -a.y*0.016;
-    const tr = a.id==='battistel23' ? 0 : 105 + a.stage*75;
-    const d0 = Math.hypot(a.x, a.y) || 1;
-    fx += (a.x/d0)*(tr-d0)*0.012; fy += (a.y/d0)*(tr-d0)*0.012;
-    for (let j=0; j<NODES.length; j++) {
-      if (i===j) continue;
-      const b = NODES[j], dx=a.x-b.x, dy=a.y-b.y, d2=dx*dx+dy*dy+140, d=Math.sqrt(d2), f=16500/d2;
-      fx += (dx/d)*f; fy += (dy/d)*f;
+  if (simAlpha < 0.008 && !dragNode) return;
+  simAlpha = Math.max(0.005, simAlpha * 0.992);
+  const vis = NODES.filter(isVisible);
+  for (let i = 0; i < vis.length; i++) {
+    const a = vis[i];
+    for (let j = i + 1; j < vis.length; j++) {
+      const b = vis[j];
+      let dx = b.x - a.x, dy = b.y - a.y;
+      let d2 = dx * dx + dy * dy + 0.01;
+      let d = Math.sqrt(d2);
+      const minD = a.r + b.r + 74;
+      let f = 6800 / d2;
+      if (d < minD) f += (minD - d) * 0.24;
+      const fx = (dx / d) * f, fy = (dy / d) * f;
+      if (a !== dragNode) { a.vx -= fx * 0.055; a.vy -= fy * 0.055; }
+      if (b !== dragNode) { b.vx += fx * 0.055; b.vy += fy * 0.055; }
     }
-    a.vx = (a.vx + fx*0.08)*0.84; a.vy = (a.vy + fy*0.08)*0.84;
   }
   EDGES.forEach(e => {
-    const a=nodeById[e.from], b=nodeById[e.to], dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy)||1, k=(d-142)*0.008;
-    const fx=(dx/d)*k, fy=(dy/d)*k;
-    if (a!==dragNode){a.vx+=fx;a.vy+=fy;} if (b!==dragNode){b.vx-=fx;b.vy-=fy;}
+    const a = nodeMap[e.from], b = nodeMap[e.to];
+    if (!a || !b || !isVisible(a) || !isVisible(b)) return;
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const d = Math.sqrt(dx * dx + dy * dy) || 1;
+    const ideal = 165;
+    const f = (d - ideal) * 0.012;
+    const fx = (dx / d) * f, fy = (dy / d) * f;
+    if (a !== dragNode) { a.vx += fx; a.vy += fy; }
+    if (b !== dragNode) { b.vx -= fx; b.vy -= fy; }
   });
-  NODES.forEach(n => { if (n!==dragNode){ n.x+=n.vx; n.y+=n.vy; } });
+  vis.forEach(n => {
+    if (n === dragNode) return;
+    n.vx += (0 - n.x) * 0.0018;
+    n.vy += (0 - n.y) * 0.0018;
+    n.vx *= 0.84; n.vy *= 0.84;
+    n.x += n.vx; n.y += n.vy;
+  });
 }
 
 function draw() {
-  const u = UI[lang];
-  const cs = getComputedStyle(document.documentElement);
-  const fg = cs.getPropertyValue('--fg').trim(), muted = cs.getPropertyValue('--muted').trim(), stBg = cs.getPropertyValue('--stage-bg').trim();
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.clearRect(0, 0, W, H);
   ctx.save();
-  ctx.translate(W/2, H/2); ctx.scale(cam.zoom, cam.zoom); ctx.translate(cam.x, cam.y);
+  ctx.translate(W / 2, H / 2);
+  ctx.scale(cam.k, cam.k);
+  ctx.translate(cam.x, cam.y);
 
-  if (layoutMode === 'dag') {
-    const cols = [
-      { cx: -640, w: 230 },
-      { cx: -380, w: 230 },
-      { cx: 0,    w: 420 },
-      { cx: 340,  w: 230 },
-      { cx: 600,  w: 230 }
-    ];
-    for (let s=1; s<=5; s++) {
-      const { cx, w } = cols[s-1];
-      ctx.fillStyle = stBg; ctx.beginPath(); ctx.roundRect(cx - w/2, -430, w, 900, 14); ctx.fill();
-      ctx.fillStyle = muted; ctx.textAlign = 'center';
-      const ls = u.dagStages[s-1].split('\n');
-      ctx.font = '700 12px system-ui,sans-serif'; ctx.fillText(ls[0], cx, -404);
-      ctx.font = '400 11px system-ui,sans-serif'; ctx.fillText(ls[1], cx, -386);
-    }
+  const activeId = selectedId || hoveredId;
+  const connected = new Set();
+  if (activeId) {
+    connected.add(activeId);
+    EDGES.forEach(e => {
+      if (e.from === activeId) connected.add(e.to);
+      if (e.to === activeId) connected.add(e.from);
+    });
   }
 
-  const activeId = selectedId || hoverId;
-  const anc = activeId ? getAnc(activeId) : null;
-  const desc = activeId ? getDesc(activeId) : null;
-  const hitF = n => trackFilter==='all' || (n.tracks && n.tracks.includes(trackFilter));
+  if (layoutMode === 'dag') {
+    const labels = UI[lang].dagStages;
+    labels.forEach((lbl, idx) => {
+      const cx = -560 + idx * 280;
+      const w = 236, h = 840;
+      ctx.fillStyle = isDark ? 'rgba(255,255,255,0.03)' : 'rgba(15,23,42,0.03)';
+      ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.18)' : 'rgba(148,163,184,0.32)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(cx - w / 2, -410, w, h, 14);
+      ctx.fill(); ctx.stroke();
+      const lines = lbl.split('\n');
+      ctx.fillStyle = isDark ? '#e2e8f0' : '#334155';
+      ctx.font = '700 12.5px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(lines[0], cx, -384);
+      ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+      ctx.font = '500 11px sans-serif';
+      ctx.fillText(lines[1], cx, -366);
+    });
+  }
 
   EDGES.forEach(e => {
-    const a=nodeById[e.from], b=nodeById[e.to];
-    let alpha=0.26, col=muted, lw=1.25;
-    const fh = hitF(a) && hitF(b);
-    if (!fh) alpha = 0.05;
-    if (activeId) {
-      const direct = e.from===activeId || e.to===activeId;
-      const up = anc.has(e.from) && (e.to===activeId || anc.has(e.to));
-      const dn = desc.has(e.to) && (e.from===activeId || desc.has(e.from));
-      if (direct){ alpha=0.95; lw=2.4; col = e.to===activeId ? '#2563eb' : '#10b981'; }
-      else if (up){ alpha=0.55; lw=1.6; col='#3b82f6'; }
-      else if (dn){ alpha=0.55; lw=1.6; col='#10b981'; }
-      else alpha=0.04;
-    } else if (trackFilter!=='all' && fh) { alpha=0.68; lw=1.7; col='#2563eb'; }
+    const a = nodeMap[e.from], b = nodeMap[e.to];
+    if (!a || !b || !isVisible(a) || !isVisible(b)) return;
+    const isHi = activeId && (e.from === activeId || e.to === activeId);
+    const isDim = activeId && !isHi;
+    const isAuxEdge = a.cat === 'aux_ref' || b.cat === 'aux_ref';
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+    const ux = dx / dist, uy = dy / dist;
+    const sx = a.x + ux * (a.r + 3), sy = a.y + uy * (a.r + 3);
+    const ex = b.x - ux * (b.r + 9), ey = b.y - uy * (b.r + 9);
 
-    const dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy)||1, ux=dx/d, uy=dy/d;
-    const sx=a.x+ux*(a.r+3), sy=a.y+uy*(a.r+3), ex=b.x-ux*(b.r+8), ey=b.y-uy*(b.r+8);
-    const mx=(sx+ex)/2 - uy*13, my=(sy+ey)/2 + ux*13;
-    ctx.save(); ctx.globalAlpha=alpha; ctx.strokeStyle=col; ctx.lineWidth=lw;
-    if (a.cat==='aux_ref' || b.cat==='aux_ref') ctx.setLineDash([4,3]);
-    ctx.beginPath(); ctx.moveTo(sx,sy); ctx.quadraticCurveTo(mx,my,ex,ey); ctx.stroke();
+    ctx.beginPath();
+    ctx.setLineDash(isAuxEdge ? [4, 4] : []);
+    if (layoutMode === 'dag' && Math.abs(a.x - b.x) < 10) {
+      const mx = a.x + 62, my = (sy + ey) / 2;
+      ctx.moveTo(sx, sy); ctx.quadraticCurveTo(mx, my, ex, ey);
+    } else {
+      ctx.moveTo(sx, sy); ctx.lineTo(ex, ey);
+    }
+    ctx.strokeStyle = isHi ? '#2563eb' : (isDim ? (isDark ? 'rgba(148,163,184,0.08)' : 'rgba(148,163,184,0.14)') : (isDark ? 'rgba(148,163,184,0.34)' : 'rgba(100,116,139,0.40)'));
+    ctx.lineWidth = isHi ? 2.4 : 1.2;
+    ctx.stroke();
     ctx.setLineDash([]);
-    const ang = Math.atan2(ey-my, ex-mx);
-    ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(ex,ey);
-    ctx.lineTo(ex-7.5*Math.cos(ang-0.42), ey-7.5*Math.sin(ang-0.42));
-    ctx.lineTo(ex-7.5*Math.cos(ang+0.42), ey-7.5*Math.sin(ang+0.42));
-    ctx.closePath(); ctx.fill(); ctx.restore();
+
+    const ang = Math.atan2(ey - sy, ex - sx);
+    const al = isHi ? 9 : 7;
+    ctx.beginPath();
+    ctx.moveTo(ex, ey);
+    ctx.lineTo(ex - al * Math.cos(ang - 0.36), ey - al * Math.sin(ang - 0.36));
+    ctx.lineTo(ex - al * Math.cos(ang + 0.36), ey - al * Math.sin(ang + 0.36));
+    ctx.closePath();
+    ctx.fillStyle = isHi ? '#2563eb' : (isDim ? 'rgba(148,163,184,0.12)' : (isDark ? 'rgba(148,163,184,0.48)' : 'rgba(100,116,139,0.54)'));
+    ctx.fill();
   });
 
   NODES.forEach(n => {
-    const c = CAT_STYLE[n.cat];
-    let alpha = hitF(n) ? 1.0 : 0.14, ring = null;
-    if (activeId) {
-      if (n.id===activeId){ alpha=1; ring='#2563eb'; }
-      else if (anc.has(n.id)){ alpha=0.96; ring='#3b82f6'; }
-      else if (desc.has(n.id)){ alpha=0.96; ring='#10b981'; }
-      else alpha=0.12;
+    if (!isVisible(n)) return;
+    const st = CAT_STYLE[n.cat] || CAT_STYLE.qec_core;
+    const isSel = n.id === selectedId;
+    const isDim = activeId && !connected.has(n.id);
+    const isRead = readSet.has(n.id);
+
+    ctx.save();
+    ctx.globalAlpha = isDim ? 0.18 : 1.0;
+    if (isSel) {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r + 6, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(37,99,235,0.22)';
+      ctx.fill();
     }
-    ctx.save(); ctx.globalAlpha=alpha;
-    if (ring){ ctx.beginPath(); ctx.arc(n.x,n.y,n.r+5,0,Math.PI*2); ctx.strokeStyle=ring; ctx.lineWidth=2.6; ctx.stroke(); }
-    ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2); ctx.fillStyle=c.fill; ctx.fill();
-    ctx.lineWidth = n.cat==='aux_ref' ? 2 : 1.5;
-    if (n.cat==='aux_ref') ctx.setLineDash([4,3]);
-    ctx.strokeStyle=c.stroke; ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle='#fff'; ctx.font='700 11px ui-monospace,monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText(n.order>0 ? String(n.order).padStart(2,'0') : (n.id==='aux_herqules' ? u.auxBadgeHerq : '★'), n.x, n.y);
-    if (readSet.has(n.id)) {
-      ctx.beginPath(); ctx.arc(n.x+n.r*0.72, n.y-n.r*0.72, 7.5, 0, Math.PI*2);
-      ctx.fillStyle='#16a34a'; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.stroke();
-      ctx.fillStyle='#fff'; ctx.font='700 9px sans-serif'; ctx.fillText('✓', n.x+n.r*0.72, n.y-n.r*0.72+0.5);
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+    ctx.fillStyle = st.fill;
+    ctx.fill();
+    ctx.lineWidth = isSel ? 3.2 : (n.cat === 'aux_ref' ? 2.0 : 1.8);
+    ctx.strokeStyle = isSel ? '#2563eb' : (isDark ? '#0f172a' : st.stroke);
+    if (n.cat === 'aux_ref') ctx.setLineDash([4, 3]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(n.order === 0 ? '★' : String(n.order).padStart(2, '0'), n.x, n.y);
+
+    if (isRead) {
+      const bx = n.x + n.r * 0.72, by = n.y - n.r * 0.72;
+      ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2);
+      ctx.fillStyle = '#16a34a'; ctx.fill();
+      ctx.strokeStyle = isDark ? '#0f172a' : '#ffffff'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = '700 9px sans-serif'; ctx.fillText('✓', bx, by + 0.5);
     }
-    ctx.fillStyle=fg; ctx.font='600 11px system-ui,sans-serif'; ctx.textBaseline='top';
-    T(n.short).split('\n').forEach((ln, idx) => ctx.fillText(ln, n.x, n.y+n.r+4+idx*13.5));
+
+    const lines = t(n.short).split('\n');
+    ctx.font = (isSel ? '700 ' : '600 ') + '11px sans-serif';
+    ctx.fillStyle = isDark ? '#e2e8f0' : '#1e293b';
+    ctx.textBaseline = 'top';
+    lines.forEach((ln, i) => ctx.fillText(ln, n.x, n.y + n.r + 6 + i * 13.5));
     ctx.restore();
   });
+
   ctx.restore();
 }
-function loop(){ step(); draw(); requestAnimationFrame(loop); }
 
-function hitTest(wx, wy){ for(let i=NODES.length-1;i>=0;i--){ const n=NODES[i]; if(Math.hypot(wx-n.x,wy-n.y)<=n.r+6) return n; } return null; }
+function loop() { step(); draw(); requestAnimationFrame(loop); }
+resetCamera();
+requestAnimationFrame(loop);
+
 canvas.addEventListener('mousedown', e => {
-  const r=canvas.getBoundingClientRect(), w=s2w(e.clientX-r.left, e.clientY-r.top), hit=hitTest(w.x,w.y);
-  if (hit){ dragNode=hit; selectNode(hit.id); }
-  else { isPanning=true; panStart={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y}; }
+  const rect = canvas.getBoundingClientRect();
+  const w = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
+  const hit = findNodeAt(w.x, w.y);
+  if (hit) {
+    dragNode = hit;
+    selectNode(hit.id);
+    simAlpha = 0.6;
+  } else {
+    isPanning = true;
+    panStart = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y };
+  }
 });
 window.addEventListener('mousemove', e => {
-  const r=canvas.getBoundingClientRect(), sx=e.clientX-r.left, sy=e.clientY-r.top;
-  if (dragNode){ const w=s2w(sx,sy); dragNode.x=w.x; dragNode.y=w.y; if(layoutMode==='dag'){dragNode.dagX=w.x;dragNode.dagY=w.y;} dragNode.vx=0; dragNode.vy=0; }
-  else if (isPanning){ cam.x=panStart.cx+(e.clientX-panStart.x)/cam.zoom; cam.y=panStart.cy+(e.clientY-panStart.y)/cam.zoom; }
-  else if (sx>=0&&sy>=0&&sx<=W&&sy<=H){ const w=s2w(sx,sy), h=hitTest(w.x,w.y); hoverId=h?h.id:null; canvas.style.cursor=h?'pointer':'grab'; }
+  const rect = canvas.getBoundingClientRect();
+  if (dragNode) {
+    const w = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
+    dragNode.x = w.x; dragNode.y = w.y;
+    if (layoutMode === 'dag') { dragNode.tx = w.x; dragNode.ty = w.y; }
+    simAlpha = 0.5;
+  } else if (isPanning) {
+    cam.x = panStart.cx + (e.clientX - panStart.x) / cam.k;
+    cam.y = panStart.cy + (e.clientY - panStart.y) / cam.k;
+  } else {
+    const w = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
+    const hit = findNodeAt(w.x, w.y);
+    hoveredId = hit ? hit.id : null;
+    canvas.style.cursor = hit ? 'pointer' : 'grab';
+  }
 });
-window.addEventListener('mouseup', () => { dragNode=null; isPanning=false; });
-canvas.addEventListener('click', e => {
-  const r=canvas.getBoundingClientRect(), w=s2w(e.clientX-r.left, e.clientY-r.top);
-  if (!hitTest(w.x,w.y) && Math.hypot(e.clientX-panStart.x, e.clientY-panStart.y)<4){ selectedId=null; renderDetail(); }
-});
-canvas.addEventListener('wheel', e => { e.preventDefault(); cam.zoom=Math.max(0.3,Math.min(2.2,cam.zoom*(e.deltaY<0?1.1:0.91))); }, {passive:false});
+window.addEventListener('mouseup', () => { dragNode = null; isPanning = false; });
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const f = e.deltaY < 0 ? 1.1 : 0.91;
+  cam.k = Math.max(0.35, Math.min(2.4, cam.k * f));
+}, { passive: false });
 
-function selectNode(id){ selectedId=id; switchTab('detail'); renderDetail(); }
+function updateProgress() {
+  document.getElementById('read-count').textContent = readSet.size;
+}
+
+function selectNode(id) {
+  selectedId = id;
+  switchTab('detail');
+  renderDetail();
+}
+
 function renderDetail() {
   const u = UI[lang];
-  const emp=document.getElementById('empty-hint'), box=document.getElementById('node-detail');
-  if (!selectedId){ emp.classList.remove('hidden'); box.classList.add('hidden'); return; }
-  emp.classList.add('hidden'); box.classList.remove('hidden');
-  const n = nodeById[selectedId], cs = CAT_STYLE[n.cat];
-  document.getElementById('d-order').textContent = n.order>0 ? '#'+String(n.order).padStart(2,'0')+' · '+n.week : T(n.auxTag);
-  document.getElementById('d-stage').textContent = 'Stage '+n.stage;
-  const ce = document.getElementById('d-cat');
-  ce.textContent = n.auxTag ? T(n.auxTag) : u.cats[n.cat];
-  ce.style.background = cs.bg; ce.style.color = cs.text; ce.style.borderColor = 'transparent';
+  const n = nodeMap[selectedId];
+  if (!n) {
+    document.getElementById('empty-hint').classList.remove('hidden');
+    document.getElementById('node-detail').classList.add('hidden');
+    return;
+  }
+  document.getElementById('empty-hint').classList.add('hidden');
+  document.getElementById('node-detail').classList.remove('hidden');
+
+  const st = CAT_STYLE[n.cat] || CAT_STYLE.qec_core;
+  document.getElementById('d-order').textContent = n.order === 0
+    ? ('★ ' + t(n.auxTag))
+    : ('#' + String(n.order).padStart(2, '0') + ' · ' + n.week);
+  document.getElementById('d-stage').textContent = 'Stage ' + n.stage;
+  const catEl = document.getElementById('d-cat');
+  catEl.textContent = u.cats[n.cat];
+  catEl.style.background = st.bg;
+  catEl.style.color = st.text;
+  catEl.style.borderColor = 'transparent';
   document.getElementById('d-preprint').classList.toggle('hidden', !n.preprint);
+
   document.getElementById('d-label').textContent = n.title;
   document.getElementById('d-cite').textContent = n.cite;
-  document.getElementById('d-why').textContent = T(n.why);
-  document.getElementById('d-pitfall').textContent = T(n.pitfall);
-  document.getElementById('d-depth').textContent = T(n.depth);
-  const bw = document.getElementById('d-boundary-wrap');
-  if (n.boundary){ bw.classList.remove('hidden'); document.getElementById('d-boundary').textContent=T(n.boundary); } else bw.classList.add('hidden');
-  const rb = document.getElementById('d-toggle-read'), isR = readSet.has(n.id);
-  rb.textContent = isR ? u.markedRead : u.markRead;
-  rb.style.background = isR ? 'rgba(22,163,74,0.16)' : ''; rb.style.color = isR ? '#16a34a' : '';
-  rb.onclick = () => { if(readSet.has(n.id)) readSet.delete(n.id); else readSet.add(n.id); saveRead(); renderDetail(); renderOrderList(); };
+  document.getElementById('d-why').textContent = t(n.why);
+  document.getElementById('d-pitfall').textContent = t(n.pitfall);
+  document.getElementById('d-depth').textContent = t(n.depth);
 
-  const mkChips = (cid, list, key) => {
-    const el = document.getElementById(cid); el.innerHTML = '';
-    if (!list.length){ el.innerHTML='<span style="color:var(--muted)">'+u.noneLbl+'</span>'; return; }
-    list.forEach(e => {
-      const t = nodeById[e[key]], b = document.createElement('button');
-      b.className = 'chip';
-      const p = t.order>0 ? '#'+String(t.order).padStart(2,'0')+' ' : (t.id==='aux_herqules' ? '['+u.auxBadgeHerq+'] ' : '★ ');
-      b.innerHTML = '<strong>'+p+T(t.short).replace('\n',' ')+'</strong><div class="chip-sub">'+T(e.r)+'</div>';
-      b.onclick = () => selectNode(t.id); el.appendChild(b);
-    });
-  };
-  mkChips('d-prereqs', incomingMap[n.id], 'from');
-  mkChips('d-unlocks', outgoingMap[n.id], 'to');
+  const bWrap = document.getElementById('d-boundary-wrap');
+  if (n.boundary) {
+    bWrap.classList.remove('hidden');
+    document.getElementById('d-boundary').textContent = t(n.boundary);
+  } else {
+    bWrap.classList.add('hidden');
+  }
+
+  const rBtn = document.getElementById('d-toggle-read');
+  const isRead = readSet.has(n.id);
+  rBtn.textContent = isRead ? u.markedRead : u.markRead;
+  rBtn.style.background = isRead ? 'rgba(22,163,74,0.16)' : '';
+  rBtn.style.color = isRead ? '#16a34a' : '';
+  rBtn.style.borderColor = isRead ? 'rgba(22,163,74,0.4)' : '';
+
+  const preEl = document.getElementById('d-prereqs');
+  const unlEl = document.getElementById('d-unlocks');
+  const pres = EDGES.filter(e => e.to === n.id);
+  const unls = EDGES.filter(e => e.from === n.id);
+
+  preEl.innerHTML = pres.length ? '' : '<div style="color:var(--muted);font-size:11px">' + u.noneLbl + '</div>';
+  pres.forEach(e => {
+    const src = nodeMap[e.from];
+    if (!src) return;
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    const prefix = src.order === 0 ? '★ ' : ('#' + String(src.order).padStart(2, '0') + ' ');
+    btn.innerHTML = '<strong>' + prefix + t(src.short).replace(/\n/g, ' ') + '</strong><div class="chip-sub">' + t(e.r) + '</div>';
+    btn.onclick = () => selectNode(src.id);
+    preEl.appendChild(btn);
+  });
+
+  unlEl.innerHTML = unls.length ? '' : '<div style="color:var(--muted);font-size:11px">' + u.noneLbl + '</div>';
+  unls.forEach(e => {
+    const dst = nodeMap[e.to];
+    if (!dst) return;
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    const prefix = dst.order === 0 ? '★ ' : ('#' + String(dst.order).padStart(2, '0') + ' ');
+    btn.innerHTML = '<strong>' + prefix + t(dst.short).replace(/\n/g, ' ') + '</strong><div class="chip-sub">' + t(e.r) + '</div>';
+    btn.onclick = () => selectNode(dst.id);
+    unlEl.appendChild(btn);
+  });
 }
 
 function renderOrderList() {
   const u = UI[lang];
-  const pane = document.getElementById('pane-order'); pane.innerHTML = '';
-  const ord = NODES.filter(n=>n.order>0).sort((a,b)=>a.order-b.order);
-  let ls = 0;
-  ord.forEach(n => {
-    if (n.stage!==ls){ ls=n.stage; const h=document.createElement('div'); h.className='stage-hdr'; h.textContent=u.orderStages[n.stage]; pane.appendChild(h); }
-    const cs = CAT_STYLE[n.cat];
-    const row = document.createElement('div'); row.className='order-row';
-    const cb = document.createElement('input'); cb.type='checkbox'; cb.checked=readSet.has(n.id); cb.style.accentColor='#16a34a';
-    cb.onclick = ev => { ev.stopPropagation(); if(cb.checked) readSet.add(n.id); else readSet.delete(n.id); saveRead(); if(selectedId===n.id) renderDetail(); };
-    const dot = document.createElement('span'); dot.className='dot'; dot.style.background=cs.fill;
-    const txt = document.createElement('div'); txt.style.minWidth='0'; txt.style.flex='1';
-    const pp = n.preprint ? '<span class="mini-pill" style="background:rgba(245,158,11,0.16);color:#b45309">Preprint</span>' : '';
-    txt.innerHTML = '<div class="order-title">#'+String(n.order).padStart(2,'0')+' '+T(n.short).replace('\n',' · ')+'</div><div class="order-meta"><span>'+n.week+'</span><span class="mini-pill" style="background:'+cs.bg+';color:'+cs.text+'">'+u.cats[n.cat]+'</span>'+pp+'</div>';
-    row.append(cb, dot, txt); row.onclick = () => selectNode(n.id); pane.appendChild(row);
+  const pane = document.getElementById('pane-order');
+  pane.innerHTML = '';
+  [1,2,3,4,5].forEach(s => {
+    const items = NODES.filter(n => n.stage === s && n.order > 0 && isVisible(n)).sort((a, b) => a.order - b.order);
+    if (!items.length) return;
+    const h = document.createElement('div');
+    h.className = 'stage-hdr';
+    h.textContent = u.orderStages[s];
+    pane.appendChild(h);
+    items.forEach(n => pane.appendChild(makeOrderRow(n)));
   });
-  const ah = document.createElement('div'); ah.className='stage-hdr'; ah.textContent=u.auxHeader; pane.appendChild(ah);
-  NODES.filter(n=>n.order===0).forEach(n => {
-    const cs = CAT_STYLE[n.cat];
-    const row = document.createElement('div'); row.className='order-row';
-    const cb = document.createElement('input'); cb.type='checkbox'; cb.checked=readSet.has(n.id); cb.style.accentColor='#16a34a';
-    cb.onclick = ev => { ev.stopPropagation(); if(cb.checked) readSet.add(n.id); else readSet.delete(n.id); saveRead(); if(selectedId===n.id) renderDetail(); };
-    const dot = document.createElement('span'); dot.className='dot-dashed';
-    const txt = document.createElement('div'); txt.style.minWidth='0'; txt.style.flex='1';
-    txt.innerHTML = '<div class="order-title">'+T(n.short).replace('\n',' · ')+'</div><div class="order-meta"><span class="mini-pill" style="background:'+cs.bg+';color:'+cs.text+'">'+T(n.auxTag)+'</span></div>';
-    row.append(cb, dot, txt); row.onclick = () => selectNode(n.id); pane.appendChild(row);
-  });
+  const aux = NODES.filter(n => n.order === 0 && isVisible(n));
+  if (aux.length) {
+    const h = document.createElement('div');
+    h.className = 'stage-hdr';
+    h.style.color = '#64748b';
+    h.textContent = u.auxHeader;
+    pane.appendChild(h);
+    aux.forEach(n => pane.appendChild(makeOrderRow(n)));
+  }
 }
 
-function setLayout(m) {
-  layoutMode = m;
-  document.getElementById('btn-force').className = m==='force' ? 'active' : '';
-  document.getElementById('btn-dag').className = m==='dag' ? 'active' : '';
-  document.getElementById('stage-banner').className = m==='dag' ? 'stage-banner' : 'stage-banner hidden';
-  if (m==='dag') computeDagPositions();
-  else NODES.forEach(n=>{ n.vx=(Math.random()-0.5)*3; n.vy=(Math.random()-0.5)*3; });
-  setTimeout(fitView, 60);
+function makeOrderRow(n) {
+  const u = UI[lang];
+  const st = CAT_STYLE[n.cat] || CAT_STYLE.qec_core;
+  const row = document.createElement('div');
+  row.className = 'order-row';
+  if (n.id === selectedId) row.style.borderColor = '#2563eb';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.checked = readSet.has(n.id);
+  cb.onclick = e => {
+    e.stopPropagation();
+    if (cb.checked) readSet.add(n.id); else readSet.delete(n.id);
+    saveReadSet(); updateProgress();
+    if (selectedId === n.id) renderDetail();
+  };
+  const info = document.createElement('div');
+  info.style.minWidth = '0'; info.style.flex = '1';
+  const num = n.order === 0 ? '★ ' : ('#' + String(n.order).padStart(2, '0') + ' ');
+  info.innerHTML = '<div class="order-title">' + num + t(n.short).replace(/\n/g, ' · ') + '</div>'
+    + '<div class="order-meta"><span>' + n.week + '</span>'
+    + '<span class="mini-pill" style="background:' + st.bg + ';color:' + st.text + '">' + u.cats[n.cat] + '</span>'
+    + (n.preprint ? '<span class="mini-pill" style="background:rgba(245,158,11,0.16);color:#b45309">Preprint</span>' : '')
+    + '</div>';
+  row.appendChild(cb); row.appendChild(info);
+  row.onclick = () => selectNode(n.id);
+  return row;
 }
-function switchTab(t) {
-  document.getElementById('tab-detail').className = t==='detail'?'active':'';
-  document.getElementById('tab-order').className = t==='order'?'active':'';
-  document.getElementById('pane-detail').className = t==='detail'?'pane':'pane hidden';
-  document.getElementById('pane-order').className = t==='order'?'pane':'pane hidden';
+
+function switchTab(name) {
+  document.getElementById('tab-detail').classList.toggle('active', name === 'detail');
+  document.getElementById('tab-order').classList.toggle('active', name === 'order');
+  document.getElementById('pane-detail').classList.toggle('hidden', name !== 'detail');
+  document.getElementById('pane-order').classList.toggle('hidden', name !== 'order');
+  if (name === 'order') renderOrderList();
 }
-document.getElementById('lang-zh').onclick = () => applyLang('zh');
-document.getElementById('lang-ja').onclick = () => applyLang('ja');
-document.getElementById('lang-en').onclick = () => applyLang('en');
-document.getElementById('btn-force').onclick = () => setLayout('force');
-document.getElementById('btn-dag').onclick = () => setLayout('dag');
-document.getElementById('btn-reset').onclick = () => { selectedId=null; renderDetail(); fitView(); };
-document.getElementById('track-filter').onchange = e => { trackFilter=e.target.value; };
+
+document.getElementById('d-toggle-read').onclick = () => {
+  if (!selectedId) return;
+  if (readSet.has(selectedId)) readSet.delete(selectedId); else readSet.add(selectedId);
+  saveReadSet(); updateProgress(); renderDetail(); renderOrderList();
+};
+['zh','ja','en'].forEach(l => {
+  document.getElementById('lang-' + l).onclick = () => {
+    lang = l;
+    try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
+    applyLang();
+  };
+});
+document.getElementById('btn-force').onclick = () => {
+  layoutMode = 'force'; simAlpha = 0.85;
+  document.getElementById('btn-force').classList.add('active');
+  document.getElementById('btn-dag').classList.remove('active');
+  document.getElementById('stage-banner').classList.add('hidden');
+  resetCamera();
+};
+document.getElementById('btn-dag').onclick = () => {
+  layoutMode = 'dag'; computeDagPositions();
+  document.getElementById('btn-dag').classList.add('active');
+  document.getElementById('btn-force').classList.remove('active');
+  document.getElementById('stage-banner').classList.remove('hidden');
+  resetCamera();
+};
+document.getElementById('track-filter').onchange = e => {
+  trackFilter = e.target.value; simAlpha = 0.7; renderOrderList();
+};
+document.getElementById('btn-reset').onclick = () => {
+  if (layoutMode === 'dag') computeDagPositions();
+  resetCamera(); simAlpha = 0.5;
+};
+document.getElementById('btn-theme').onclick = () => {
+  isDark = !isDark;
+  document.documentElement.classList.toggle('dark', isDark);
+  document.getElementById('btn-theme').textContent = isDark ? UI[lang].themeLight : UI[lang].themeDark;
+};
 document.getElementById('tab-detail').onclick = () => switchTab('detail');
 document.getElementById('tab-order').onclick = () => switchTab('order');
-document.getElementById('btn-theme').onclick = () => {
-  const isD = document.documentElement.classList.toggle('dark');
-  document.getElementById('btn-theme').textContent = isD ? UI[lang].themeLight : UI[lang].themeDark;
-};
-window.addEventListener('resize', resizeCanvas);
-document.getElementById('total-count').textContent = NODES.length;
-saveRead(); applyLang(lang); resizeCanvas(); loop();
+
+applyLang();
 </script>
 </body>
 </html>
