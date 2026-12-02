@@ -119,6 +119,19 @@
   .order-title { font-weight: 600; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .order-meta { font-size: 10.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 2px; }
   .mini-pill { padding: 0 5px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+  .math {
+    font-family: "KaTeX_Main", "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times New Roman", Georgia, serif;
+    font-size: 1.05em; white-space: nowrap;
+  }
+  .math i { font-style: italic; padding-right: 0.04em; }
+  .math .mop { margin: 0 0.22em; }
+  .math sub, .math sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+  .math sup { top: -0.45em; }
+  .math sub { bottom: -0.22em; }
+  .math .msubsup {
+    display: inline-flex; flex-direction: column; vertical-align: -0.28em;
+    font-size: 0.72em; line-height: 0.92; margin: 0 0.08em 0 0.02em; text-align: left;
+  }
   @media (max-width: 820px) {
     .main { flex-direction: column; }
     aside { width: 100%; height: 46%; border-left: none; border-top: 1px solid var(--border); }
@@ -433,9 +446,9 @@ const NODES = [
     title:'Theory of quantum error-correcting codes (+ Shor 1995 / Steane 1996 / Threshold Theorem)',
     cite:'E. Knill & R. Laflamme — Phys. Rev. A 55, 900–911 (1997); with P. Shor (PRA 1995), A. Steane (PRL 1996), D. Aharonov & M. Ben-Or (STOC 1997 / SIAM J. Comput. 2008)',
     why:{
-      zh:'【真正开局第 1 课】确立 QEC 三大第一性红线：投影离散化、KL 充要条件 PE_a†E_bP=C_abP（同时也是 AI 码发现的直接奖励函数！）与阈值定理独立噪声假设。',
-      ja:'【真の第1講】射影離散化・KL 必要十分条件（AI 符号発見の報酬関数そのもの！）・しきい値定理の独立ノイズ前提を確立。',
-      en:'[True Entry Point] Establishes error discretization, Knill–Laflamme conditions (directly used as the RL reward in AI code discovery!), and Threshold Theorem assumptions.'
+      zh:'【真正开局第 1 课】确立 QEC 三大第一性红线：投影离散化、KL 充要条件 $P E_a^\\dagger E_b P = C_{ab} P$（同时也是 AI 码发现的直接奖励函数！）与阈值定理独立噪声假设。',
+      ja:'【真の第1講】射影離散化・KL 必要十分条件 $P E_a^\\dagger E_b P = C_{ab} P$（AI 符号発見の報酬関数そのもの！）・しきい値定理の独立ノイズ前提を確立。',
+      en:'[True Entry Point] Establishes error discretization, Knill–Laflamme conditions $P E_a^\\dagger E_b P = C_{ab} P$ (directly used as the RL reward in AI code discovery!), and Threshold Theorem assumptions.'
     },
     pitfall:{
       zh:'不懂为何真机泄漏/相干错会打破经典假设，也看不懂 AI 码发现论文（#25）如何用 KL 条件构造可计算奖励。',
@@ -612,9 +625,9 @@ const NODES = [
     title:'Quantum error correction below the surface code threshold',
     cite:'Google Quantum AI — Nature 638, 920–926 (2025; arXiv:2408.13687)',
     why:{
-      zh:'【真实物理问题源头】超导真机首次跨阈值指数抑错（Λ≈2.14），同时暴露出解析模型最难处理的真实误差：泄漏、串扰、软读出与稀有相关底噪。',
-      ja:'【実機課題の原点】超伝導初のしきい値以下抑圧（Λ≈2.14）と同時に、解析モデルが苦手なリーケージ・クロストーク・軟読出し・相関フロアを実証。',
-      en:'[Source of Real Hardware Problems] Below-threshold QEC (Λ≈2.14) exposing where analytical models break: leakage, crosstalk, soft readout & correlated floors.'
+      zh:'【真实物理问题源头】超导真机首次跨阈值指数抑错（$\\Lambda \\approx 2.14$），同时暴露出解析模型最难处理的真实误差：泄漏、串扰、软读出与稀有相关底噪。',
+      ja:'【実機課題の原点】超伝導初のしきい値以下抑圧（$\\Lambda \\approx 2.14$）と同時に、解析モデルが苦手なリーケージ・クロストーク・軟読出し・相関フロアを実証。',
+      en:'[Source of Real Hardware Problems] Below-threshold QEC ($\\Lambda \\approx 2.14$) exposing where analytical models break: leakage, crosstalk, soft readout & correlated floors.'
     },
     pitfall:{
       zh:'把 Stim 独立 Pauli 仿真当成真实量子芯片，完全看不到 AI 做噪声建模、在线漂移控制与软读出解码的真正不可替代性。',
@@ -676,14 +689,14 @@ const NODES = [
     title:'A Game of Surface Codes: Large-Scale Quantum Computing with Lattice Surgery',
     cite:'Daniel Litinski — Quantum 3, 128 (2019)',
     why:{
-      zh:'FTQC 体系结构标准抽象：将格子手术编译为逻辑时空体积（Q×T）、Pauli 乘积测量与反应时间约束。',
-      ja:'FTQC アーキテクチャ標準抽象：格子手術を論理時空体積（Q×T）・Pauli 積測定・反応時間制約へと体系化。',
-      en:'Standard FTQC architecture abstraction mapping lattice surgery to logical spacetime volume (Q×T), PPMs, and reaction time.'
+      zh:'FTQC 体系结构标准抽象：将格子手术编译为逻辑时空体积（$Q \\times T$）、Pauli 乘积测量与反应时间约束。',
+      ja:'FTQC アーキテクチャ標準抽象：格子手術を論理時空体積（$Q \\times T$）・Pauli 積測定・反応時間制約へと体系化。',
+      en:'Standard FTQC architecture abstraction mapping lattice surgery to logical spacetime volume ($Q \\times T$), PPMs, and reaction time.'
     },
     pitfall:{
-      zh:'无法把码开销、路由拥堵或解码尾延迟换算成整机算法时空体积 Q×T，缺乏体系结构级评估标尺。',
-      ja:'符号負荷・配線混雑・復号遅延をアルゴリズム全体の時空体積 Q×T へ換算できず、システム評価軸が欠落する。',
-      en:'Unable to translate code overhead, routing congestion, or reaction time into end-to-end spacetime volume Q×T.'
+      zh:'无法把码开销、路由拥堵或解码尾延迟换算成整机算法时空体积 $Q \\times T$，缺乏体系结构级评估标尺。',
+      ja:'符号負荷・配線混雑・復号遅延をアルゴリズム全体の時空体積 $Q \\times T$ へ換算できず、システム評価軸が欠落する。',
+      en:'Unable to translate code overhead, routing congestion, or reaction time into end-to-end spacetime volume $Q \\times T$.'
     },
     depth:{
       zh:'核心精读 3–4h：吃透 Sec. 2–4（PPM、时空体积、魔态消费）；略读繁琐二维拼图案例。',
@@ -782,9 +795,9 @@ const NODES = [
     title:'Quantum LDPC Codes (Review) + High-threshold & Low-overhead BB (Gross) Code',
     cite:'N. P. Breuckmann & J. N. Eberhardt (PRX Quantum 2, 040101, 2021) + S. Bravyi et al. (Nature 627, 778, 2024)',
     why:{
-      zh:'【问题域 B：高码率 qLDPC 革命】Gross Code [[144,12,12]] 省一个数量级物理比特，但非平面超图让 MWPM 彻底失效——创造出 AI/新算法真正有物理用武之地的非图解码战场。',
-      ja:'【課題B：高符号化率 qLDPC 革命】Gross 符号 [[144,12,12]] は物理量子ビット数を1桁削減するが、非平面超グラフのため MWPM が使えず新復号法が必須。',
-      en:'[Pillar B: High-Rate qLDPC] Gross Code [[144,12,12]] cuts physical qubits ~10x while breaking MWPM—creating a genuine frontier beyond graph matching.'
+      zh:'【问题域 B：高码率 qLDPC 革命】Gross Code $[[144,12,12]]$ 省一个数量级物理比特，但非平面超图让 MWPM 彻底失效——创造出 AI/新算法真正有物理用武之地的非图解码战场。',
+      ja:'【課題B：高符号化率 qLDPC 革命】Gross 符号 $[[144,12,12]]$ は物理量子ビット数を1桁削減するが、非平面超グラフのため MWPM が使えず新復号法が必須。',
+      en:'[Pillar B: High-Rate qLDPC] Gross Code $[[144,12,12]]$ cuts physical qubits ~10x while breaking MWPM—creating a genuine frontier beyond graph matching.'
     },
     pitfall:{
       zh:'视野永远锁死在 2D 表面码，错过当前 QEC 编码开销下降 10 倍的核心范式转移。',
@@ -803,9 +816,9 @@ const NODES = [
     title:'Factor Graphs & Sum-Product (Kschischang 2001) + BP+OSD (Panteleev-Kalachev 2021 / Roffe 2020)',
     cite:'F. R. Kschischang et al. (IEEE TIT 2001); P. Panteleev & G. Kalachev (Quantum 5, 585, 2021); J. Roffe et al. (PRR 2, 043423, 2020)',
     why:{
-      zh:'【经典消息传递的数学根基与死穴】看透 qLDPC 短 4-环/6-环如何引发 LLR 振荡与简并陷阱集卡死标准 BP，而 OSD 虽救精度却引入 O(N³) 高斯消元灾难。',
-      ja:'【古典メッセージ伝播の原理と急所】量子4/6閉路による LLR 振動と縮退トラッピングセットで標準 BP が止まり、OSD が O(N³) 計算爆発を起こす根本原因を解明。',
-      en:'[Classical Message-Passing Limits] Explains how short quantum cycles & degenerate trapping sets stall standard BP while OSD explodes as O(N³).'
+      zh:'【经典消息传递的数学根基与死穴】看透 qLDPC 短 4-环/6-环如何引发 LLR 振荡与简并陷阱集卡死标准 BP，而 OSD 虽救精度却引入 $O(N^3)$ 高斯消元灾难。',
+      ja:'【古典メッセージ伝播の原理と急所】量子4/6閉路による LLR 振動と縮退トラッピングセットで標準 BP が止まり、OSD が $O(N^3)$ 計算爆発を起こす根本原因を解明。',
+      en:'[Classical Message-Passing Limits] Explains how short quantum cycles & degenerate trapping sets stall standard BP while OSD explodes as $O(N^3)$.'
     },
     pitfall:{
       zh:'把 GNN / Neural-BP 当黑盒堆层数，根本诊断不出“AI 到底要帮经典消息传递修什么数学毛病”。',
@@ -813,9 +826,9 @@ const NODES = [
       en:'Treating GNN/Neural-BP as black boxes without knowing the exact mathematical failure (short-cycle trapping sets) to fix.'
     },
     depth:{
-      zh:'精读 3.5h：Factor Graphs Sec.II–V（LLR 更新律）+ BP+OSD 陷阱集与 O(N³) 瓶颈；跳过经典通信特例与次要扫参。',
-      ja:'精読 3.5h：Factor Graphs Sec.II–V＋BP+OSD のトラッピングセットと O(N³) 限界；通信特例と細部掃引は省略。',
-      en:'Deep read 3.5h: Factor Graphs Sec. II–V + BP+OSD trapping sets & O(N³) wall; skip telecom examples.'
+      zh:'精读 3.5h：Factor Graphs Sec.II–V（LLR 更新律）+ BP+OSD 陷阱集与 $O(N^3)$ 瓶颈；跳过经典通信特例与次要扫参。',
+      ja:'精読 3.5h：Factor Graphs Sec.II–V＋BP+OSD のトラッピングセットと $O(N^3)$ 限界；通信特例と細部掃引は省略。',
+      en:'Deep read 3.5h: Factor Graphs Sec. II–V + BP+OSD trapping sets & $O(N^3)$ wall; skip telecom examples.'
     },
     tracks:['pure_qec','p_decode']
   },
@@ -824,9 +837,9 @@ const NODES = [
     title:'Correlated decoding of logical algorithms with transversal gates',
     cite:'M. Cain, C. Zhao, H. Zhou, N. Meister, J. P. Bonilla Ataides, A. Jaffe, D. Bluvstein, M. D. Lukin — Phys. Rev. Lett. 133, 240602 (2024; arXiv:2403.03272)',
     why:{
-      zh:'【超越静态存储与超导微秒框】证明横向多比特门会在逻辑块间确定性传播错误；跨块关联解码可将逻辑门间综合征提取从 O(d) 压至 O(1)（中性原子平台周期在 ms 级）。',
-      ja:'【静的メモリ・超伝導µs枠の突破】横断多ビットゲートによるブロック間誤り伝播を結合復号し、抽出輪数を O(d)→O(1) へ削減（中性原子は ms 級）。',
-      en:'[Beyond Static Memory & µs Superconductors] Joint correlated decoding across transversal gates cuts syndrome rounds from O(d) to O(1) on ms-scale neutral atoms.'
+      zh:'【超越静态存储与超导微秒框】证明横向多比特门会在逻辑块间确定性传播错误；跨块关联解码可将逻辑门间综合征提取从 $O(d)$ 压至 $O(1)$（中性原子平台周期在 ms 级）。',
+      ja:'【静的メモリ・超伝導µs枠の突破】横断多ビットゲートによるブロック間誤り伝播を結合復号し、抽出輪数を $O(d) \\to O(1)$ へ削減（中性原子は ms 級）。',
+      en:'[Beyond Static Memory & µs Superconductors] Joint correlated decoding across transversal gates cuts syndrome rounds from $O(d)$ to $O(1)$ on ms-scale neutral atoms.'
     },
     pitfall:{
       zh:'把容错算法解码误以为“并行开 k 个独立存储解码器”，且误把超导 1 µs 当所有量子平台的唯一红线。',
@@ -888,9 +901,9 @@ const NODES = [
     title:'Real-Time QEC Beyond Break-Even (Nature 2023) → RL Control of QEC on Willow (Nature 2026)',
     cite:'V. V. Sivak et al. — Nature 616, 50–55 (2023); V. Sivak, A. Morvan et al. (Google Quantum AI) — Nature 655 (July 2026; arXiv:2511.08493)',
     why:{
-      zh:'【AI 特定优势 #1：无模型物理适应与在线抗漂移】当真实硬件噪声不可解析建模且随时间漂移时，用无模型 RL 直接吃实验/综合征信号在线优化控制——玻色码首次超 break-even（G=2.27），Willow 真机抗漂移稳态提升 3.5×！',
-      ja:'【AI 特有の強み #1：モデルフリー実機適応＆耐ドリフト制御】解析不能な時変ノイズに対し、実機シンドロームから直接 RL 制御を学習。ボソン符号初の break-even 超え（G=2.27）と Willow 実機 3.5 倍安定化を実証。',
-      en:'[AI Edge #1: Model-Free Physical Adaptation] When hardware noise is analytically intractable and drifting, model-free RL optimizes directly from syndromes—first break-even QEC (G=2.27) and 3.5x drift stability on Willow.'
+      zh:'【AI 特定优势 #1：无模型物理适应与在线抗漂移】当真实硬件噪声不可解析建模且随时间漂移时，用无模型 RL 直接吃实验/综合征信号在线优化控制——玻色码首次超 break-even（$G = 2.27$），Willow 真机抗漂移稳态提升 $3.5\\times$！',
+      ja:'【AI 特有の強み #1：モデルフリー実機適応＆耐ドリフト制御】解析不能な時変ノイズに対し、実機シンドロームから直接 RL 制御を学習。ボソン符号初の break-even 超え（$G = 2.27$）と Willow 実機 $3.5\\times$ 安定化を実証。',
+      en:'[AI Edge #1: Model-Free Physical Adaptation] When hardware noise is analytically intractable and drifting, model-free RL optimizes directly from syndromes—first break-even QEC ($G = 2.27$) and $3.5\\times$ drift stability on Willow.'
     },
     pitfall:{
       zh:'把 AI for QEC 狭隘等同于“替代经典解码器”，错过目前真机实证最硬、最不需要跟经典解码拼微秒延迟的闭环控制赛道。',
@@ -981,9 +994,9 @@ const NODES = [
       en:'Deep read 3h: Nautrup 19 code-adaptation concept (45m) + Ollé 24 KL reward, noise-aware meta-agent & QDX (2h).'
     },
     boundary:{
-      zh:'目前自动化发现仍处于中小规模（≤20–70 比特、d≤5）；如何结合代数对称性扩展到大码距 / qLDPC 线路合成是极佳开放课题！',
-      ja:'自動発見は現状中小規模（≤20–70 ビット・d≤5）。対称性や qLDPC 構造を組み込み大規模化する課題は絶好の研究テーマ。',
-      en:'Current discovery scales to small/medium sizes (≤20–70 qubits, d≤5); scaling via symmetry to qLDPC circuits is a prime open problem.'
+      zh:'目前自动化发现仍处于中小规模（$\\le 20$–70 比特、$d \\le 5$）；如何结合代数对称性扩展到大码距 / qLDPC 线路合成是极佳开放课题！',
+      ja:'自動発見は現状中小規模（$\\le 20$–70 ビット・$d \\le 5$）。対称性や qLDPC 構造を組み込み大規模化する課題は絶好の研究テーマ。',
+      en:'Current discovery scales to small/medium sizes ($\\le 20$–70 qubits, $d \\le 5$); scaling via symmetry to qLDPC circuits is a prime open problem.'
     },
     tracks:['p_code']
   },
@@ -992,9 +1005,9 @@ const NODES = [
     title:'Graph-Based RL for Logical Qubit Allocation (QST 2026) & 3D Lattice-Surgery Path Routing (Quantum 2026)',
     cite:'Graph-Based RL for Logical Qubit Allocation — Quantum Sci. Technol. (Sep 2026); Hamada, Suzuki, Tokunaga — Quantum (Apr 2026, 3D LS Path Routing)',
     why:{
-      zh:'【AI 特定优势 #5：大规模 3D 时空卷上的组合编译与路由】把逻辑比特分配到 2D 格子手术芯片并避开路由走廊冲突是 NP 难组合优化（精确 ILP/SAT 迅速爆炸）；用 GNN 估值路由代价 + RL 序列化布局，直接压低整机时空体积 Q×T——完全离线、极度契合计算机体系结构实验室！',
-      ja:'【AI 特有の強み #5：大規模 3D 時空体積上の組合せコンパイル＆配線】論理ビット配置と格子手術配線競合回避は NP 困難（ILP/SAT が爆発）。GNN コスト推定＋RL 配置で時空体積 Q×T を大幅削減—完全オフラインでアーキテクチャ研究室に最適！',
-      en:'[AI Edge #5: Combinatorial 3D Spacetime Compilation] Logical-qubit allocation and collision-free LS routing are NP-hard (ILP/SAT blow up); GNN cost estimation + RL slashes Q×T spacetime volume completely offline!'
+      zh:'【AI 特定优势 #5：大规模 3D 时空卷上的组合编译与路由】把逻辑比特分配到 2D 格子手术芯片并避开路由走廊冲突是 NP 难组合优化（精确 ILP/SAT 迅速爆炸）；用 GNN 估值路由代价 + RL 序列化布局，直接压低整机时空体积 $Q \\times T$——完全离线、极度契合计算机体系结构实验室！',
+      ja:'【AI 特有の強み #5：大規模 3D 時空体積上の組合せコンパイル＆配線】論理ビット配置と格子手術配線競合回避は NP 困難（ILP/SAT が爆発）。GNN コスト推定＋RL 配置で時空体積 $Q \\times T$ を大幅削減—完全オフラインでアーキテクチャ研究室に最適！',
+      en:'[AI Edge #5: Combinatorial 3D Spacetime Compilation] Logical-qubit allocation and collision-free LS routing are NP-hard (ILP/SAT blow up); GNN cost estimation + RL slashes $Q \\times T$ spacetime volume completely offline!'
     },
     pitfall:{
       zh:'以为体系结构实验室做 AI for QEC 只能去做 FPGA 解码器加速，错失最正宗的“量子 EDA / FTQC 编译器优化”赛道（无微秒硬件墙，AI 组合优化优势干净利落）。',
@@ -1540,6 +1553,85 @@ function selectNode(id) {
   renderDetail();
 }
 
+function escHtml(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+const TEX_SYMS = {
+  dagger: '†', Lambda: 'Λ', approx: '≈', times: '×', le: '≤', ge: '≥',
+  to: '→', mu: 'μ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ',
+  epsilon: 'ε', pi: 'π', sigma: 'σ', sum: '∑', infty: '∞', pm: '±', cdot: '·'
+};
+const TEX_OPS = new Set(['=', '+', '-', '≈', '×', '≤', '≥', '→', '±', '·']);
+
+function renderTexSegment(expr) {
+  let i = 0;
+  const s = expr.trim();
+  function readAtom() {
+    while (i < s.length && s[i] === ' ') i++;
+    if (i >= s.length) return '';
+    if (s[i] === '{') {
+      i++;
+      let inner = '';
+      while (i < s.length && s[i] !== '}') inner += readToken();
+      if (s[i] === '}') i++;
+      return inner;
+    }
+    if (s[i] === '\\') {
+      i++;
+      if (s[i] === ',' || s[i] === ';') { i++; return '&thinsp;'; }
+      let cmd = '';
+      while (i < s.length && /[A-Za-z]/.test(s[i])) cmd += s[i++];
+      if (cmd === 'text' || cmd === 'mathrm') {
+        while (i < s.length && s[i] === ' ') i++;
+        if (s[i] === '{') {
+          i++;
+          let txt = '';
+          while (i < s.length && s[i] !== '}') txt += s[i++];
+          if (s[i] === '}') i++;
+          return '<span>' + txt + '</span>';
+        }
+      }
+      const sym = TEX_SYMS[cmd] || cmd;
+      return TEX_OPS.has(sym) ? '<span class="mop">' + sym + '</span>' : sym;
+    }
+    const ch = s[i++];
+    if (/[A-Za-z]/.test(ch)) return '<i>' + ch + '</i>';
+    if (TEX_OPS.has(ch)) return '<span class="mop">' + ch + '</span>';
+    return ch;
+  }
+  function readToken() {
+    const base = readAtom();
+    if (!base) return '';
+    let sub = null, sup = null;
+    while (i < s.length) {
+      let j = i;
+      while (j < s.length && s[j] === ' ') j++;
+      if (s[j] === '_' && sub === null) { i = j + 1; sub = readAtom(); }
+      else if (s[j] === '^' && sup === null) { i = j + 1; sup = readAtom(); }
+      else break;
+    }
+    if (sub !== null && sup !== null) {
+      return base + '<span class="msubsup"><span class="msup">' + sup + '</span><span class="msub">' + sub + '</span></span>';
+    }
+    if (sub !== null) return base + '<sub>' + sub + '</sub>';
+    if (sup !== null) return base + '<sup>' + sup + '</sup>';
+    return base;
+  }
+  let out = '';
+  while (i < s.length) {
+    const prev = i;
+    out += readToken();
+    if (i === prev) i++;
+  }
+  return '<span class="math">' + out + '</span>';
+}
+
+function renderMathHtml(text) {
+  const escaped = escHtml(text);
+  return escaped.replace(/\$([^$]+)\$/g, (_, expr) => renderTexSegment(expr));
+}
+
 function renderDetail() {
   const u = UI[lang];
   const n = nodeMap[selectedId];
@@ -1565,14 +1657,14 @@ function renderDetail() {
 
   document.getElementById('d-label').textContent = n.title;
   document.getElementById('d-cite').textContent = n.cite;
-  document.getElementById('d-why').textContent = t(n.why);
-  document.getElementById('d-pitfall').textContent = t(n.pitfall);
-  document.getElementById('d-depth').textContent = t(n.depth);
+  document.getElementById('d-why').innerHTML = renderMathHtml(t(n.why));
+  document.getElementById('d-pitfall').innerHTML = renderMathHtml(t(n.pitfall));
+  document.getElementById('d-depth').innerHTML = renderMathHtml(t(n.depth));
 
   const bWrap = document.getElementById('d-boundary-wrap');
   if (n.boundary) {
     bWrap.classList.remove('hidden');
-    document.getElementById('d-boundary').textContent = t(n.boundary);
+    document.getElementById('d-boundary').innerHTML = renderMathHtml(t(n.boundary));
   } else {
     bWrap.classList.add('hidden');
   }
@@ -1596,7 +1688,7 @@ function renderDetail() {
     const btn = document.createElement('button');
     btn.className = 'chip';
     const prefix = src.order === 0 ? '★ ' : ('#' + String(src.order).padStart(2, '0') + ' ');
-    btn.innerHTML = '<strong>' + prefix + t(src.short).replace(/\n/g, ' ') + '</strong><div class="chip-sub">' + t(e.r) + '</div>';
+    btn.innerHTML = '<strong>' + prefix + escHtml(t(src.short).replace(/\n/g, ' ')) + '</strong><div class="chip-sub">' + renderMathHtml(t(e.r)) + '</div>';
     btn.onclick = () => selectNode(src.id);
     preEl.appendChild(btn);
   });
@@ -1608,7 +1700,7 @@ function renderDetail() {
     const btn = document.createElement('button');
     btn.className = 'chip';
     const prefix = dst.order === 0 ? '★ ' : ('#' + String(dst.order).padStart(2, '0') + ' ');
-    btn.innerHTML = '<strong>' + prefix + t(dst.short).replace(/\n/g, ' ') + '</strong><div class="chip-sub">' + t(e.r) + '</div>';
+    btn.innerHTML = '<strong>' + prefix + escHtml(t(dst.short).replace(/\n/g, ' ')) + '</strong><div class="chip-sub">' + renderMathHtml(t(e.r)) + '</div>';
     btn.onclick = () => selectNode(dst.id);
     unlEl.appendChild(btn);
   });
