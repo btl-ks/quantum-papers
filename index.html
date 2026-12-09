@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>M1 QEC 极简实战路线 v5.0（代码优先 · 仅 5 篇精读 · 4-PhD + Engineer 零上下文终审）</title>
+<title>M1 QEC 极简实战路线 v5.1（3 周冲刺 · 代码优先 · 仅 5 篇精读）</title>
 <style>
   :root {
     --bg: #f8fafc; --card: #ffffff; --fg: #0f172a; --muted: #64748b; --border: #e2e8f0;
@@ -251,28 +251,28 @@ function fmt(str) {
 const UI = {
   zh: {
     htmlLang: 'zh-CN',
-    pageTitle: 'M1 QEC 极简实战路线 v5.0（代码优先 · 仅 5 篇精读）',
-    h1: 'M1 QEC 极简实战路线 v5.0 · 代码优先 & 仅 5 篇精读',
+    pageTitle: 'M1 QEC 极简实战路线 v5.1（3 周冲刺 · 代码优先 · 仅 5 篇精读）',
+    h1: 'M1 QEC 极简实战路线 v5.1 · 3 周冲刺 & 仅 5 篇精读',
     sub: '九州大学谷本实验室 · 4-PhD (2 Claude + 2 Gemini) + Quantum Engineer 零旧上下文全票终审',
-    btnDag: '12周时间线',
+    btnDag: '3周冲刺线',
     btnForce: '关系网络',
     btnReset: '重置视角',
     themeDark: '🌙 深色',
     themeLight: '☀️ 浅色',
     progLbl: '已完成',
-    stageBanner: '原则：Attention is Problem of QEC; AI is Tool · 不搞“读 30 篇论文”，工具看仓库、概念听胶囊、只精读 5 篇不可替代原文',
-    legendTitle: '四种学习模态（点击节点查看 30 秒口述卡与代码目标）',
+    stageBanner: '原则：Attention is Problem of QEC; AI is Tool · 3 周完成 5 个破坏微实验 + 5 篇不可替代精读，直接进开题 PoC',
+    legendTitle: '四种学习模态（点击节点查看 30 秒口述卡、代码任务与连贯桥接）',
     tabDetail: '📌 节点实战卡',
     tabLoop: '🔁 周循环 & 避坑',
-    tabPlan: '📋 12周清单',
+    tabPlan: '📋 3周清单',
     markDone: '标记已完成',
     markedDone: '✓ 已掌握',
     filters: [
-      ['all', '全览（17 个核心单元）'],
+      ['all', '全览（17 个核心单元 · 3 周冲刺）'],
       ['lab', '🔧 5 个破坏性代码微实验（免读论文）'],
       ['capsule', '⚡ 4 个 3 分钟零符号胶囊'],
       ['deep', '📖 唯一 5 篇必精读原文'],
-      ['thesis', '🎯 3 个错位开题切口（避开红海）']
+      ['thesis', '🎯 3 个错位开题切口（附选定后必补基线）']
     ],
     mods: {
       lab: { label: '🔧 破坏微实验', fill: '#10b981', stroke: '#047857', bg: 'rgba(16,185,129,0.14)', fg: '#047857' },
@@ -281,11 +281,11 @@ const UI = {
       thesis: { label: '🎯 错位开题切口', fill: '#7c3aed', stroke: '#5b21b6', bg: 'rgba(124,58,237,0.13)', fg: '#6d28d9' }
     },
     stages: [
-      '阶段 1（W1–W4）\n破除幻觉 · 破坏微实验 & 强基线',
-      '阶段 2（W5–W8）\n真机残差 · Gross qLDPC & 架构指令集',
-      '阶段 3（W9–W12）\n并行流水线 · 顶会硬件预算 & 锁定开题'
+      'Week 1（W1）\n代码破幻觉 · 破坏微实验 & 强基线',
+      'Week 2（W2）\n真机残差 · Gross qLDPC & 架构指令集',
+      'Week 3（W3）\n并行流水线 · 顶会范式 & 锁定开题'
     ],
-    emptyTitle: 'v5.0 极简升级：彻底告别“读 30 篇论文”',
+    emptyTitle: 'v5.1 极简 3 周冲刺：告别“读 30 篇论文”',
     emptyIntro: '由 4 位零旧上下文博士 + 资深量子工程师两轮互怼全票收敛。点击左侧任意节点，直接看<strong>30 秒零符号口述标准答案</strong>、<strong>40–70 行代码任务</strong>与<strong>直达仓库/PDF 链接</strong>。',
     emptyStats: [
       '<b>🔧 5 个破坏微实验</b>（40–70 行 Python）：亲手把电路改坏，亲眼看 CSS / Hook Error / 简并性 / 超边 / 真机断层，<b>免读工具论文</b>。',
@@ -336,24 +336,24 @@ const UI = {
   },
   ja: {
     htmlLang: 'ja',
-    pageTitle: 'M1 QEC 最小実践ロードマップ v5.0（コード優先・精読5本限定）',
-    h1: 'M1 QEC 最小実践ロードマップ v5.0 · コード優先 & 精読 5 本限定',
+    pageTitle: 'M1 QEC 最小実践ロードマップ v5.1（3週スプリント・精読5本限定）',
+    h1: 'M1 QEC 最小実践ロードマップ v5.1 · 3週スプリント & 精読 5 本限定',
     sub: '九州大学 谷本研究室 · 4-PhD (2 Claude + 2 Gemini) + Quantum Engineer ゼロ文脈合意版',
-    btnDag: '12週タイムライン',
+    btnDag: '3週スプリント',
     btnForce: '関連ネットワーク',
     btnReset: '視点リセット',
     themeDark: '🌙 ダーク',
     themeLight: '☀️ ライト',
     progLbl: '完了',
-    stageBanner: '原則：Attention is Problem of QEC; AI is Tool · 論文30本乱読を廃止し、ツールはコード、概念は3分カプセル、精読は代替不可の5本のみ',
+    stageBanner: '原則：Attention is Problem of QEC; AI is Tool · 3週間で5つの破壊実験＋代替不可の精読5本を完走し、即PoCへ',
     legendTitle: '4つの学習モダリティ（ノードクリックで30秒口頭説明カードと実装目標を表示）',
     tabDetail: '📌 実践カード',
     tabLoop: '🔁 週次ループ & 削減',
-    tabPlan: '📋 12週リスト',
+    tabPlan: '📋 3週リスト',
     markDone: '完了にする',
     markedDone: '✓ 完了済',
     filters: [
-      ['all', '全体（17 コア単元）'],
+      ['all', '全体（17 コア単元・3週スプリント）'],
       ['lab', '🔧 5つの破壊マイクロ実験（論文不要）'],
       ['capsule', '⚡ 4つの3分ゼロ記号カプセル'],
       ['deep', '📖 精読必須の5本のみ'],
@@ -366,11 +366,11 @@ const UI = {
       thesis: { label: '🎯 修士テーマ切口', fill: '#7c3aed', stroke: '#5b21b6', bg: 'rgba(124,58,237,0.13)', fg: '#6d28d9' }
     },
     stages: [
-      'Stage 1（W1–W4）\n理解錯覚の打破・破壊実験 & 強基準',
-      'Stage 2（W5–W8）\n実機残差・Gross qLDPC & 命令セット',
-      'Stage 3（W9–W12）\n並列窓・トップ会議設計予算 & テーマ確定'
+      'Week 1（W1）\n理解錯覚の打破・破壊実験 & 強基準',
+      'Week 2（W2）\n実機残差・Gross qLDPC & 命令セット',
+      'Week 3（W3）\n並列窓・トップ会議設計予算 & テーマ確定'
     ],
-    emptyTitle: 'v5.0 抜本刷新：「30本読む」から完全脱却',
+    emptyTitle: 'v5.1 3週スプリント：「30本読む」から完全脱却',
     emptyIntro: 'ゼロ文脈の4博士＋量子エンジニアの討論で全会一致。左のノードをクリックすると<strong>30秒口頭説明カード</strong>、<strong>40–70行コード課題</strong>、<strong>リポジトリ/PDF直リンク</strong>が表示されます。',
     emptyStats: [
       '<b>🔧 5つの破壊実験</b>（40–70行 Python）：回路をわざと壊し CSS / Hook Error / 縮退 / 超辺 / 実機差を可視化。<b>ツール論文不要</b>。',
@@ -411,24 +411,24 @@ const UI = {
   },
   en: {
     htmlLang: 'en',
-    pageTitle: 'M1 QEC Minimal Action Roadmap v5.0 (Code-First · 5 Deep-Reads Only)',
-    h1: 'M1 QEC Minimal Action Roadmap v5.0 · Code-First & 5 Deep-Reads Only',
+    pageTitle: 'M1 QEC Minimal Action Roadmap v5.1 (3-Week Sprint · 5 Deep-Reads)',
+    h1: 'M1 QEC Minimal Action Roadmap v5.1 · 3-Week Sprint & 5 Deep-Reads',
     sub: 'Kyushu Univ. Tanimoto Lab · 4-PhD (2 Claude + 2 Gemini) + Quantum Engineer Clean-Slate Consensus',
-    btnDag: '12-Week Timeline',
+    btnDag: '3-Week Sprint',
     btnForce: 'Graph View',
     btnReset: 'Reset View',
     themeDark: '🌙 Dark',
     themeLight: '☀️ Light',
     progLbl: 'Done',
-    stageBanner: 'Rule: Attention is Problem of QEC; AI is Tool · No 30-paper bloat: code for tools, 3-min capsules for basics, strictly 5 irreplaceable deep-reads',
+    stageBanner: 'Rule: Attention is Problem of QEC; AI is Tool · Finish 5 break-it labs + 5 deep-reads in 3 weeks, then jump straight into PoC',
     legendTitle: '4 Learning Modalities (Click any node for 30-sec verbal card & code target)',
     tabDetail: '📌 Action Card',
     tabLoop: '🔁 Weekly Loop & Cuts',
-    tabPlan: '📋 12-Week List',
+    tabPlan: '📋 3-Week List',
     markDone: 'Mark Done',
     markedDone: '✓ Mastered',
     filters: [
-      ['all', 'All 17 Core Units'],
+      ['all', 'All 17 Core Units (3-Week Sprint)'],
       ['lab', '🔧 5 Break-It Micro-Labs (No Paper)'],
       ['capsule', '⚡ 4 Three-Min Concept Capsules'],
       ['deep', '📖 Strictly 5 Deep-Read Papers'],
@@ -441,11 +441,11 @@ const UI = {
       thesis: { label: '🎯 Thesis Wedge', fill: '#7c3aed', stroke: '#5b21b6', bg: 'rgba(124,58,237,0.13)', fg: '#6d28d9' }
     },
     stages: [
-      'Stage 1 (W1–W4)\nBreak-It Labs & Strong Baselines',
-      'Stage 2 (W5–W8)\nDevice Residuals, Gross qLDPC & ISA',
-      'Stage 3 (W9–W12)\nParallel Window, Arch Paper & Thesis'
+      'Week 1 (W1)\nBreak-It Labs & Strong Baselines',
+      'Week 2 (W2)\nDevice Residuals, Gross qLDPC & ISA',
+      'Week 3 (W3)\nParallel Window, Arch Paper & Thesis'
     ],
-    emptyTitle: 'v5.0 Overhaul: Ditching the 30-Paper Trap',
+    emptyTitle: 'v5.1 3-Week Sprint: Ditching the 30-Paper Trap',
     emptyIntro: 'Unanimous 4-PhD + Quantum Engineer consensus with zero legacy bloat. Click any node for a <strong>30-second zero-Dirac verbal card</strong>, <strong>40–70 line coding task</strong>, and direct repo/PDF links.',
     emptyStats: [
       '<b>🔧 5 Break-It Micro-Labs</b> (40–70 lines Python): Deliberately break circuits to see CSS, Hook Errors, Degeneracy, Hyperedges & Device Gaps—<b>skip tool papers</b>.',
@@ -527,14 +527,14 @@ const NODES = [
       en: 'Write 40 lines closed-book: extract $H_X, H_Z, X_L, Z_L$ for $d=3$ rotated surface code; verify $H_X H_Z^T = 0$, enumerate single-error syndromes, and verify $X_L, Z_L$ overlap oddly.'
     },
     why: {
-      zh: '周五 30 行闭卷验收题原型（W5 会原封不动搬到 IBM Gross Code 矩阵上再考一遍）。',
-      ja: '金曜の閉本テスト原型（W5には Gross Code 行列へそのまま適用）。',
-      en: 'Core Friday closed-book drill (reused directly on the IBM Gross Code matrix in W5).'
+      zh: '周五 30 行闭卷验收题原型（W2 会原封不动搬到 IBM Gross Code 矩阵上再考一遍）。',
+      ja: '金曜の閉本テスト原型（W2には Gross Code 行列へそのまま適用）。',
+      en: 'Core Friday closed-book drill (reused directly on the IBM Gross Code matrix in W2).'
     },
     links: [{ text: 'Stim GitHub / API', url: 'https://github.com/quantumlib/Stim' }]
   },
   {
-    id: 'lab_hook', code: 'L2', order: 3, stage: 1, week: 'W2', mod: 'lab', r: 23,
+    id: 'lab_hook', code: 'L2', order: 3, stage: 1, week: 'W1', mod: 'lab', r: 23,
     short: { zh: '🔧 L2 Hook Error\n50行调换CNOT看崩盘', ja: '🔧 L2 Hook Error\n50行CNOT入替実験', en: '🔧 L2 Hook Error\n50-Line CNOT Swap' },
     title: { zh: '🔧 微实验 2：故意调换 CNOT 顺序触发 Hook Error（50 行 Python）', ja: '🔧 マイクロ実験 2：CNOT順序入替で Hook Error を再現（50行）', en: '🔧 Micro-Lab 2: Break CNOT Order to Trigger Hook Errors (50 Lines)' },
     cite: '工具库：Stim Circuit + shortest_graphlike_error() · 免读 Fowler 全文',
@@ -556,7 +556,7 @@ const NODES = [
     links: [{ text: 'Stim Python API Docs', url: 'https://github.com/quantumlib/Stim/blob/main/doc/python_api_reference_vDev.md' }]
   },
   {
-    id: 'lab_degen', code: 'L3', order: 4, stage: 1, week: 'W2', mod: 'lab', r: 22,
+    id: 'lab_degen', code: 'L3', order: 4, stage: 1, week: 'W1', mod: 'lab', r: 22,
     short: { zh: '🔧 L3 简并性\n50行枚举等价错误链', ja: '🔧 L3 縮退性\n50行等価誤り列挙', en: '🔧 L3 Degeneracy\n50-Line Coset Check' },
     title: { zh: '🔧 微实验 3：简并性 vs 逻辑错误判定（50 行 Python）', ja: '🔧 マイクロ実験 3：縮退誤り vs 論理誤り判定（50行）', en: '🔧 Micro-Lab 3: Degeneracy vs. Logical Error Check (50 Lines)' },
     cite: '工具库：Stim + GF(2) 高斯消元 · 免读 MLD 理论论文',
@@ -578,14 +578,14 @@ const NODES = [
     links: []
   },
   {
-    id: 'cap_bm', code: 'C2', order: 5, stage: 1, week: 'W3', mod: 'capsule', r: 20,
-    short: { zh: '⚡ C2 超边与\nBelief-Matching 1页图', ja: '⚡ C2 超辺と\nBelief-Matching 1頁図', en: '⚡ C2 Hyperedges &\nBelief-Matching' },
-    title: { zh: '⚡ 概念胶囊 2：.dem 超边拆解与 Belief-Matching（从精读降级！）', ja: '⚡ カプセル 2：.dem 超辺と Belief-Matching（精読から降格）', en: '⚡ Capsule 2: .dem Hyperedges & Belief-Matching (Demoted!)' },
-    cite: '4/4 博士裁决：踢出精读名单，改“1 页图解 + 5 行 pip 对比”',
+    id: 'cap_bm', code: 'C2', order: 5, stage: 1, week: 'W1', mod: 'capsule', r: 21,
+    short: { zh: '⚡ C2 超边/BP+OSD\n& Belief-Matching', ja: '⚡ C2 超辺/BP+OSD\n& Belief-Matching', en: '⚡ C2 Hyperedges &\nBP+OSD / BM' },
+    title: { zh: '⚡ 概念胶囊 2：.dem 超边 · BP+OSD · Belief-Matching（补齐连贯桥接）', ja: '⚡ カプセル 2：.dem 超辺・BP+OSD・Belief-Matching', en: '⚡ Capsule 2: .dem Hyperedges, BP+OSD & Belief-Matching' },
+    cite: '4/4 裁决：踢出精读名单，改 3 分钟胶囊 + 5 行 pip 对照（直连 L4 与 W2 Gross 码）',
     oral: {
-      zh: '“标准 MWPM 只能吃连 2 个点的普通图，遇到 $Y$ 错误这种一口气点亮 4 盏灯的<b>超边</b>只能强拆，丢掉 $X/Z$ 相关性；Correlated MWPM 和 Belief-Matching 本质就是用超图 BP 先算出边缘后验概率，再回灌更新 MWPM 边权重。”',
-      ja: '「MWPMは2点辺しか扱えず4点超辺を強制分割する。Belief-Matchingは超グラフBPの事後確率でMWPM重みを再重み付けする手法です。」',
-      en: '"Plain MWPM splits 4-node $Y$ hyperedges, losing $X/Z$ correlation; Belief-Matching runs hypergraph BP first and feeds posteriors back into MWPM edge weights."'
+      zh: '① <b>超边与 Belief-Matching</b>：MWPM 只能吃 2 点边，强拆 4 点 $Y$ 超边会丢相关性；Belief-Matching 先跑 BP 算概率再回灌 MWPM 边权重。<br>② <b>BP（置信传播）</b>：在“比特–校验”二分图上互相发概率消息的迭代投票（$O(N)$），但量子码有 4-环 + 简并对称，容易死循环振荡。<br>③ <b>OSD（有序统计译码）</b>：BP 震荡时的兜底大招——按 BP 出错概率排序，挑最可疑比特做一次 <b>$O(N^3)$ 高斯消元</b>硬解。',
+      ja: '① <b>超辺と Belief-Matching</b>：MWPMは4点超辺を強制分割する。BP事後確率で重み更新するのがBM。<br>② <b>BP</b>：二部グラフ上の反復確率伝播（$O(N)$）だが短閉路と縮退で振動する。<br>③ <b>OSD</b>：BP非収束時に最有力ビットへ <b>$O(N^3)$ ガウス消去</b>を行う後処理。',
+      en: '① <b>Hyperedges &amp; BM</b>: Plain MWPM splits 4-node $Y$ hyperedges; BM feeds BP posteriors back into MWPM weights.<br>② <b>BP</b>: Iterative $O(N)$ message passing on the Tanner graph—oscillates on quantum short cycles &amp; degeneracy.<br>③ <b>OSD</b>: Fallback $O(N^3)$ Gaussian elimination on the most likely bits when BP fails to converge.'
     },
     action: {
       zh: '<b>严禁精读 PRX 原文</b>：只花 10 分钟看懂“超图 BP → 重加权 → MWPM”三步流程图，直接进微实验 L4 调 5 行 API 跑出曲线。',
@@ -600,7 +600,7 @@ const NODES = [
     links: [{ text: 'beliefmatching Repo', url: 'https://github.com/oscarhiggott/beliefmatching' }]
   },
   {
-    id: 'lab_corr', code: 'L4', order: 6, stage: 1, week: 'W3–W4', mod: 'lab', r: 24,
+    id: 'lab_corr', code: 'L4', order: 6, stage: 1, week: 'W1', mod: 'lab', r: 24,
     short: { zh: '🔧 L4 强基线 Pareto\n70行跑 MWPM/BP+OSD', ja: '🔧 L4 強基準 Pareto\n70行 MWPM/BP+OSD', en: '🔧 L4 Strong Baselines\n70-Line Pareto Plot' },
     title: { zh: '🔧 微实验 4：同 .dem 对比 3+1 强经典基线 LER–延迟曲线（70 行）', ja: '🔧 マイクロ実験 4：同一 .dem で強古典基準 LER–遅延対比（70行）', en: '🔧 Micro-Lab 4: LER vs. Latency Across Strong Classical Baselines (70 Lines)' },
     cite: '3+1 工具库：PyMatching (correlated) + ldpc (BP+OSD) + beliefmatching',
@@ -627,7 +627,7 @@ const NODES = [
 
   // --- STAGE 2 (W5–W8): Device Residuals, Gross qLDPC & Architecture ISA ---
   {
-    id: 'cap_hwgap', code: 'C3', order: 7, stage: 2, week: 'W5', mod: 'capsule', r: 21,
+    id: 'cap_hwgap', code: 'C3', order: 7, stage: 2, week: 'W2', mod: 'capsule', r: 21,
     short: { zh: '⚡ C3 真机四重鸿沟\n泄漏/漂移/串扰/软读出', ja: '⚡ C3 実機4重ギャップ\n漏洩/漂流/干渉/軟読出', en: '⚡ C3 Real-Device Gap\nLeak/Drift/Xtalk/Soft' },
     title: { zh: '⚡ 概念胶囊 3：Stim 仿真 vs 真机四重鸿沟（为什么需要 AI？）', ja: '⚡ カプセル 3：Stim 仿真 vs 実機の4重ギャップ', en: '⚡ Capsule 3: The 4 Sim-to-Real Gaps Beyond Stim' },
     cite: '硬件哥浓缩胶囊 · 永久跳过约瑟夫森结/脉冲哈密顿量/低温射频',
@@ -649,7 +649,7 @@ const NODES = [
     links: []
   },
   {
-    id: 'lab_device', code: 'L5', order: 8, stage: 2, week: 'W5', mod: 'lab', r: 23,
+    id: 'lab_device', code: 'L5', order: 8, stage: 2, week: 'W2', mod: 'lab', r: 23,
     short: { zh: '🔧 L5 真机 vs SI1000\n60行拆 Google 数据', ja: '🔧 L5 実機 vs SI1000\n60行 Google データ解析', en: '🔧 L5 Real vs. SI1000\n60-Line Zenodo Diff' },
     title: { zh: '🔧 微实验 5：拆解 Google Zenodo 真机公开数据 vs SI1000 残差（60 行）', ja: '🔧 マイクロ実験 5：Google Zenodo 実機データ vs SI1000 残差（60行）', en: '🔧 Micro-Lab 5: Google Zenodo Device Data vs. SI1000 Residuals (60 Lines)' },
     cite: '公开数据：Google Quantum AI Zenodo (Sycamore 2023 / Willow 2025)',
@@ -671,7 +671,7 @@ const NODES = [
     links: [{ text: 'Google Willow Zenodo Data', url: 'https://zenodo.org/records/13273331' }]
   },
   {
-    id: 'deep_willow', code: 'P1', order: 9, stage: 2, week: 'W6', mod: 'deep', r: 25,
+    id: 'deep_willow', code: 'P1', order: 9, stage: 2, week: 'W2', mod: 'deep', r: 25,
     short: { zh: '📖 P1 Willow 2025\n仅读误差预算&延迟节', ja: '📖 P1 Willow 2025\n誤差予算・遅延節のみ', en: '📖 P1 Willow 2025\nBudget & Latency Only' },
     title: { zh: '📖 精读 1/5：Google Willow Below-Threshold QEC（仅精读误差预算/校准/延迟节）', ja: '📖 精読 1/5：Google Willow（誤差予算・校正・遅延節のみ）', en: '📖 Deep-Read 1/5: Google Willow Below-Threshold QEC (Excerpt Only)' },
     cite: 'Google Quantum AI — Nature 638, 920–926 (2025) · arXiv:2408.13687',
@@ -693,17 +693,17 @@ const NODES = [
     links: [{ text: 'arXiv PDF', url: 'https://arxiv.org/pdf/2408.13687' }]
   },
   {
-    id: 'deep_litinski', code: 'P2', order: 10, stage: 2, week: 'W7', mod: 'deep', r: 25,
+    id: 'deep_litinski', code: 'P2', order: 10, stage: 2, week: 'W2', mod: 'deep', r: 25,
     short: { zh: '📖 P2 Litinski 2019\n体系结构“指令集”', ja: '📖 P2 Litinski 2019\nアーキテクチャ命令セット', en: '📖 P2 Litinski 2019\nFTQC Arch ISA' },
     title: { zh: '📖 精读 2/5：Litinski《A Game of Surface Codes》', ja: '📖 精読 2/5：Litinski『A Game of Surface Codes』', en: '📖 Deep-Read 2/5: Litinski — A Game of Surface Codes' },
-    cite: 'Daniel Litinski — Quantum 3, 128 (2019) · arXiv:1808.02892',
+    cite: 'Daniel Litinski — Quantum 3, 128 (2019) · arXiv:1808.02892（免读 Bravyi–Kitaev 05 & Horsman 12）',
     oral: {
-      zh: '“这篇就是容错量子体系结构的‘指令集手册’：它把所有 Clifford 门全吸收进 Pauli Frame，程序只剩一串多体 $T$ 门测量，并给出清晰的魔态工厂面积 × 时间（$Q \\times T$）权衡公式——让你一眼看出反应时间怎么锁死逻辑时钟频率。”',
-      ja: '「FTQC の命令セット仕様書。Clifford を Pauli Frame へ吸収し、魔法状態工場の面積×時間（$Q \\times T$）トレードオフを明式化。」',
-      en: '"The ISA manual of FTQC: commutes Cliffords away, leaving Pauli-based $T$-measurements with explicit magic-state factory space-time ($Q \\times T$) trade-offs."'
+      zh: '<b>【读前 3 分钟桥接】</b>① 为什么需要魔态？Clifford 门可免费记账，唯独 $T$ 门不能横向做（Eastin–Knill），必须离线蒸馏 $|T\\rangle$ 再注入；② 什么是 Lattice Surgery？把两块表面码拼在一起测边界稳定子（Merge）再切开（Split），等价于逻辑多体测量。<br><b>【本篇核心】</b>把 Clifford 吸收进 Pauli Frame 后，程序只剩多体 $T$ 门测量，给出清晰的工厂面积 × 时间（$Q \\times T$）权衡公式。',
+      ja: '<b>【読前3分ブリッジ】</b>① $T$ 門は横断不可のためオフライン蒸留した魔法状態 $|T\\rangle$ を注入；② 格子手術＝2パッチを境界測定で結合(Merge)・分離(Split)する論理測定。<br><b>【本篇核心】</b>Clifford を Pauli Frame へ吸収し、工場面積×時間（$Q \\times T$）トレードオフを明式化。',
+      en: '<b>[3-Min Bridge]</b> ① $T$-gates cannot be transversal (Eastin–Knill), so distilled $|T\\rangle$ magic states must be injected; ② Lattice Surgery merges &amp; splits adjacent 2D patches via seam stabilizers for logical multi-body measurements.<br><b>[Core]</b> Commutes Cliffords away and gives explicit $Q \\times T$ magic-factory trade-offs.'
     },
     action: {
-      zh: '精读 Sec. 2–5（核心图表 + Fast/Compact 数据块与工厂布局），W7 周三脚本写出 30 行 <b>$Q \\times T$ 预算计算器</b>：输入 $p$ 和目标逻辑错误率，输出所需码距、比特数与时钟开销。',
+      zh: '精读 Sec. 2–5（核心图表 + Fast/Compact 数据块与工厂布局），W2 写出 30 行 <b>$Q \\times T$ 预算计算器</b>：输入 $p$ 和目标逻辑错误率，输出所需码距、比特数与时钟开销。',
       ja: 'Sec. 2–5 のレイアウトとコスト式を精読し、30行の $Q \\times T$ 予算計算スクリプトを実装。',
       en: 'Read Sec. 2–5 and build a 30-line $Q \\times T$ space-time budget calculator.'
     },
@@ -715,7 +715,7 @@ const NODES = [
     links: [{ text: 'arXiv PDF', url: 'https://arxiv.org/pdf/1808.02892' }]
   },
   {
-    id: 'deep_gross', code: 'P3', order: 11, stage: 2, week: 'W8', mod: 'deep', r: 25,
+    id: 'deep_gross', code: 'P3', order: 11, stage: 2, week: 'W2', mod: 'deep', r: 25,
     short: { zh: '📖 P3 IBM Gross 2024\nqLDPC & BP+OSD 瓶颈', ja: '📖 P3 IBM Gross 2024\nqLDPC & BP+OSD 壁', en: '📖 P3 IBM Gross 2024\nqLDPC Architecture' },
     title: { zh: '📖 精读 3/5：IBM Bivariate Bicycle (Gross Code) qLDPC', ja: '📖 精読 3/5：IBM Gross Code (Bivariate Bicycle qLDPC)', en: '📖 Deep-Read 3/5: IBM Gross Code qLDPC (Nature 2024)' },
     cite: 'S. Bravyi et al. (IBM Quantum) — Nature 627, 778–782 (2024) · arXiv:2308.07915',
@@ -739,7 +739,7 @@ const NODES = [
 
   // --- STAGE 3 (W9–W12): Parallel Window, Top-Venue Arch Paper & Thesis ---
   {
-    id: 'cap_tp', code: 'C4', order: 12, stage: 3, week: 'W9', mod: 'capsule', r: 21,
+    id: 'cap_tp', code: 'C4', order: 12, stage: 3, week: 'W3', mod: 'capsule', r: 21,
     short: { zh: '⚡ C4 吞吐 vs 延迟\n防选错体系结构指标', ja: '⚡ C4 スループット対遅延\n評価指標の分離', en: '⚡ C4 Throughput vs.\nReaction Latency' },
     title: { zh: '⚡ 概念胶囊 4：吞吐（$1\\,\\mu\\text{s}$）vs 单次反应延迟（$T$ 门前馈）', ja: '⚡ カプセル 4：スループット（$1\\,\\mu\\text{s}$）vs 単発反応遅延（$T$ 門）', en: '⚡ Capsule 4: Throughput ($1\\,\\mu\\text{s}$) vs. Reaction Latency ($T$-Gates)' },
     cite: 'Claude Opus 现场纠偏胶囊 · 体系结构选题红线',
@@ -761,7 +761,7 @@ const NODES = [
     links: []
   },
   {
-    id: 'deep_pwin', code: 'P4', order: 13, stage: 3, week: 'W9', mod: 'deep', r: 24,
+    id: 'deep_pwin', code: 'P4', order: 13, stage: 3, week: 'W3', mod: 'deep', r: 24,
     short: { zh: '📖 P4 Parallel Window\n窗口重叠与Backlog', ja: '📖 P4 Parallel Window\n窓重複とBacklog', en: '📖 P4 Parallel Window\nOverlap & Backlog' },
     title: { zh: '📖 精读 4/5：Parallel Window Decoding（并行窗口解耦吞吐与延迟）', ja: '📖 精読 4/5：Parallel Window Decoding（並列窓による並列化）', en: '📖 Deep-Read 4/5: Parallel Window Decoding (Nat. Commun. 2023)' },
     cite: 'L. Skorić et al. (Riverlane) — Nature Communications 14, 7080 (2023) · arXiv:2209.08552',
@@ -783,7 +783,7 @@ const NODES = [
     links: [{ text: 'arXiv PDF', url: 'https://arxiv.org/pdf/2209.08552' }]
   },
   {
-    id: 'deep_arch', code: 'P5', order: 14, stage: 3, week: 'W10', mod: 'deep', r: 24,
+    id: 'deep_arch', code: 'P5', order: 14, stage: 3, week: 'W3', mod: 'deep', r: 24,
     short: { zh: '📖 P5 顶会系统架构\nLILLIPUT / MicroBlossom', ja: '📖 P5 トップ会議設計\nLILLIPUT / MicroBlossom', en: '📖 P5 Top-Venue Arch\nLILLIPUT / MicroBlossom' },
     title: { zh: '📖 精读 5/5：1 篇体系结构顶会解码器系统论文（二选一或联读）', ja: '📖 精読 5/5：トップ会議ハードウェア復号アーキテクチャ論文（1本）', en: '📖 Deep-Read 5/5: Top-Venue QEC Hardware Architecture Paper (ASPLOS)' },
     cite: 'Das et al. LILLIPUT (ASPLOS 2022) / AFS (HPCA 2022) 或 Wu et al. Micro Blossom (ASPLOS 2025)',
@@ -808,72 +808,78 @@ const NODES = [
     ]
   },
 
-  // --- 3 Blue-Ocean Thesis Wedges (W11–W12) ---
+  // --- 3 Blue-Ocean Thesis Wedges (W3) ---
   {
-    id: 'th_qldpc', code: 'T1', order: 15, stage: 3, week: 'W11–12', mod: 'thesis', r: 23,
+    id: 'th_qldpc', code: 'T1', order: 15, stage: 3, week: 'W3', mod: 'thesis', r: 23,
     short: { zh: '🎯 T1 qLDPC 架构/\n解码协同（蓝海）', ja: '🎯 T1 qLDPC 設計/\n復号協調（ブルーオーシャン）', en: '🎯 T1 qLDPC Arch &\nDecoder Co-Design' },
     title: { zh: '🎯 选题切口 1：qLDPC（Gross Code）神经辅助 BP / 布局–解码协同', ja: '🎯 テーマ切口 1：qLDPC（Gross Code）ニューラル補助 BP / 配線協調', en: '🎯 Thesis Wedge 1: qLDPC (Gross Code) Learned-BP / Layout Co-Design' },
-    cite: '4/4 推荐避开表面码红海 · 问题驱动：BP 短环振荡 + $O(N^3)$ OSD 延迟 + 非局域布线',
+    cite: '选定本方向后必补 1 篇当代强基线：IBM Relay-BP (arXiv:2506.01779) + FPGA (arXiv:2510.21600)',
     oral: {
       zh: '“表面码实时解码已被大厂卷透，而 IBM Gross 等 qLDPC 码在 BP+OSD 的短环振荡、尾部高延迟和片上互连上仍有真实系统缺口——用极轻量 AI 模块打破短环或指导剪枝，同时守住硬件互连预算。”',
       ja: '「表面符号復号は激戦区だが、Gross Code の BP+OSD 短閉路・尾遅延・配線制約は未解決。軽量 AI 道具で突破する。」',
       en: '"Surface-code real-time decoding is crowded; Gross Code BP+OSD short cycles, tail latency & interconnect budgets remain genuinely open."'
     },
     action: {
-      zh: 'W11–12 验证：在 Gross Code `.dem` 上量化 <code>ldpc</code> BP 不收敛样本占比（OSD 触发率），测算轻量神经先验/残差模块能否把 OSD 触发率压低一个量级。',
-      ja: 'Gross Code 上での BP 非収束（OSD 発動率）を計測し、軽量学習モジュールによる削減余地を検証。',
-      en: 'Measure BP non-convergence (OSD trigger rate) on Gross Code `.dem` and test if a lightweight learned module cuts OSD calls 10×.'
+      zh: 'W3 末 PoC：在 Gross Code `.dem` 上量化 <code>ldpc</code> BP 不收敛样本占比（OSD 触发率），测算轻量神经先验/残差模块能否把 OSD 触发率压低一个量级；<b>一旦选定 T1，立刻补读 IBM Relay-BP (2025) 防打旧基线</b>。',
+      ja: 'W3 PoC：Gross Code 上の BP 非収束率を計測。<b>T1選択時は必ず IBM Relay-BP (2025) を補読</b>。',
+      en: 'W3 PoC: Measure BP non-convergence on Gross Code `.dem`. <b>If selecting T1, immediately add IBM Relay-BP (2025) as your primary classical baseline.</b>'
     },
     why: {
       zh: '紧扣“Attention is Problem of QEC; AI is Tool”，经典强基线清晰（Relay-BP / BP+OSD），实验纯仿真即可严密闭环。',
       ja: '明確な強基準（BP+OSD/Relay-BP）があり、純シミュレーションで厳密検証可能。',
       en: 'Clear classical baselines (BP+OSD / Relay-BP) and fully reproducible in simulation.'
     },
-    links: []
+    links: [{ text: 'IBM Relay-BP (2025)', url: 'https://arxiv.org/pdf/2506.01779' }]
   },
   {
-    id: 'th_drift', code: 'T2', order: 16, stage: 3, week: 'W11–12', mod: 'thesis', r: 23,
+    id: 'th_drift', code: 'T2', order: 16, stage: 3, week: 'W3', mod: 'thesis', r: 23,
     short: { zh: '🎯 T2 真机非平稳\n漂移在线校准（有数据）', ja: '🎯 T2 実機非定常\nドリフト校正（データ有）', en: '🎯 T2 Non-Stationary\nDrift Calibration' },
     title: { zh: '🎯 选题切口 2：基于公开真机数据的非平稳漂移与泄漏在线校准', ja: '🎯 テーマ切口 2：公開実機データに基づく非定常ドリフト・漏洩校正', en: '🎯 Thesis Wedge 2: Online Drift & Leakage Prior Calibration on Public Data' },
-    cite: '无湿实验室破局 · 现成数据源：Google Sycamore 2023 + Willow 2025 Zenodo',
+    cite: '选定本方向后必补 1 组经典物理基线：Varbanov 2020 (HMM 泄漏追踪) + Sivak 2024 (PRL 先验校准)',
     oral: {
       zh: '“不用花几十毫秒硬推端到端黑盒网络，而是保留高速经典 MWPM 解码器，用轻量在线 AI/统计模型实时追踪真机漂移与泄漏并动态更新 .dem 边权重——既吃真机红利，又零实时延迟税。”',
       ja: '「高速な古典 MWPM を維持しつつ、軽量オンラインモデルで実機ドリフトと漏洩を追跡して .dem 重みを動的更新—遅延税ゼロで実機利得を獲得。」',
       en: '"Keep fast classical MWPM intact and use a lightweight online tracker to update `.dem` weights under real drift/leakage—zero 1 µs latency tax."'
     },
     action: {
-      zh: 'W11–12 验证：在 Google Zenodo 真机时间序列上，对比静态 `.dem` vs 滑动窗口重估 vs 轻量在线追踪器，量化 LER 净降幅。',
-      ja: 'Google Zenodo 時系列上で静的 `.dem` 対 滑動窓 対 軽量オンライン追跡器の LER 改善を定量化。',
-      en: 'Benchmark static `.dem` vs. sliding-window re-estimation vs. lightweight online tracker on Google Zenodo time series.'
+      zh: 'W3 末 PoC：在 Google Zenodo 真机时间序列上，对比静态 `.dem` vs 滑动窗口重估 vs 轻量在线追踪器；<b>一旦选定 T2，立刻补读 Varbanov 2020 (HMM) + Sivak 2024 (PRL) 作必打经典基线</b>。',
+      ja: 'W3 PoC：Google Zenodo 上で静的 `.dem` 対 オンライン追跡を比較。<b>T2選択時は Varbanov 2020 (HMM) を必ず対照基準に追加</b>。',
+      en: 'W3 PoC: Benchmark static `.dem` vs. online tracker on Google Zenodo. <b>If selecting T2, add Varbanov 2020 (HMM) &amp; Sivak 2024 (PRL) as mandatory baselines.</b>'
     },
     why: {
       zh: '真机数据现成免费、离线/慢环路免 1 $\\mu\\text{s}$ 延迟税，两年修士稳妥可交付。',
       ja: '公開データ完備かつスローループ実行で $1\\,\\mu\\text{s}$ 遅延税ゼロ、修士2年で着実完遂可能。',
       en: 'Ready public data, slow-loop updates free of 1 µs latency tax, high Master’s completion certainty.'
     },
-    links: [{ text: 'Google Zenodo Data', url: 'https://zenodo.org/records/13273331' }]
+    links: [
+      { text: 'Google Zenodo Data', url: 'https://zenodo.org/records/13273331' },
+      { text: 'Varbanov 2020 HMM', url: 'https://arxiv.org/pdf/2002.07119' }
+    ]
   },
   {
-    id: 'th_sched', code: 'T3', order: 17, stage: 3, week: 'W11–12', mod: 'thesis', r: 23,
+    id: 'th_sched', code: 'T3', order: 17, stage: 3, week: 'W3', mod: 'thesis', r: 23,
     short: { zh: '🎯 T3 解码–编译\n资源调度协同（最贴组）', ja: '🎯 T3 復号–コンパイル\n資源スケジューリング', en: '🎯 T3 Decoder–Compiler\nResource Scheduling' },
     title: { zh: '🎯 选题切口 3：Lattice Surgery 动态补丁 × 并行窗口解码资源调度', ja: '🎯 テーマ切口 3：格子手術パッチ × 並列窓復号リソーススケジューリング', en: '🎯 Thesis Wedge 3: Lattice Surgery Patch × Parallel-Window Resource Scheduling' },
-    cite: '最契合谷本实验室体系结构基因 · 用 Stim trace + 周期级模拟器，不碰真机',
+    cite: '选定本方向后必补 1 篇标杆基线：QULATIS (Ueno et al., HPCA 2022 日本学派) 或 Watkins 2024 (Quantum)',
     oral: {
       zh: '“执行真实算法时，不同逻辑补丁在不同时刻的 $T$ 门紧急度完全不同；把编译期的 Lattice Surgery 调度和硬件解码池的窗口分配联合优化（可用启发式/GNN 指导优先级），能在不增硬件面积下压低总 $Q \\times T$ 与 Backlog。”',
       ja: '「アルゴリズム実行中は論理パッチ毎に $T$ 門の緊急度が異なる。格子手術コンパイルと並列窓復号プールを協調スケジューリングし $Q \\times T$ と Backlog を同時削減。」',
       en: '"Logical patches vary wildly in $T$-gate urgency; co-scheduling Lattice Surgery compilation with parallel-window decoder pools cuts $Q \\times T$ and backlog at fixed area."'
     },
     action: {
-      zh: 'W11–12 验证：基于 P2 (Litinski) + P4 (Parallel Window) 搭出周期级架构模拟器，用 Stim 生成真实动态 trace，量化静态分配 vs 紧急度感知调度的 $Q \\times T$ 节省。',
-      ja: 'Litinski + Parallel Window に基づくサイクル模擬器を構築し、緊急度考慮スケジューリングの $Q \\times T$ 削減を検証。',
-      en: 'Build a cycle-level simulator combining Litinski + Parallel Window on Stim traces to measure $Q \\times T$ savings.'
+      zh: 'W3 末 PoC：基于 P2 (Litinski) + P4 (Parallel Window) 搭周期级架构模拟器，用 Stim 动态 trace 测紧急度调度节省；<b>一旦选定 T3，立刻补读 QULATIS (HPCA 2022) 与 Watkins 2024 对齐日本/顶会基线</b>。',
+      ja: 'W3 PoC：Litinski + Parallel Window のサイクル模擬器で $Q \\times T$ 削減を検証。<b>T3選択時は QULATIS (HPCA 2022) と Watkins 2024 を補読</b>。',
+      en: 'W3 PoC: Build a Litinski + Parallel Window cycle simulator on Stim traces. <b>If selecting T3, add QULATIS (HPCA 2022) &amp; Watkins 2024 as compiler/arch baselines.</b>'
     },
     why: {
       zh: '纯体系结构原生问题（ASPLOS/ISCA/HPCA 最爱），完全绕开实时微秒解码红海，保底开源模拟器本身就是硬成果。',
       ja: 'ASPLOS/ISCA/HPCA に直結する純アーキテクチャ課題。公開模擬器自体が堅実な成果になる。',
       en: 'Native ASPLOS/ISCA/HPCA systems problem; even the open-source simulator is a strong standalone artifact.'
     },
-    links: []
+    links: [
+      { text: 'QULATIS (HPCA 22)', url: 'https://arxiv.org/pdf/2204.06041' },
+      { text: 'Watkins 2024 LS Compiler', url: 'https://arxiv.org/pdf/2302.02459' }
+    ]
   }
 ];
 
