@@ -11,7 +11,7 @@ pip install ldpc beliefmatching
 ```
 
 ## 本周实验清单
-- **`l1_css_matrix.ipynb`**：纯 Stim 反向传播自动抽出任意码距（`d=3/5/7`）$H_X, H_Z, X_L, Z_L$ + 内联 SVG 稳定子图 + `BREAK_ORTHOGONALITY` 破坏测试。
-- `l2_hook_error.ipynb`（下一步）：故意调换 CNOT 顺序，用 `shortest_graphlike_error()` 看码距 3→2 + 画 $O(p^2) \to O(p)$ 崩盘图。
+- **`l1_css_matrix.ipynb`** `[x]`：纯 Stim 反向传播自动抽出任意码距（`d=3/5/7`）$H_X, H_Z, X_L, Z_L$ + `BREAK_ORTHOGONALITY` 破坏测试。
+- **`l2_hook_error.ipynb`**：故意把 4 层 CNOT 从 `(0,1,2,3)` 调成 `(0,2,1,3)`，亲眼看 `shortest_graphlike_error()` 码距 3→2（5→3）+ 画 $O(p^2) \to O(p)$ 崩盘图。
 - `l3_degeneracy.ipynb`（下一步）：枚举权重 $\le 2$ 错误，用 GF(2) 行空间判断简并等价 vs 逻辑错误。
 - `l4_strong_baselines.ipynb`（下一步）：同 `.dem` 跑标准/关联 PyMatching + BP+OSD，画 LER–延迟 Pareto 图。
